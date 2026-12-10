@@ -1,0 +1,2560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARE meat (Customer APP) — Hyderabad</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Pista Green Design Tokens */
+    :root {
+      --bg-pistachio: #eef7ea;
+      --primary-dark: #1b4d2e;
+      --accent-green: #2e7d32;
+      --card-white: #ffffff;
+      --border-pistachio: #d4e8cc;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-pistachio);
+      color: var(--primary-dark);
+      margin: 0;
+      padding: 0;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-view {
+      animation: fadeSlideUp 0.16s ease-out forwards;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+      50% {
+        transform: scale(1.25);
+        opacity: 0.72;
+      }
+    }
+
+    .live-pulse {
+      animation: pulseDot 1.8s ease-in-out infinite;
+    }
+
+    /* Hide number input spinners cleanly */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#eef7ea] text-[#1b4d2e]">
+
+  <!-- Hidden file input for JSON snapshot fallback import -->
+  <input type="file" id="jsonUploadInput" accept=".json,application/json" class="hidden" />
+
+  <!-- ===================================================================== -->
+  <!-- 1. STICKY HEADER & NAVIGATION TABS                                    -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-30 bg-[#1b4d2e] text-white shadow-md border-b border-[#2e7d32]">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-2.5">
+      <!-- Brand Identity, HYD Badge & Live Sync Pill -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-[#eef7ea] text-[#1b4d2e] flex items-center justify-center font-extrabold shadow-xs shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c-4.5 0-8 2.8-8 6.5 0 2.1 1.2 4 3 5.2V19a2 2 0 002 2h6a2 2 0 002-2v-4.3c1.8-1.2 3-3.1 3-5.2C20 5.8 16.5 3 12 3z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 10h.01M15 10h.01M10 14h4" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="font-extrabold tracking-tight text-lg leading-none">ARE meat</span>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider bg-[#2e7d32] text-[#eef7ea] px-1.5 py-0.5 rounded">HYD</span>
+          </div>
+          <p id="roomSyncStatusPill" class="text-[11px] text-[#d4e8cc] truncate mt-0.5 tabular-nums">
+            Room AREMEAT-HYD-01 • Local Sync Ready
+          </p>
+        </div>
+      </div>
+
+      <!-- Admin App Link & Sync Button -->
+      <div class="flex items-center gap-2 shrink-0">
+        <a
+          href="https://karankotrishikanth-lab.github.io/ARE-meat-admin/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-[#eef7ea] text-xs font-extrabold border border-white/20 transition"
+        >
+          <span>Admin App</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+
+        <button
+          type="button"
+          id="openSyncBtn"
+          data-action="open-sync"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#eef7ea] hover:bg-white active:scale-95 text-[#1b4d2e] text-xs font-extrabold border border-[#d4e8cc] shadow-xs transition cursor-pointer"
+        >
+          <span id="syncStatusDot" class="w-2.5 h-2.5 rounded-full bg-[#2e7d32] live-pulse"></span>
+          <span id="syncStatusText">Sync</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Primary Section Tabs -->
+    <nav aria-label="Customer Sections" class="bg-[#eef7ea] border-t border-[#d4e8cc]">
+      <div class="max-w-6xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2 overflow-x-auto">
+        <div class="flex items-center gap-2 flex-1 sm:flex-initial">
+          <button
+            type="button"
+            id="tabStorefront"
+            data-action="switch-section"
+            data-section="storefront"
+            aria-pressed="true"
+            class="inline-flex items-center justify-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold border transition cursor-pointer shrink-0 bg-[#1b4d2e] text-white border-[#1b4d2e] shadow-xs"
+          >
+            <span>Browse Menu</span>
+          </button>
+
+          <button
+            type="button"
+            id="tabCheckout"
+            data-action="switch-section"
+            data-section="checkout"
+            aria-pressed="false"
+            class="inline-flex items-center justify-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold border transition cursor-pointer shrink-0 bg-white text-[#1b4d2e] border-[#d4e8cc] hover:bg-[#d4e8cc]/50"
+          >
+            <span>Cart &amp; Checkout</span>
+            <span
+              id="navCartCountBadge"
+              class="inline-flex items-center justify-center min-w-[22px] h-5 px-1.5 rounded-full text-[11px] font-extrabold tabular-nums bg-[#2e7d32] text-white"
+            >0</span>
+          </button>
+
+          <button
+            type="button"
+            id="tabMyOrders"
+            data-action="switch-section"
+            data-section="orders"
+            aria-pressed="false"
+            class="inline-flex items-center justify-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold border transition cursor-pointer shrink-0 bg-white text-[#1b4d2e] border-[#d4e8cc] hover:bg-[#d4e8cc]/50"
+          >
+            <span>My Orders</span>
+            <span
+              id="navOrderCountBadge"
+              class="inline-flex items-center justify-center min-w-[22px] h-5 px-1.5 rounded-full text-[11px] font-extrabold tabular-nums bg-[#1b4d2e] text-white"
+            >0</span>
+          </button>
+        </div>
+
+        <a
+          href="https://karankotrishikanth-lab.github.io/ARE-meat-admin/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="sm:hidden inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-white hover:bg-[#d4e8cc]/50 text-[#1b4d2e] border border-[#d4e8cc] text-xs font-extrabold shrink-0"
+        >
+          <span>Admin</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Toast Notification Banner -->
+  <div
+    id="toastBanner"
+    role="status"
+    aria-live="polite"
+    class="hidden fixed bottom-20 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl bg-[#1b4d2e] text-white border border-[#2e7d32] shadow-xl text-xs font-extrabold flex items-center gap-2 max-w-[92vw]"
+  >
+    <span class="w-2 h-2 rounded-full bg-[#a5d6a7] shrink-0"></span>
+    <span id="toastMessage">Added to cart</span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN WORKSPACE                                                        -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 pt-4 pb-24">
+
+    <!-- =================================================================== -->
+    <!-- SECTION 1 — BROWSE MENU (#sectionStorefront)                        -->
+    <!-- =================================================================== -->
+    <section id="sectionStorefront" class="space-y-4 animate-view">
+
+      <!-- Hyderabad Freshness & Token Banner + Category Filters + Search -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#d4e8cc] shadow-xs space-y-3.5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 border-b border-[#d4e8cc]">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-[#eef7ea] text-[#2e7d32] border border-[#d4e8cc]">
+                Hyderabad Doorstep Delivery
+              </span>
+              <h1 class="text-base sm:text-lg font-extrabold text-[#1b4d2e]">ARE meat — Liveweight &amp; Fresh Cuts</h1>
+            </div>
+            <p class="text-xs text-[#2e7d32] font-medium mt-1">
+              Select liveweight livestock with colour preference, or fresh Goat &amp; Sheep cuts and organs.
+            </p>
+          </div>
+
+          <div class="bg-[#eef7ea] border border-[#d4e8cc] rounded-xl px-3.5 py-2 text-left sm:text-right shrink-0 tabular-nums">
+            <span class="block text-[10px] font-extrabold uppercase tracking-wider text-[#2e7d32]">Booking Token</span>
+            <span id="storeTokenRuleBadge" class="text-sm font-extrabold text-[#1b4d2e]">20% Advance</span>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills & Search Bar -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2.5">
+          <div id="storeCategoryFilterBar" class="flex flex-wrap gap-2">
+            <button type="button" data-action="filter-category" data-filter="ALL" class="px-3.5 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer bg-[#1b4d2e] text-white border-[#1b4d2e]">
+              All
+            </button>
+            <button type="button" data-action="filter-category" data-filter="LIVESTOCK" class="px-3.5 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer bg-[#eef7ea] text-[#1b4d2e] border-[#d4e8cc]">
+              Livestock (Liveweight)
+            </button>
+            <button type="button" data-action="filter-category" data-filter="GOAT" class="px-3.5 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer bg-[#eef7ea] text-[#1b4d2e] border-[#d4e8cc]">
+              Goat Meat &amp; Organs
+            </button>
+            <button type="button" data-action="filter-category" data-filter="SHEEP" class="px-3.5 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer bg-[#eef7ea] text-[#1b4d2e] border-[#d4e8cc]">
+              Sheep Meat &amp; Organs
+            </button>
+          </div>
+
+          <div class="relative w-full md:w-72">
+            <input
+              type="search"
+              id="storeSearchInput"
+              placeholder="Search curry cut, boneless, paya, sheep..."
+              class="w-full pl-9 pr-8 py-2 rounded-xl border border-[#d4e8cc] bg-[#eef7ea]/50 text-xs font-semibold text-[#1b4d2e] focus:outline-none focus:border-[#2e7d32]"
+            />
+            <svg class="w-4 h-4 text-[#2e7d32] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+            </svg>
+            <button
+              type="button"
+              id="clearStoreSearchBtn"
+              data-action="clear-store-search"
+              aria-label="Clear search"
+              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-[#d4e8cc] hover:bg-[#2e7d32] hover:text-white text-[#1b4d2e] text-xs font-extrabold flex items-center justify-center transition cursor-pointer"
+            >×</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Groups & Cards Container -->
+      <div id="storeCatalogGroupsContainer" class="space-y-6"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 2 — CART & CHECKOUT (#sectionCheckout)                      -->
+    <!-- =================================================================== -->
+    <section id="sectionCheckout" class="hidden space-y-4 animate-view">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+        <!-- Left Column: Cart Line Items -->
+        <div class="lg:col-span-7 bg-white rounded-2xl p-4 sm:p-5 border border-[#d4e8cc] shadow-xs space-y-3.5">
+          <div class="flex items-center justify-between pb-2.5 border-b border-[#d4e8cc]">
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-[#1b4d2e]">Your Cart</h2>
+              <p class="text-xs text-[#2e7d32] font-medium">Review weights, sets, and livestock colour preferences</p>
+            </div>
+            <button
+              type="button"
+              data-action="clear-cart"
+              class="px-3 py-1.5 rounded-xl bg-[#eef7ea] hover:bg-[#d4e8cc] text-[#1b4d2e] border border-[#d4e8cc] text-xs font-extrabold transition cursor-pointer"
+            >
+              Clear Cart
+            </button>
+          </div>
+
+          <div id="cartItemsContainer" class="space-y-3"></div>
+        </div>
+
+        <!-- Right Column: Percentage-of-Order Token Breakdown & Delivery Checkout Form -->
+        <div class="lg:col-span-5 space-y-4">
+
+          <!-- Token Advance & Balance Due Breakdown Card -->
+          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#d4e8cc] shadow-xs space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-extrabold text-[#1b4d2e]">Token &amp; Balance Breakdown</h3>
+              <span
+                id="checkoutTokenPctPill"
+                class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-[#eef7ea] text-[#2e7d32] border border-[#d4e8cc] tabular-nums"
+              >20% Token</span>
+            </div>
+
+            <div class="bg-[#eef7ea] rounded-xl p-3.5 border border-[#d4e8cc] space-y-2.5 text-xs tabular-nums">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-[#1b4d2e]/85">Order Total</span>
+                <span id="checkoutOrderTotal" class="text-base font-extrabold text-[#1b4d2e]">₹0</span>
+              </div>
+
+              <div class="flex items-center justify-between pt-2 border-t border-[#d4e8cc]">
+                <span id="checkoutTokenLabel" class="font-extrabold text-[#2e7d32]">Token Advance Due (20%)</span>
+                <span id="checkoutTokenAmount" class="text-base font-extrabold text-[#2e7d32]">₹0</span>
+              </div>
+
+              <div class="flex items-center justify-between pt-2 border-t border-[#d4e8cc]">
+                <span id="checkoutBalanceLabel" class="font-bold text-[#1b4d2e]">Balance Due on Delivery (80%)</span>
+                <span id="checkoutBalanceDue" class="text-sm font-extrabold text-[#1b4d2e]">₹0</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hyderabad Doorstep Delivery Form -->
+          <form id="checkoutForm" class="bg-white rounded-2xl p-4 sm:p-5 border border-[#d4e8cc] shadow-xs space-y-3">
+            <h3 class="text-sm font-extrabold text-[#1b4d2e] pb-2 border-b border-[#d4e8cc]">
+              Hyderabad Doorstep Delivery Details
+            </h3>
+
+            <div>
+              <label for="custNameInput" class="block text-[11px] font-extrabold text-[#1b4d2e] mb-1">Customer Name *</label>
+              <input
+                type="text"
+                id="custNameInput"
+                required
+                placeholder="Enter your full name"
+                class="w-full px-3 py-2.5 rounded-xl border border-[#d4e8cc] bg-[#eef7ea]/45 text-xs font-semibold text-[#1b4d2e] focus:outline-none focus:border-[#2e7d32]"
+              />
+            </div>
+
+            <div>
+              <label for="custPhoneInput" class="block text-[11px] font-extrabold text-[#1b4d2e] mb-1">Mobile Number (+91) *</label>
+              <div class="relative">
+                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-extrabold text-[#2e7d32]">+91</span>
+                <input
+                  type="tel"
+                  id="custPhoneInput"
+                  required
+                  inputmode="tel"
+                  placeholder="98490 12345"
+                  class="w-full pl-11 pr-3 py-2.5 rounded-xl border border-[#d4e8cc] bg-[#eef7ea]/45 text-xs font-semibold text-[#1b4d2e] focus:outline-none focus:border-[#2e7d32]"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="custAddressInput" class="block text-[11px] font-extrabold text-[#1b4d2e] mb-1">
+                Hyderabad Area / Landmark &amp; Full Address *
+              </label>
+              <textarea
+                id="custAddressInput"
+                rows="2"
+                required
+                placeholder="e.g., Flat 302, Tolichowki / Banjara Hills / Madhapur, Hyderabad"
+                class="w-full px-3 py-2 rounded-xl border border-[#d4e8cc] bg-[#eef7ea]/45 text-xs font-semibold text-[#1b4d2e] focus:outline-none focus:border-[#2e7d32]"
+              ></textarea>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label for="custSlotSelect" class="block text-[11px] font-extrabold text-[#1b4d2e] mb-1">Delivery Slot</label>
+                <select
+                  id="custSlotSelect"
+                  class="w-full px-3 py-2.5 rounded-xl border border-[#d4e8cc] bg-[#eef7ea]/45 text-xs font-bold text-[#1b4d2e] focus:outline-none focus:border-[#2e7d32]"
+                >
+                  <option value="Morning 7–10 AM">Morning 7–10 AM</option>
+                  <option value="Afternoon 12–3 PM">Afternoon 12–3 PM</option>
+                  <option value="Evening 5–8 PM">Evening 5–8 PM</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="custTokenPaySelect" class="block text-[11px] font-extrabold text-[#1b4d2e] mb-1">Token Payment</label>
+                <select
+                  id="custTokenPaySelect"
+                  class="w-full px-3 py-2.5 rounded-xl border border-[#d4e8cc] bg-[#eef7ea]/45 text-xs font-bold text-[#1b4d2e] focus:outline-none focus:border-[#2e7d32]"
+                >
+                  <option value="UPI">UPI</option>
+                  <option value="GPay">GPay</option>
+                  <option value="PhonePe">PhonePe</option>
+                  <option value="Cash">Cash</option>
+                </select>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full py-3 rounded-xl bg-[#2e7d32] hover:bg-[#1b4d2e] active:scale-[0.99] text-white text-xs sm:text-sm font-extrabold shadow-sm transition cursor-pointer"
+            >
+              Place Order
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 3 — MY ORDERS & LIVE STATUS TRACKING (#sectionMyOrders)     -->
+    <!-- =================================================================== -->
+    <section id="sectionMyOrders" class="hidden space-y-4 animate-view">
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#d4e8cc] shadow-xs flex flex-wrap items-center justify-between gap-2.5">
+        <div>
+          <h2 class="text-base sm:text-lg font-extrabold text-[#1b4d2e]">My Orders &amp; Live Tracking</h2>
+          <p class="text-xs text-[#2e7d32] font-medium">Real-time status, token advance &amp; balance due synced with ARE-MEAT Admin</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            data-action="pull-sync-now"
+            class="px-3.5 py-2 rounded-xl bg-[#eef7ea] hover:bg-[#d4e8cc] text-[#1b4d2e] border border-[#d4e8cc] text-xs font-extrabold transition cursor-pointer"
+          >
+            Refresh Status ↻
+          </button>
+          <button
+            type="button"
+            data-action="switch-section"
+            data-section="storefront"
+            class="px-3.5 py-2 rounded-xl bg-[#2e7d32] hover:bg-[#1b4d2e] text-white text-xs font-extrabold transition cursor-pointer"
+          >
+            + Order More
+          </button>
+        </div>
+      </div>
+
+      <div id="myOrdersListContainer" class="space-y-3.5"></div>
+    </section>
+
+  </main>
+
+  <!-- Sticky Bottom Cart Summary Bar (visible on Browse Menu when cart has items) -->
+  <div
+    id="stickyBottomCartBar"
+    class="hidden fixed bottom-0 inset-x-0 z-20 bg-[#1b4d2e] text-white border-t border-[#2e7d32] shadow-lg"
+  >
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3 tabular-nums">
+      <div class="min-w-0">
+        <p class="text-xs font-extrabold text-white truncate">
+          <span id="stickyCartCount">0</span> item(s) • Total <span id="stickyCartTotal" class="text-[#a5d6a7]">₹0</span>
+        </p>
+        <p class="text-[11px] text-[#d4e8cc] truncate">
+          Token Advance: <span id="stickyCartToken" class="font-bold">₹0</span> • Balance Due: <span id="stickyCartBalance" class="font-bold">₹0</span>
+        </p>
+      </div>
+      <button
+        type="button"
+        data-action="switch-section"
+        data-section="checkout"
+        class="px-4 py-2.5 rounded-xl bg-[#eef7ea] hover:bg-white text-[#1b4d2e] text-xs font-extrabold transition cursor-pointer shrink-0"
+      >
+        Checkout →
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- CROSS-REPO TWO-WAY REAL-TIME SYNC MODAL (#syncModal)                  -->
+  <!-- ===================================================================== -->
+  <div id="syncModal" class="hidden fixed inset-0 z-50 bg-[#1b4d2e]/65 flex items-end sm:items-center justify-center p-4">
+    <div class="bg-[#eef7ea] w-full max-w-2xl rounded-3xl p-5 border border-[#d4e8cc] shadow-2xl max-h-[92vh] overflow-y-auto animate-view">
+      <div class="flex items-center justify-between pb-3 border-b border-[#d4e8cc]">
+        <div>
+          <h3 class="text-lg font-extrabold text-[#1b4d2e]">Real-Time Sync with Admin App</h3>
+          <p class="text-xs text-[#2e7d32] font-medium">Connect to ARE-MEAT Admin for live prices, photos, token % &amp; order tracking</p>
+        </div>
+        <button
+          type="button"
+          data-action="close-sync"
+          class="p-2.5 rounded-full bg-white hover:bg-[#d4e8cc] text-[#1b4d2e] border border-[#d4e8cc] cursor-pointer"
+          aria-label="Close Sync Modal"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="mt-4 space-y-4">
+        <!-- Firebase RTDB + Room ID + PIN Configuration -->
+        <div class="bg-white rounded-2xl p-4 border border-[#d4e8cc] space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h4 class="text-sm font-extrabold text-[#1b4d2e]">1. Firebase RTDB &amp; Room Bridge</h4>
+              <span
+                id="syncTransportBadge"
+                class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#eef7ea] text-[#2e7d32] border border-[#d4e8cc]"
+              >Local Sync Ready</span>
+            </div>
+            <span id="syncTimestampLabel" class="text-[11px] font-bold text-[#2e7d32] tabular-nums"></span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div>
+              <label for="inputRoomCode" class="block text-[11px] font-bold text-[#1b4d2e] mb-1">Room ID</label>
+              <input
+                type="text"
+                id="inputRoomCode"
+                placeholder="AREMEAT-HYD-01"
+                class="w-full px-3 py-2 rounded-xl border border-[#d4e8cc] bg-[#eef7ea]/40 text-xs font-extrabold uppercase text-[#1b4d2e]"
+              />
+            </div>
+            <div>
+              <label for="inputSyncPin" class="block text-[11px] font-bold text-[#1b4d2e] mb-1">Sync PIN</label>
+              <input
+                type="password"
+                id="inputSyncPin"
+                placeholder="1234"
+                class="w-full px-3 py-2 rounded-xl border border-[#d4e8cc] bg-[#eef7ea]/40 text-xs font-extrabold text-[#1b4d2e]"
+              />
+            </div>
+            <div>
+              <label for="inputFirebaseUrl" class="block text-[11px] font-bold text-[#1b4d2e] mb-1">Firebase RTDB URL</label>
+              <input
+                type="url"
+                id="inputFirebaseUrl"
+                placeholder="https://your-app.firebaseio.com"
+                class="w-full px-3 py-2 rounded-xl border border-[#d4e8cc] bg-[#eef7ea]/40 text-xs text-[#1b4d2e]"
+              />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button
+              type="button"
+              data-action="save-sync-config"
+              class="px-4 py-2 rounded-xl bg-[#2e7d32] hover:bg-[#1b4d2e] text-white text-xs font-extrabold transition cursor-pointer"
+            >
+              Connect &amp; Sync
+            </button>
+            <button
+              type="button"
+              data-action="pull-sync-now"
+              class="px-3.5 py-2 rounded-xl bg-[#eef7ea] hover:bg-[#d4e8cc] text-[#1b4d2e] border border-[#d4e8cc] text-xs font-extrabold transition cursor-pointer"
+            >
+              Pull Latest ↓
+            </button>
+            <button
+              type="button"
+              data-action="push-sync-now"
+              class="px-3.5 py-2 rounded-xl bg-[#eef7ea] hover:bg-[#d4e8cc] text-[#1b4d2e] border border-[#d4e8cc] text-xs font-extrabold transition cursor-pointer"
+            >
+              Push Now ↑
+            </button>
+            <button
+              type="button"
+              data-action="copy-share-link"
+              class="px-3.5 py-2 rounded-xl bg-[#eef7ea] hover:bg-[#d4e8cc] text-[#1b4d2e] border border-[#d4e8cc] text-xs font-extrabold transition cursor-pointer"
+            >
+              Copy Share URL
+            </button>
+          </div>
+        </div>
+
+        <!-- JSON Snapshot Backup / Restore -->
+        <div class="bg-white rounded-2xl p-4 border border-[#d4e8cc] space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="text-sm font-extrabold text-[#1b4d2e]">2. Offline JSON Snapshot</h4>
+            <div class="flex flex-wrap gap-1.5">
+              <button
+                type="button"
+                data-action="copy-sync-json"
+                class="px-3 py-1.5 rounded-lg bg-[#2e7d32] hover:bg-[#1b4d2e] text-white text-[11px] font-extrabold transition cursor-pointer"
+              >
+                Copy JSON
+              </button>
+              <button
+                type="button"
+                data-action="download-sync-json"
+                class="px-3 py-1.5 rounded-lg bg-[#eef7ea] hover:bg-[#d4e8cc] text-[#1b4d2e] border border-[#d4e8cc] text-[11px] font-extrabold transition cursor-pointer"
+              >
+                Download .json
+              </button>
+              <button
+                type="button"
+                data-action="trigger-json-upload"
+                class="px-3 py-1.5 rounded-lg bg-[#eef7ea] hover:bg-[#d4e8cc] text-[#1b4d2e] border border-[#d4e8cc] text-[11px] font-extrabold transition cursor-pointer"
+              >
+                Import .json
+              </button>
+            </div>
+          </div>
+
+          <textarea
+            id="jsonSnapshotTextarea"
+            rows="6"
+            spellcheck="false"
+            class="w-full p-3 rounded-xl border border-[#d4e8cc] bg-[#eef7ea]/40 font-mono text-[11px] text-[#1b4d2e] focus:outline-none focus:border-[#2e7d32]"
+            placeholder="Paste or inspect synced JSON state..."
+          ></textarea>
+
+          <div class="flex justify-end">
+            <button
+              type="button"
+              data-action="apply-pasted-json"
+              class="px-4 py-2 rounded-xl bg-[#1b4d2e] hover:bg-[#2e7d32] text-white text-xs font-extrabold transition cursor-pointer"
+            >
+              Apply Pasted JSON
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- CUSTOMER APP LOGIC                                                    -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Exact 5 Colour Preference options for Livestock items
+      const COLOUR_OPTIONS = [
+        'Any colour',
+        'White colour',
+        'Black colour',
+        'Brown',
+        'Black brown spotted'
+      ];
+
+      // Shared Storage, Channel & Config keys matching Admin App
+      const STORAGE_KEY = 'are_meat_state_v1';
+      const CART_KEY = 'are_meat_customer_cart_v1';
+      const MY_ORDER_IDS_KEY = 'are_meat_customer_order_ids_v1';
+      const CONFIG_KEY = 'are_meat_sync_config_v1';
+      const CHANNEL_NAME = 'are_meat_sync_v1';
+      const INSTANCE_ID = `cust-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
+
+      // Exact Catalog Schema & Default Rates
+      function getDefaultCatalog() {
+        return [
+          // 1. LIVESTOCK (LIVEWEIGHT BASIS)
+          {
+            id: 'livestock-goat',
+            group: 'LIVESTOCK',
+            species: 'GOAT',
+            subCategory: 'Livestock • Liveweight Basis',
+            name: 'Goat',
+            unit: '₹/kg',
+            step: 1,
+            minQty: 12,
+            maxQty: 45,
+            defaultQty: 18,
+            rate: 420,
+            photo: '',
+            hasColourPreference: true
+          },
+          {
+            id: 'livestock-sheep-short',
+            group: 'LIVESTOCK',
+            species: 'SHEEP',
+            subCategory: 'Livestock • Liveweight Basis',
+            name: 'Short tail Sheep',
+            unit: '₹/kg',
+            step: 1,
+            minQty: 12,
+            maxQty: 45,
+            defaultQty: 18,
+            rate: 410,
+            photo: '',
+            hasColourPreference: true
+          },
+          {
+            id: 'livestock-sheep-long',
+            group: 'LIVESTOCK',
+            species: 'SHEEP',
+            subCategory: 'Livestock • Liveweight Basis',
+            name: 'Long tail Sheep',
+            unit: '₹/kg',
+            step: 1,
+            minQty: 12,
+            maxQty: 45,
+            defaultQty: 18,
+            rate: 415,
+            photo: '',
+            hasColourPreference: true
+          },
+
+          // 2. MEAT — GOAT (MEAT CUTS)
+          {
+            id: 'goat-meat-curry',
+            group: 'GOAT_MEAT',
+            species: 'GOAT',
+            subCategory: 'Goat • Meat Cuts',
+            name: 'Curry cut',
+            unit: '₹/kg',
+            step: 0.5,
+            minQty: 0.5,
+            maxQty: 50,
+            defaultQty: 1,
+            rate: 840,
+            photo: ''
+          },
+          {
+            id: 'goat-meat-biryani',
+            group: 'GOAT_MEAT',
+            species: 'GOAT',
+            subCategory: 'Goat • Meat Cuts',
+            name: 'Biryani cut',
+            unit: '₹/kg',
+            step: 0.5,
+            minQty: 0.5,
+            maxQty: 50,
+            defaultQty: 1,
+            rate: 880,
+            photo: ''
+          },
+          {
+            id: 'goat-meat-kheema',
+            group: 'GOAT_MEAT',
+            species: 'GOAT',
+            subCategory: 'Goat • Meat Cuts',
+            name: 'Kheema',
+            unit: '₹/kg',
+            step: 0.5,
+            minQty: 0.5,
+            maxQty: 50,
+            defaultQty: 1,
+            rate: 920,
+            photo: ''
+          },
+          {
+            id: 'goat-meat-boneless',
+            group: 'GOAT_MEAT',
+            species: 'GOAT',
+            subCategory: 'Goat • Meat Cuts • Boneless',
+            name: 'Boneless',
+            unit: '₹/kg',
+            step: 0.5,
+            minQty: 0.5,
+            maxQty: 50,
+            defaultQty: 1,
+            rate: 1050,
+            photo: ''
+          },
+
+          // 2. MEAT — GOAT (ORGANS)
+          {
+            id: 'goat-organ-boti',
+            group: 'GOAT_ORGANS',
+            species: 'GOAT',
+            subCategory: 'Goat • Organs • Ordered in kgs',
+            name: 'Boti',
+            unit: '₹/kg',
+            step: 0.5,
+            minQty: 0.5,
+            maxQty: 30,
+            defaultQty: 1,
+            rate: 320,
+            photo: ''
+          },
+          {
+            id: 'goat-organ-paya',
+            group: 'GOAT_ORGANS',
+            species: 'GOAT',
+            subCategory: 'Goat • Organs • 4 Legs per Set',
+            name: 'Paya — 4 for Set',
+            unit: '₹/set',
+            step: 1,
+            minQty: 1,
+            maxQty: 20,
+            defaultQty: 1,
+            rate: 360,
+            photo: ''
+          },
+          {
+            id: 'goat-organ-head',
+            group: 'GOAT_ORGANS',
+            species: 'GOAT',
+            subCategory: 'Goat • Organs • Head + 4 Legs',
+            name: 'Head with 4 legs',
+            unit: '₹/set',
+            step: 1,
+            minQty: 1,
+            maxQty: 20,
+            defaultQty: 1,
+            rate: 650,
+            photo: ''
+          },
+          {
+            id: 'goat-organ-all',
+            group: 'GOAT_ORGANS',
+            species: 'GOAT',
+            subCategory: 'Goat • Organs • Complete Combo',
+            name: 'All Boti, Paya and Head',
+            unit: '₹/set',
+            step: 1,
+            minQty: 1,
+            maxQty: 20,
+            defaultQty: 1,
+            rate: 850,
+            photo: ''
+          },
+
+          // 3. MEAT — SHEEP (MEAT CUTS)
+          {
+            id: 'sheep-meat-curry',
+            group: 'SHEEP_MEAT',
+            species: 'SHEEP',
+            subCategory: 'Sheep • Meat Cuts',
+            name: 'Curry cut',
+            unit: '₹/kg',
+            step: 0.5,
+            minQty: 0.5,
+            maxQty: 50,
+            defaultQty: 1,
+            rate: 800,
+            photo: ''
+          },
+          {
+            id: 'sheep-meat-biryani',
+            group: 'SHEEP_MEAT',
+            species: 'SHEEP',
+            subCategory: 'Sheep • Meat Cuts',
+            name: 'Biryani cut',
+            unit: '₹/kg',
+            step: 0.5,
+            minQty: 0.5,
+            maxQty: 50,
+            defaultQty: 1,
+            rate: 840,
+            photo: ''
+          },
+          {
+            id: 'sheep-meat-kheema',
+            group: 'SHEEP_MEAT',
+            species: 'SHEEP',
+            subCategory: 'Sheep • Meat Cuts',
+            name: 'Kheema',
+            unit: '₹/kg',
+            step: 0.5,
+            minQty: 0.5,
+            maxQty: 50,
+            defaultQty: 1,
+            rate: 880,
+            photo: ''
+          },
+          {
+            id: 'sheep-meat-boneless',
+            group: 'SHEEP_MEAT',
+            species: 'SHEEP',
+            subCategory: 'Sheep • Meat Cuts • Boneless',
+            name: 'Boneless',
+            unit: '₹/kg',
+            step: 0.5,
+            minQty: 0.5,
+            maxQty: 50,
+            defaultQty: 1,
+            rate: 1000,
+            photo: ''
+          },
+
+          // 3. MEAT — SHEEP (ORGANS)
+          {
+            id: 'sheep-organ-boti',
+            group: 'SHEEP_ORGANS',
+            species: 'SHEEP',
+            subCategory: 'Sheep • Organs • Ordered in kgs',
+            name: 'Boti',
+            unit: '₹/kg',
+            step: 0.5,
+            minQty: 0.5,
+            maxQty: 30,
+            defaultQty: 1,
+            rate: 300,
+            photo: ''
+          },
+          {
+            id: 'sheep-organ-paya',
+            group: 'SHEEP_ORGANS',
+            species: 'SHEEP',
+            subCategory: 'Sheep • Organs • 4 Legs per Set',
+            name: 'Paya — 4 for Set',
+            unit: '₹/set',
+            step: 1,
+            minQty: 1,
+            maxQty: 20,
+            defaultQty: 1,
+            rate: 340,
+            photo: ''
+          },
+          {
+            id: 'sheep-organ-head',
+            group: 'SHEEP_ORGANS',
+            species: 'SHEEP',
+            subCategory: 'Sheep • Organs • Head + 4 Legs',
+            name: 'Head with 4 legs',
+            unit: '₹/set',
+            step: 1,
+            minQty: 1,
+            maxQty: 20,
+            defaultQty: 1,
+            rate: 620,
+            photo: ''
+          },
+          {
+            id: 'sheep-organ-all',
+            group: 'SHEEP_ORGANS',
+            species: 'SHEEP',
+            subCategory: 'Sheep • Organs • Complete Combo',
+            name: 'All Boti, Paya and Head',
+            unit: '₹/set',
+            step: 1,
+            minQty: 1,
+            maxQty: 20,
+            defaultQty: 1,
+            rate: 800,
+            photo: ''
+          }
+        ];
+      }
+
+      // Cross-compatible alias mapper so Admin IDs (e.g., goat-meat-curry-cut or ls-goat-liveweight) map seamlessly
+      const ID_ALIASES = {
+        'livestock-goat': ['livestock-goat', 'ls-goat-liveweight', 'ls-live-goat-whole'],
+        'livestock-sheep-short': ['livestock-sheep-short', 'ls-sheep-short-tail'],
+        'livestock-sheep-long': ['livestock-sheep-long', 'ls-sheep-long-tail'],
+        'goat-meat-curry': ['goat-meat-curry', 'goat-meat-curry-cut', 'goat-curry-cut'],
+        'goat-meat-biryani': ['goat-meat-biryani', 'goat-meat-biryani-cut', 'goat-biryani-cut'],
+        'goat-meat-kheema': ['goat-meat-kheema', 'goat-keema-mince'],
+        'goat-meat-boneless': ['goat-meat-boneless', 'goat-boneless'],
+        'goat-organ-boti': ['goat-organ-boti', 'goat-organs-boti-kg'],
+        'goat-organ-paya': ['goat-organ-paya', 'goat-organs-paya-4-set'],
+        'goat-organ-head': ['goat-organ-head', 'goat-organs-head-4-legs'],
+        'goat-organ-all': ['goat-organ-all', 'goat-organs-all-boti-paya-head'],
+        'sheep-meat-curry': ['sheep-meat-curry', 'sheep-meat-curry-cut', 'sheep-curry-cut'],
+        'sheep-meat-biryani': ['sheep-meat-biryani', 'sheep-meat-biryani-cut', 'sheep-biryani-cut'],
+        'sheep-meat-kheema': ['sheep-meat-kheema', 'sheep-keema-mince'],
+        'sheep-meat-boneless': ['sheep-meat-boneless', 'sheep-boneless'],
+        'sheep-organ-boti': ['sheep-organ-boti', 'sheep-organs-boti-kg'],
+        'sheep-organ-paya': ['sheep-organ-paya', 'sheep-organs-paya-4-set'],
+        'sheep-organ-head': ['sheep-organ-head', 'sheep-organs-head-4-legs'],
+        'sheep-organ-all': ['sheep-organ-all', 'sheep-organs-all-boti-paya-head']
+      };
+
+      const FULFILLMENT_STAGES = [
+        'New',
+        'Confirmed',
+        'Preparing',
+        'Out for Delivery',
+        'Delivered'
+      ];
+
+      const app = {
+        activeSection: 'storefront',
+        categoryFilter: 'ALL',
+        searchQuery: '',
+        selectedQtys: {},
+        selectedColours: {},
+        cart: [],
+        myOrderIds: [],
+        toastTimer: null,
+        bc: null,
+        rtdbSource: null,
+        rtdbPollTimer: null,
+        rtdbConnected: false,
+        config: {
+          roomCode: 'AREMEAT-HYD-01',
+          pin: '1234',
+          firebaseUrl: ''
+        },
+        state: {
+          roomCode: 'AREMEAT-HYD-01',
+          pin: '1234',
+          tokenPercent: 20,
+          updatedAt: new Date().toISOString(),
+          catalog: getDefaultCatalog(),
+          orders: []
+        }
+      };
+
+      // -----------------------------------------------------------------------
+      // FORMATTING & TOKEN HELPERS
+      // -----------------------------------------------------------------------
+      function escapeHtml(val) {
+        return String(val ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatINR(num) {
+        const val = Number(num) || 0;
+        return '₹' + val.toLocaleString('en-IN', { maximumFractionDigits: 0 });
+      }
+
+      function formatQty(val) {
+        const n = Number(val) || 0;
+        return Number.isInteger(n) ? String(n) : n.toFixed(1).replace(/\.0$/, '');
+      }
+
+      function clampTokenPercent(val) {
+        const n = Number(val);
+        if (!Number.isFinite(n)) return 20;
+        return Math.min(100, Math.max(0, Math.round(n)));
+      }
+
+      function computeTokenBreakdown(totalAmount, pctVal, tokenCollected = false) {
+        const total = Math.max(0, Math.round(Number(totalAmount) || 0));
+        const tokenPercent = clampTokenPercent(pctVal);
+        const tokenAmount = Math.round(total * (tokenPercent / 100));
+        const balanceDue = Math.max(0, total - tokenAmount);
+        return {
+          total,
+          tokenPercent,
+          tokenAmount,
+          balanceDue,
+          balancePercent: Math.max(0, 100 - tokenPercent),
+          tokenCollected: Boolean(tokenCollected)
+        };
+      }
+
+      function showToast(msg) {
+        try {
+          const banner = document.getElementById('toastBanner');
+          const textEl = document.getElementById('toastMessage');
+          if (!banner || !textEl) return;
+          textEl.textContent = String(msg || 'Updated');
+          banner.classList.remove('hidden');
+          if (app.toastTimer) clearTimeout(app.toastTimer);
+          app.toastTimer = setTimeout(() => {
+            banner.classList.add('hidden');
+          }, 2300);
+        } catch (_) {}
+      }
+
+      // -----------------------------------------------------------------------
+      // NORMALIZATION & TWO-WAY SYNC WITH ADMIN APP
+      // -----------------------------------------------------------------------
+      function mergeCatalogWithSyncedState(incomingCatalog) {
+        const defaults = getDefaultCatalog();
+        if (!Array.isArray(incomingCatalog) || incomingCatalog.length === 0) {
+          return defaults;
+        }
+
+        const consumedIds = new Set();
+        const merged = defaults.map((defItem) => {
+          const aliases = ID_ALIASES[defItem.id] || [defItem.id];
+          const found = incomingCatalog.find((inc) => inc && aliases.includes(String(inc.id)));
+          if (found) {
+            consumedIds.add(String(found.id));
+            const rawRate = Number(found.rate ?? found.price ?? defItem.rate);
+            return {
+              ...defItem,
+              rate: Number.isFinite(rawRate) && rawRate >= 0 ? Math.round(rawRate) : defItem.rate,
+              photo: typeof found.photo === 'string' && found.photo ? found.photo : defItem.photo
+            };
+          }
+          return defItem;
+        });
+
+        // Include any extra custom items created in Admin App
+        incomingCatalog.forEach((inc, idx) => {
+          if (!inc || consumedIds.has(String(inc.id))) return;
+          const grp = String(inc.group || 'GOAT_MEAT');
+          const isLivestock = grp === 'LIVESTOCK';
+          const isSheep = grp.startsWith('SHEEP') || String(inc.species || '').toUpperCase() === 'SHEEP';
+          merged.push({
+            id: String(inc.id || `custom-${idx}`),
+            group: grp,
+            species: isLivestock ? 'LIVESTOCK' : isSheep ? 'SHEEP' : 'GOAT',
+            subCategory: String(inc.subCategory || inc.groupLabel || 'Fresh Cut'),
+            name: String(inc.name || 'Item'),
+            unit: String(inc.unit || '₹/kg'),
+            step: String(inc.unit || '').includes('/kg') ? 0.5 : 1,
+            minQty: isLivestock ? 12 : String(inc.unit || '').includes('/kg') ? 0.5 : 1,
+            maxQty: 50,
+            defaultQty: isLivestock ? 18 : 1,
+            rate: Math.max(0, Math.round(Number(inc.rate ?? inc.price ?? 0) || 0)),
+            photo: typeof inc.photo === 'string' ? inc.photo : '',
+            hasColourPreference: isLivestock
+          });
+        });
+
+        return merged;
+      }
+
+      function normalizeFulfillmentStatus(rawStatus) {
+        const st = String(rawStatus || '').trim();
+        if (st === 'Pending') return 'New';
+        if (st === 'Completed') return 'Delivered';
+        if (FULFILLMENT_STAGES.includes(st)) return st;
+        return st || 'New';
+      }
+
+      function normalizeOrderRecord(ord, idx, fallbackPct) {
+        const items = Array.isArray(ord.items)
+          ? ord.items.map((it) => {
+              const qty = Number(it.qty ?? it.weight ?? 1) || 1;
+              const rate = Number(it.rate ?? it.price ?? 0) || 0;
+              const subtotal = Math.round(Number(it.subtotal ?? qty * rate) || 0);
+              return {
+                itemId: String(it.itemId || it.id || ''),
+                name: String(it.name || 'Item'),
+                group: String(it.group || it.subCategory || ''),
+                colour: it.colour ? String(it.colour) : '',
+                qty,
+                unit: String(it.unit || '₹/kg'),
+                rate,
+                subtotal
+              };
+            })
+          : [];
+
+        const sumSub = items.reduce((s, r) => s + (Number(r.subtotal) || 0), 0);
+        const total = Math.max(0, Math.round(Number(ord.total ?? sumSub) || sumSub));
+        const pct =
+          ord.tokenPercent !== undefined && ord.tokenPercent !== null
+            ? clampTokenPercent(ord.tokenPercent)
+            : clampTokenPercent(fallbackPct);
+        const b = computeTokenBreakdown(total, pct, ord.tokenCollected);
+
+        return {
+          id: String(ord.id || `ORD-${101 + idx}`),
+          createdAt: String(ord.createdAt || 'Just now'),
+          customerName: String(ord.customerName || ord.name || 'Customer'),
+          phone: String(ord.phone || ''),
+          address: String(ord.address || 'Hyderabad'),
+          slot: String(ord.slot || 'Morning 7–10 AM'),
+          channel: String(ord.channel || 'Customer App'),
+          tokenPaymentMethod: String(ord.tokenPaymentMethod || ord.paymentMethod || 'UPI'),
+          status: normalizeFulfillmentStatus(ord.status),
+          rawStatus: String(ord.status || 'New'),
+          items,
+          total: b.total,
+          tokenPercent: b.tokenPercent,
+          tokenAmount: b.tokenAmount,
+          balanceDue: b.balanceDue,
+          tokenCollected: b.tokenCollected
+        };
+      }
+
+      function normalizeStatePayload(raw) {
+        if (!raw || typeof raw !== 'object') return null;
+        const pct = clampTokenPercent(raw.tokenPercent ?? app.state?.tokenPercent ?? 20);
+        const mergedCatalog = mergeCatalogWithSyncedState(raw.catalog);
+        const orders = Array.isArray(raw.orders)
+          ? raw.orders.map((o, idx) => normalizeOrderRecord(o, idx, pct))
+          : (app.state?.orders || []);
+
+        return {
+          roomCode: String(raw.roomCode || app.config.roomCode).toUpperCase(),
+          pin: String(raw.pin || app.config.pin),
+          tokenPercent: pct,
+          updatedAt: String(raw.updatedAt || new Date().toISOString()),
+          catalog: mergedCatalog,
+          orders
+        };
+      }
+
+      function applyQueryParamsConfig() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const fbParam = params.get('fb');
+          const roomParam = params.get('room');
+          const pinParam = params.get('pin');
+          let changed = false;
+
+          if (fbParam && fbParam.trim()) {
+            app.config.firebaseUrl = fbParam.trim().replace(/\/+$/, '');
+            changed = true;
+          }
+          if (roomParam && roomParam.trim()) {
+            app.config.roomCode = roomParam.trim().toUpperCase();
+            changed = true;
+          }
+          if (pinParam && pinParam.trim()) {
+            app.config.pin = pinParam.trim();
+            changed = true;
+          }
+          if (changed) saveConfig();
+        } catch (_) {}
+      }
+
+      function loadConfig() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(CONFIG_KEY) || 'null');
+          if (saved && typeof saved === 'object') {
+            app.config.roomCode = String(saved.roomCode || 'AREMEAT-HYD-01').trim().toUpperCase() || 'AREMEAT-HYD-01';
+            app.config.pin = String(saved.pin || '1234').trim() || '1234';
+            app.config.firebaseUrl = String(saved.firebaseUrl || '').trim().replace(/\/+$/, '');
+          }
+        } catch (_) {}
+        applyQueryParamsConfig();
+      }
+
+      function saveConfig() {
+        try {
+          localStorage.setItem(CONFIG_KEY, JSON.stringify(app.config));
+        } catch (_) {}
+      }
+
+      function persistSharedState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(app.state));
+        } catch (_) {}
+      }
+
+      function loadCartAndOrderIds() {
+        try {
+          const savedCart = JSON.parse(localStorage.getItem(CART_KEY) || 'null');
+          if (Array.isArray(savedCart)) app.cart = savedCart;
+        } catch (_) {}
+
+        try {
+          const savedIds = JSON.parse(localStorage.getItem(MY_ORDER_IDS_KEY) || 'null');
+          if (Array.isArray(savedIds)) app.myOrderIds = savedIds;
+        } catch (_) {}
+      }
+
+      function persistCart() {
+        try {
+          localStorage.setItem(CART_KEY, JSON.stringify(app.cart));
+        } catch (_) {}
+      }
+
+      function persistMyOrderIds() {
+        try {
+          localStorage.setItem(MY_ORDER_IDS_KEY, JSON.stringify(app.myOrderIds));
+        } catch (_) {}
+      }
+
+      function applyIncomingPayload(incoming, toastMsg = '') {
+        if (!incoming || typeof incoming !== 'object') return false;
+        if (incoming.roomCode && String(incoming.roomCode).toUpperCase() !== app.config.roomCode) return false;
+        if (incoming.pin && String(incoming.pin) !== app.config.pin) return false;
+
+        const normalized = normalizeStatePayload(incoming);
+        if (!normalized) return false;
+
+        // Update cart line rates if Admin modified item prices
+        const rateById = new Map(normalized.catalog.map((c) => [c.id, c.rate]));
+        app.cart = app.cart.map((line) => {
+          if (rateById.has(line.itemId)) {
+            const updatedRate = rateById.get(line.itemId);
+            return {
+              ...line,
+              rate: updatedRate,
+              subtotal: Math.round(Number(line.qty) * updatedRate)
+            };
+          }
+          return line;
+        });
+        persistCart();
+
+        app.state = normalized;
+        persistSharedState();
+        renderAll();
+        if (toastMsg) showToast(toastMsg);
+        return true;
+      }
+
+      function stopFirebaseRealtime() {
+        if (app.rtdbSource) {
+          try { app.rtdbSource.close(); } catch (_) {}
+          app.rtdbSource = null;
+        }
+        if (app.rtdbPollTimer) {
+          clearInterval(app.rtdbPollTimer);
+          app.rtdbPollTimer = null;
+        }
+        app.rtdbConnected = false;
+      }
+
+      function startFirebaseRealtime() {
+        stopFirebaseRealtime();
+        const base = String(app.config.firebaseUrl || '').trim().replace(/\/+$/, '');
+        if (!base) {
+          renderHeader();
+          return;
+        }
+
+        const endpoint = `${base}/rooms/${encodeURIComponent(app.config.roomCode)}.json`;
+
+        try {
+          if ('EventSource' in window) {
+            const es = new EventSource(endpoint);
+            app.rtdbSource = es;
+
+            es.addEventListener('open', () => {
+              app.rtdbConnected = true;
+              renderHeader();
+            });
+
+            const onStream = (ev) => {
+              try {
+                if (!ev || !ev.data || ev.data === 'null') return;
+                const parsed = JSON.parse(ev.data);
+                const payload = parsed && typeof parsed === 'object' && 'data' in parsed ? parsed.data : parsed;
+                if (payload && typeof payload === 'object') {
+                  app.rtdbConnected = true;
+                  applyIncomingPayload(payload, 'Live update synced from Admin');
+                }
+              } catch (_) {}
+            };
+
+            es.addEventListener('put', onStream);
+            es.addEventListener('patch', onStream);
+            es.onmessage = onStream;
+
+            es.onerror = () => {
+              app.rtdbConnected = false;
+              renderHeader();
+            };
+          }
+        } catch (_) {}
+
+        // Lightweight REST polling every 4s for cross-device updates
+        app.rtdbPollTimer = setInterval(async () => {
+          try {
+            const res = await fetch(endpoint, { cache: 'no-store' });
+            if (!res.ok) return;
+            const remote = await res.json();
+            if (remote && typeof remote === 'object') {
+              app.rtdbConnected = true;
+              renderHeader();
+              applyIncomingPayload(remote);
+            }
+          } catch (_) {}
+        }, 4000);
+      }
+
+      function bindBroadcastChannel() {
+        if (app.bc) {
+          try { app.bc.close(); } catch (_) {}
+          app.bc = null;
+        }
+        try {
+          if ('BroadcastChannel' in window) {
+            app.bc = new BroadcastChannel(CHANNEL_NAME);
+            app.bc.onmessage = (ev) => {
+              try {
+                const msg = ev.data;
+                if (!msg || msg.type !== 'STATE_UPDATE' || !msg.payload) return;
+                if (msg.senderId && msg.senderId === INSTANCE_ID) return;
+                applyIncomingPayload(msg.payload, 'Synced with Admin');
+              } catch (_) {}
+            };
+          }
+        } catch (_) {}
+      }
+
+      function loadInitialState() {
+        loadConfig();
+        loadCartAndOrderIds();
+        bindBroadcastChannel();
+
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const normalized = normalizeStatePayload(JSON.parse(raw));
+            if (normalized) {
+              app.state = normalized;
+              startFirebaseRealtime();
+              return;
+            }
+          }
+        } catch (_) {}
+
+        app.state = {
+          roomCode: app.config.roomCode,
+          pin: app.config.pin,
+          tokenPercent: 20,
+          updatedAt: new Date().toISOString(),
+          catalog: getDefaultCatalog(),
+          orders: []
+        };
+        persistSharedState();
+        startFirebaseRealtime();
+      }
+
+      async function pushOrderAtomicallyToFirebase(newOrder, silent = true) {
+        if (!app.config.firebaseUrl) return false;
+        const base = app.config.firebaseUrl;
+        const roomPath = `${base}/rooms/${encodeURIComponent(app.config.roomCode)}`;
+        try {
+          // Fetch latest room state first so Admin's catalog rates/photos are never overwritten
+          const getRes = await fetch(`${roomPath}.json`, { cache: 'no-store' });
+          let latestRoom = getRes.ok ? await getRes.json() : null;
+          if (!latestRoom || typeof latestRoom !== 'object') {
+            latestRoom = { ...app.state };
+          }
+          const existingOrders = Array.isArray(latestRoom.orders) ? latestRoom.orders : [];
+          const dedupedOrders = [
+            newOrder,
+            ...existingOrders.filter((o) => o && o.id !== newOrder.id)
+          ];
+          const updatedPayload = {
+            ...latestRoom,
+            roomCode: app.config.roomCode,
+            pin: app.config.pin,
+            orders: dedupedOrders,
+            updatedAt: new Date().toISOString()
+          };
+
+          const putRes = await fetch(`${roomPath}.json`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(updatedPayload)
+          });
+          if (!putRes.ok) throw new Error(`HTTP ${putRes.status}`);
+
+          app.rtdbConnected = true;
+          applyIncomingPayload(updatedPayload);
+          if (!silent) showToast('Order synced live to Firebase RTDB');
+          return true;
+        } catch (_) {
+          app.rtdbConnected = false;
+          renderHeader();
+          if (!silent) showToast('Saved locally (Firebase offline)');
+          return false;
+        }
+      }
+
+      async function pushFullStateToFirebase(silent = true) {
+        if (!app.config.firebaseUrl) return false;
+        try {
+          const endpoint = `${app.config.firebaseUrl}/rooms/${encodeURIComponent(app.config.roomCode)}.json`;
+          const res = await fetch(endpoint, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(app.state)
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          app.rtdbConnected = true;
+          renderHeader();
+          if (!silent) showToast('Synced to Firebase RTDB');
+          return true;
+        } catch (_) {
+          app.rtdbConnected = false;
+          renderHeader();
+          if (!silent) showToast('Saved locally');
+          return false;
+        }
+      }
+
+      async function pullLatestFromSync(silent = false) {
+        if (app.config.firebaseUrl) {
+          try {
+            const endpoint = `${app.config.firebaseUrl}/rooms/${encodeURIComponent(app.config.roomCode)}.json`;
+            const res = await fetch(endpoint, { cache: 'no-store' });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const remote = await res.json();
+            if (remote && typeof remote === 'object') {
+              app.rtdbConnected = true;
+              applyIncomingPayload(remote, silent ? '' : 'Synced latest prices & status');
+              return;
+            }
+          } catch (_) {}
+        }
+
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const normalized = normalizeStatePayload(JSON.parse(raw));
+            if (normalized) {
+              app.state = normalized;
+              renderAll();
+              if (!silent) showToast('Refreshed local state');
+              return;
+            }
+          }
+        } catch (_) {}
+
+        if (!silent) showToast('Up to date');
+      }
+
+      function broadcastLocalState(toastText = '') {
+        app.state.roomCode = app.config.roomCode;
+        app.state.pin = app.config.pin;
+        app.state.updatedAt = new Date().toISOString();
+        persistSharedState();
+
+        if (app.bc) {
+          try {
+            app.bc.postMessage({
+              type: 'STATE_UPDATE',
+              senderId: INSTANCE_ID,
+              payload: app.state
+            });
+          } catch (_) {}
+        }
+
+        renderAll();
+        if (toastText) showToast(toastText);
+      }
+
+      window.addEventListener('storage', (e) => {
+        try {
+          if (e.key === STORAGE_KEY && e.newValue) {
+            const parsed = JSON.parse(e.newValue);
+            applyIncomingPayload(parsed, 'Live update synced');
+          }
+        } catch (_) {}
+      });
+
+      // -----------------------------------------------------------------------
+      // QUANTITY, COLOUR & CART SELECTION HELPERS
+      // -----------------------------------------------------------------------
+      function getItemSelectedQty(item) {
+        if (app.selectedQtys[item.id] !== undefined) {
+          const raw = Number(app.selectedQtys[item.id]);
+          if (Number.isFinite(raw) && raw >= (item.minQty || 0.5)) {
+            return raw;
+          }
+        }
+        return item.defaultQty || 1;
+      }
+
+      function getItemSelectedColour(item) {
+        if (!item.hasColourPreference) return '';
+        return app.selectedColours[item.id] || COLOUR_OPTIONS[0];
+      }
+
+      function addToCart(itemId) {
+        const item = app.state.catalog.find((c) => c.id === itemId);
+        if (!item) return;
+
+        const qty = getItemSelectedQty(item);
+        const colour = getItemSelectedColour(item);
+        const subtotal = Math.round(qty * item.rate);
+
+        const existingIndex = app.cart.findIndex(
+          (row) => row.itemId === item.id && (row.colour || '') === (colour || '')
+        );
+
+        if (existingIndex >= 0) {
+          const nextQty = Number((Number(app.cart[existingIndex].qty) + qty).toFixed(2));
+          app.cart[existingIndex].qty = nextQty;
+          app.cart[existingIndex].rate = item.rate;
+          app.cart[existingIndex].subtotal = Math.round(nextQty * item.rate);
+        } else {
+          app.cart.push({
+            itemId: item.id,
+            name: item.name,
+            group: item.subCategory,
+            colour,
+            qty,
+            step: item.step || 0.5,
+            minQty: item.minQty || 0.5,
+            unit: item.unit,
+            rate: item.rate,
+            subtotal
+          });
+        }
+
+        persistCart();
+        renderHeader();
+        renderCartAndCheckout();
+
+        const unitText = item.unit === '₹/kg' ? 'kg' : 'set';
+        const colourText = colour ? ` (${colour})` : '';
+        showToast(`Added ${item.name}${colourText} • ${formatQty(qty)} ${unitText}`);
+      }
+
+      // -----------------------------------------------------------------------
+      // SECTION NAVIGATION & UI RENDERERS
+      // -----------------------------------------------------------------------
+      function setActiveSection(secName) {
+        app.activeSection = ['storefront', 'checkout', 'orders'].includes(secName) ? secName : 'storefront';
+
+        const sections = {
+          storefront: document.getElementById('sectionStorefront'),
+          checkout: document.getElementById('sectionCheckout'),
+          orders: document.getElementById('sectionMyOrders')
+        };
+
+        const tabs = {
+          storefront: document.getElementById('tabStorefront'),
+          checkout: document.getElementById('tabCheckout'),
+          orders: document.getElementById('tabMyOrders')
+        };
+
+        const activeCls = ['bg-[#1b4d2e]', 'text-white', 'border-[#1b4d2e]', 'shadow-xs'];
+        const inactiveCls = ['bg-white', 'text-[#1b4d2e]', 'border-[#d4e8cc]', 'hover:bg-[#d4e8cc]/50'];
+
+        Object.keys(sections).forEach((key) => {
+          const isAct = key === app.activeSection;
+          if (sections[key]) sections[key].classList.toggle('hidden', !isAct);
+          if (tabs[key]) {
+            tabs[key].setAttribute('aria-pressed', String(isAct));
+            tabs[key].classList.remove(...activeCls, ...inactiveCls);
+            tabs[key].classList.add(...(isAct ? activeCls : inactiveCls));
+          }
+        });
+
+        const stickyBar = document.getElementById('stickyBottomCartBar');
+        if (stickyBar) {
+          stickyBar.classList.toggle('hidden', app.activeSection !== 'storefront' || app.cart.length === 0);
+        }
+      }
+
+      function getVisibleOrdersForCustomer() {
+        const allOrders = Array.isArray(app.state.orders) ? app.state.orders : [];
+        if (app.myOrderIds.length === 0) return allOrders;
+        const idSet = new Set(app.myOrderIds);
+        const matched = allOrders.filter((o) => idSet.has(o.id));
+        return matched.length > 0 ? matched : allOrders;
+      }
+
+      function renderHeader() {
+        const isLiveRtdb = Boolean(app.config.firebaseUrl && app.rtdbConnected);
+        const modeText = isLiveRtdb ? 'Firebase RTDB Live' : 'Local Sync Ready';
+
+        const pill = document.getElementById('roomSyncStatusPill');
+        if (pill) pill.textContent = `Room ${app.config.roomCode} • ${modeText}`;
+
+        const cartBadge = document.getElementById('navCartCountBadge');
+        if (cartBadge) cartBadge.textContent = String(app.cart.length);
+
+        const orderBadge = document.getElementById('navOrderCountBadge');
+        if (orderBadge) orderBadge.textContent = String(getVisibleOrdersForCustomer().length);
+
+        const tokenBadge = document.getElementById('storeTokenRuleBadge');
+        if (tokenBadge) tokenBadge.textContent = `${clampTokenPercent(app.state.tokenPercent)}% Advance`;
+
+        const syncText = document.getElementById('syncStatusText');
+        if (syncText) syncText.textContent = isLiveRtdb ? 'Live RTDB' : 'Sync';
+
+        const transportBadge = document.getElementById('syncTransportBadge');
+        if (transportBadge) {
+          transportBadge.textContent = isLiveRtdb
+            ? 'Firebase RTDB + BroadcastChannel + Local'
+            : 'BroadcastChannel + Local';
+        }
+      }
+
+      function matchesStoreFilter(item, filterKey) {
+        switch (filterKey) {
+          case 'LIVESTOCK':
+            return item.group === 'LIVESTOCK';
+          case 'GOAT':
+            return item.species === 'GOAT';
+          case 'SHEEP':
+            return item.species === 'SHEEP';
+          default:
+            return true;
+        }
+      }
+
+      function renderStorefront() {
+        const searchIn = document.getElementById('storeSearchInput');
+        const clearBtn = document.getElementById('clearStoreSearchBtn');
+        if (searchIn && document.activeElement !== searchIn && searchIn.value !== app.searchQuery) {
+          searchIn.value = app.searchQuery;
+        }
+        if (clearBtn) clearBtn.classList.toggle('hidden', !app.searchQuery.trim());
+
+        const filterBar = document.getElementById('storeCategoryFilterBar');
+        if (filterBar) {
+          filterBar.querySelectorAll('[data-action="filter-category"]').forEach((btn) => {
+            const active = btn.getAttribute('data-filter') === app.categoryFilter;
+            btn.className = active
+              ? 'px-3.5 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer bg-[#1b4d2e] text-white border-[#1b4d2e]'
+              : 'px-3.5 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer bg-[#eef7ea] text-[#1b4d2e] border-[#d4e8cc] hover:bg-[#d4e8cc]/60';
+          });
+        }
+
+        const container = document.getElementById('storeCatalogGroupsContainer');
+        if (!container) return;
+
+        const q = app.searchQuery.trim().toLowerCase();
+        const filtered = app.state.catalog.filter((item) => {
+          const matchesCat = matchesStoreFilter(item, app.categoryFilter);
+          const matchesQuery =
+            !q ||
+            item.name.toLowerCase().includes(q) ||
+            item.subCategory.toLowerCase().includes(q) ||
+            item.group.toLowerCase().includes(q);
+          return matchesCat && matchesQuery;
+        });
+
+        if (filtered.length === 0) {
+          container.innerHTML = `
+            <div class="bg-white rounded-2xl p-8 border border-[#d4e8cc] text-center">
+              <p class="text-sm font-extrabold text-[#1b4d2e]">No items match your search</p>
+              <p class="text-xs text-[#2e7d32] mt-1">Clear your search or select "All" to view the full ARE meat catalog.</p>
+            </div>
+          `;
+          return;
+        }
+
+        const groups = [
+          {
+            key: 'LIVESTOCK',
+            title: '1. LIVESTOCK (LIVEWEIGHT BASIS)',
+            subtitle: 'Goat, Short tail Sheep & Long tail Sheep • Choose liveweight (kg) & colour preference'
+          },
+          {
+            key: 'GOAT_MEAT',
+            title: '2A. MEAT — GOAT (MEAT CUTS)',
+            subtitle: 'Fresh Goat Curry cut, Biryani cut, Kheema & Boneless (₹/kg)'
+          },
+          {
+            key: 'GOAT_ORGANS',
+            title: '2B. MEAT — GOAT (ORGANS)',
+            subtitle: 'Boti (in kgs), Paya — 4 for Set, Head with 4 legs & All Boti, Paya and Head'
+          },
+          {
+            key: 'SHEEP_MEAT',
+            title: '3A. MEAT — SHEEP (MEAT CUTS)',
+            subtitle: 'Fresh Sheep Curry cut, Biryani cut, Kheema & Boneless (₹/kg)'
+          },
+          {
+            key: 'SHEEP_ORGANS',
+            title: '3B. MEAT — SHEEP (ORGANS)',
+            subtitle: 'Boti (in kgs), Paya — 4 for Set, Head with 4 legs & All Boti, Paya and Head'
+          }
+        ];
+
+        container.innerHTML = groups
+          .map((grp) => {
+            const items = filtered.filter((it) => it.group === grp.key);
+            if (items.length === 0) return '';
+
+            const cardsHtml = items
+              .map((item) => {
+                const qty = getItemSelectedQty(item);
+                const selectedColour = getItemSelectedColour(item);
+                const lineSubtotal = Math.round(qty * item.rate);
+                const hasPhoto = Boolean(item.photo && item.photo.trim());
+
+                const fallbackEmoji =
+                  item.group === 'LIVESTOCK'
+                    ? '🐐'
+                    : item.group.endsWith('ORGANS')
+                    ? '🍲'
+                    : '🥩';
+
+                const photoHtml = hasPhoto
+                  ? `<img
+                      src="${escapeHtml(item.photo)}"
+                      alt="${escapeHtml(item.name)}"
+                      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                      class="w-full h-full object-cover"
+                    />
+                    <div style="display:none;" class="w-full h-full flex-col items-center justify-center bg-[#eef7ea] text-[#2e7d32] p-2 text-center">
+                      <span class="text-2xl leading-none">${fallbackEmoji}</span>
+                      <span class="text-[10px] font-bold mt-1">ARE meat</span>
+                    </div>`
+                  : `<div class="w-full h-full flex flex-col items-center justify-center bg-[#eef7ea] text-[#2e7d32] p-2 text-center">
+                      <span class="text-2xl leading-none">${fallbackEmoji}</span>
+                      <span class="text-[10px] font-bold mt-1">Fresh HYD</span>
+                    </div>`;
+
+                const colourDropdownHtml = item.hasColourPreference
+                  ? `<div class="bg-[#eef7ea]/75 rounded-xl p-2.5 border border-[#d4e8cc] space-y-1">
+                      <label for="colour-select-${escapeHtml(item.id)}" class="block text-[10px] font-extrabold uppercase tracking-wider text-[#2e7d32]">
+                        Colour Preference *
+                      </label>
+                      <select
+                        id="colour-select-${escapeHtml(item.id)}"
+                        data-action="select-colour"
+                        data-item-id="${escapeHtml(item.id)}"
+                        class="w-full px-3 py-2 rounded-xl border border-[#d4e8cc] bg-white text-xs font-extrabold text-[#1b4d2e] focus:outline-none focus:border-[#2e7d32] cursor-pointer"
+                      >
+                        ${COLOUR_OPTIONS.map(
+                          (col) =>
+                            `<option value="${escapeHtml(col)}" ${col === selectedColour ? 'selected' : ''}>${escapeHtml(col)}</option>`
+                        ).join('')}
+                      </select>
+                    </div>`
+                  : '';
+
+                const qtyLabel =
+                  item.group === 'LIVESTOCK'
+                    ? 'Liveweight (kg)'
+                    : item.unit === '₹/kg'
+                    ? 'Weight (kg)'
+                    : 'Quantity (sets)';
+
+                return `
+                  <article class="bg-white rounded-2xl p-4 border border-[#d4e8cc] shadow-xs flex flex-col justify-between gap-3.5">
+                    <!-- Top Photo & Rate Header -->
+                    <div class="flex items-start gap-3">
+                      <div class="w-20 h-20 rounded-xl border border-[#d4e8cc] overflow-hidden shrink-0 bg-[#eef7ea]">
+                        ${photoHtml}
+                      </div>
+                      <div class="min-w-0 flex-1">
+                        <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-[#eef7ea] text-[#2e7d32] border border-[#d4e8cc]">
+                          ${escapeHtml(item.subCategory)}
+                        </span>
+                        <h3 class="text-sm sm:text-base font-extrabold text-[#1b4d2e] mt-1 leading-snug">${escapeHtml(item.name)}</h3>
+                        <p class="text-xs sm:text-sm font-extrabold text-[#2e7d32] mt-0.5 tabular-nums">
+                          ${formatINR(item.rate)} <span class="text-xs font-semibold text-[#1b4d2e]/70">(${escapeHtml(item.unit)})</span>
+                        </p>
+                      </div>
+                    </div>
+
+                    ${colourDropdownHtml}
+
+                    <!-- Weight / Quantity Adjuster & Add to Cart -->
+                    <div class="bg-[#eef7ea]/70 rounded-xl p-3 border border-[#d4e8cc] space-y-2.5">
+                      <div class="flex items-center justify-between gap-2">
+                        <label for="qty-input-${escapeHtml(item.id)}" class="text-[11px] font-extrabold text-[#1b4d2e]">
+                          ${escapeHtml(qtyLabel)}
+                        </label>
+                        <div class="flex items-center gap-1.5 tabular-nums">
+                          <button
+                            type="button"
+                            data-action="step-qty"
+                            data-item-id="${escapeHtml(item.id)}"
+                            data-delta="-1"
+                            aria-label="Decrease quantity"
+                            class="w-8 h-8 rounded-lg bg-white hover:bg-[#d4e8cc] active:scale-95 text-[#1b4d2e] border border-[#d4e8cc] font-extrabold text-sm flex items-center justify-center cursor-pointer"
+                          >−</button>
+                          <input
+                            type="number"
+                            inputmode="decimal"
+                            id="qty-input-${escapeHtml(item.id)}"
+                            data-action="direct-qty"
+                            data-item-id="${escapeHtml(item.id)}"
+                            value="${escapeHtml(formatQty(qty))}"
+                            min="${escapeHtml(item.minQty || 0.5)}"
+                            max="${escapeHtml(item.maxQty || 50)}"
+                            step="${escapeHtml(item.step || 0.5)}"
+                            class="w-14 py-1.5 px-1 rounded-lg border border-[#d4e8cc] bg-white text-center text-xs font-extrabold text-[#1b4d2e] tabular-nums focus:outline-none focus:border-[#2e7d32]"
+                          />
+                          <button
+                            type="button"
+                            data-action="step-qty"
+                            data-item-id="${escapeHtml(item.id)}"
+                            data-delta="1"
+                            aria-label="Increase quantity"
+                            class="w-8 h-8 rounded-lg bg-white hover:bg-[#d4e8cc] active:scale-95 text-[#1b4d2e] border border-[#d4e8cc] font-extrabold text-sm flex items-center justify-center cursor-pointer"
+                          >+</button>
+                        </div>
+                      </div>
+
+                      <div class="flex items-center justify-between gap-2 pt-2 border-t border-[#d4e8cc]">
+                        <div class="tabular-nums">
+                          <span class="block text-[10px] font-bold text-[#2e7d32]">Subtotal</span>
+                          <span class="text-sm font-extrabold text-[#1b4d2e]">${formatINR(lineSubtotal)}</span>
+                        </div>
+                        <button
+                          type="button"
+                          data-action="add-to-cart"
+                          data-item-id="${escapeHtml(item.id)}"
+                          class="px-4 py-2.5 rounded-xl bg-[#2e7d32] hover:bg-[#1b4d2e] active:scale-95 text-white text-xs font-extrabold shadow-xs transition cursor-pointer"
+                        >
+                          Add to Cart
+                        </button>
+                      </div>
+                    </div>
+                  </article>
+                `;
+              })
+              .join('');
+
+            return `
+              <div class="space-y-3">
+                <div class="flex flex-wrap items-baseline justify-between gap-2 px-1">
+                  <div>
+                    <h2 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#1b4d2e]">${escapeHtml(grp.title)}</h2>
+                    <p class="text-[11px] font-medium text-[#2e7d32]">${escapeHtml(grp.subtitle)}</p>
+                  </div>
+                  <span class="text-[11px] font-bold text-[#2e7d32] tabular-nums">${items.length} item(s)</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  ${cardsHtml}
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      function renderCartAndCheckout() {
+        const cartTotal = app.cart.reduce((sum, row) => sum + (Number(row.subtotal) || 0), 0);
+        const tokenInfo = computeTokenBreakdown(cartTotal, app.state.tokenPercent, false);
+
+        const setText = (id, text) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = String(text);
+        };
+
+        setText('checkoutTokenPctPill', `${tokenInfo.tokenPercent}% Token`);
+        setText('checkoutOrderTotal', formatINR(tokenInfo.total));
+        setText('checkoutTokenLabel', `Token Advance Due (${tokenInfo.tokenPercent}%)`);
+        setText('checkoutTokenAmount', formatINR(tokenInfo.tokenAmount));
+        setText('checkoutBalanceLabel', `Balance Due on Delivery (${tokenInfo.balancePercent}%)`);
+        setText('checkoutBalanceDue', formatINR(tokenInfo.balanceDue));
+
+        setText('stickyCartCount', app.cart.length);
+        setText('stickyCartTotal', formatINR(tokenInfo.total));
+        setText('stickyCartToken', formatINR(tokenInfo.tokenAmount));
+        setText('stickyCartBalance', formatINR(tokenInfo.balanceDue));
+
+        const stickyBar = document.getElementById('stickyBottomCartBar');
+        if (stickyBar) {
+          stickyBar.classList.toggle('hidden', app.activeSection !== 'storefront' || app.cart.length === 0);
+        }
+
+        const container = document.getElementById('cartItemsContainer');
+        if (!container) return;
+
+        if (app.cart.length === 0) {
+          container.innerHTML = `
+            <div class="rounded-2xl p-8 bg-[#eef7ea]/65 border border-[#d4e8cc] text-center space-y-2.5">
+              <p class="text-sm font-extrabold text-[#1b4d2e]">Your cart is empty</p>
+              <p class="text-xs text-[#2e7d32]">Choose liveweight Goat/Sheep with colour preference or fresh Meat &amp; Organs from the menu.</p>
+              <button
+                type="button"
+                data-action="switch-section"
+                data-section="storefront"
+                class="px-4 py-2.5 rounded-xl bg-[#2e7d32] hover:bg-[#1b4d2e] text-white text-xs font-extrabold transition cursor-pointer"
+              >
+                Browse ARE meat Menu
+              </button>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = app.cart
+          .map((row, idx) => {
+            const unitSuffix = row.unit === '₹/kg' ? 'kg' : 'set';
+            return `
+              <div class="rounded-xl p-3.5 bg-[#eef7ea]/65 border border-[#d4e8cc] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="text-sm font-extrabold text-[#1b4d2e]">${escapeHtml(row.name)}</span>
+                    <span class="px-2 py-0.5 rounded bg-white border border-[#d4e8cc] text-[10px] font-bold text-[#2e7d32]">
+                      ${escapeHtml(row.group)}
+                    </span>
+                  </div>
+                  ${
+                    row.colour
+                      ? `<p class="text-[11px] font-extrabold text-[#2e7d32] mt-0.5">Colour Preference: ${escapeHtml(row.colour)}</p>`
+                      : ''
+                  }
+                  <p class="text-xs text-[#1b4d2e]/75 tabular-nums mt-0.5">
+                    ${formatINR(row.rate)} (${escapeHtml(row.unit)})
+                  </p>
+                </div>
+
+                <div class="flex items-center justify-between sm:justify-end gap-2.5 tabular-nums">
+                  <div class="flex items-center gap-1">
+                    <button
+                      type="button"
+                      data-action="cart-step"
+                      data-index="${idx}"
+                      data-delta="-1"
+                      class="w-7 h-7 rounded-lg bg-white hover:bg-[#d4e8cc] text-[#1b4d2e] border border-[#d4e8cc] font-extrabold text-xs cursor-pointer"
+                    >−</button>
+                    <span class="min-w-[52px] text-center text-xs font-extrabold text-[#1b4d2e]">
+                      ${escapeHtml(formatQty(row.qty))} ${unitSuffix}
+                    </span>
+                    <button
+                      type="button"
+                      data-action="cart-step"
+                      data-index="${idx}"
+                      data-delta="1"
+                      class="w-7 h-7 rounded-lg bg-white hover:bg-[#d4e8cc] text-[#1b4d2e] border border-[#d4e8cc] font-extrabold text-xs cursor-pointer"
+                    >+</button>
+                  </div>
+
+                  <span class="text-sm font-extrabold text-[#1b4d2e] min-w-[68px] text-right">
+                    ${formatINR(row.subtotal)}
+                  </span>
+
+                  <button
+                    type="button"
+                    data-action="remove-cart-item"
+                    data-index="${idx}"
+                    aria-label="Remove item"
+                    class="w-7 h-7 rounded-lg bg-white hover:bg-[#d4e8cc] text-[#1b4d2e] border border-[#d4e8cc] text-xs font-extrabold cursor-pointer"
+                  >×</button>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      function getFulfillmentBadgeClass(status) {
+        switch (status) {
+          case 'Delivered':
+            return 'bg-[#2e7d32] text-white border-[#2e7d32]';
+          case 'Out for Delivery':
+            return 'bg-[#1b4d2e] text-[#eef7ea] border-[#1b4d2e]';
+          case 'Preparing':
+          case 'Confirmed':
+            return 'bg-amber-100 text-amber-900 border-amber-300';
+          default:
+            return 'bg-[#eef7ea] text-[#1b4d2e] border-[#d4e8cc]';
+        }
+      }
+
+      function renderMyOrders() {
+        const container = document.getElementById('myOrdersListContainer');
+        if (!container) return;
+
+        const orders = getVisibleOrdersForCustomer().map((o, idx) =>
+          normalizeOrderRecord(o, idx, app.state.tokenPercent)
+        );
+
+        if (orders.length === 0) {
+          container.innerHTML = `
+            <div class="bg-white rounded-2xl p-8 border border-[#d4e8cc] text-center space-y-2.5">
+              <p class="text-sm font-extrabold text-[#1b4d2e]">No orders yet</p>
+              <p class="text-xs text-[#2e7d32]">Add items to your cart and place an order for Hyderabad doorstep delivery.</p>
+              <button
+                type="button"
+                data-action="switch-section"
+                data-section="storefront"
+                class="px-4 py-2.5 rounded-xl bg-[#2e7d32] hover:bg-[#1b4d2e] text-white text-xs font-extrabold transition cursor-pointer"
+              >
+                Start Shopping
+              </button>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = orders
+          .map((ord) => {
+            const currentIdx = Math.max(0, FULFILLMENT_STAGES.indexOf(ord.status));
+            const stepperHtml = FULFILLMENT_STAGES.map((stage, sIdx) => {
+              const done = sIdx <= currentIdx;
+              return `
+                <div class="flex-1 min-w-[58px]">
+                  <div class="h-1.5 rounded-full ${done ? 'bg-[#2e7d32]' : 'bg-[#d4e8cc]'}"></div>
+                  <span class="block text-[10px] mt-1 truncate ${done ? 'font-extrabold text-[#1b4d2e]' : 'font-semibold text-[#1b4d2e]/55'}">
+                    ${escapeHtml(stage)}
+                  </span>
+                </div>
+              `;
+            }).join('');
+
+            const linesHtml = ord.items
+              .map(
+                (it) => `
+                  <div class="flex items-center justify-between gap-2 py-1.5 border-b border-[#d4e8cc]/60 last:border-none text-xs">
+                    <div class="min-w-0">
+                      <span class="font-extrabold text-[#1b4d2e]">${escapeHtml(it.name)}</span>
+                      ${
+                        it.colour
+                          ? `<span class="ml-1.5 px-1.5 py-0.5 rounded bg-[#eef7ea] border border-[#d4e8cc] text-[10px] font-bold text-[#2e7d32]">${escapeHtml(it.colour)}</span>`
+                          : ''
+                      }
+                      <span class="block text-[11px] text-[#1b4d2e]/70 tabular-nums">
+                        ${escapeHtml(formatQty(it.qty))} × ${formatINR(it.rate)} (${escapeHtml(it.unit)})
+                      </span>
+                    </div>
+                    <span class="font-extrabold text-[#1b4d2e] tabular-nums shrink-0">${formatINR(it.subtotal)}</span>
+                  </div>
+                `
+              )
+              .join('');
+
+            return `
+              <article class="bg-white rounded-2xl p-4 sm:p-5 border border-[#d4e8cc] shadow-xs space-y-3.5">
+                <div class="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-[#d4e8cc]">
+                  <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <span class="text-sm font-extrabold text-[#1b4d2e] tabular-nums">${escapeHtml(ord.id)}</span>
+                      <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold border ${getFulfillmentBadgeClass(ord.status)}">
+                        ${escapeHtml(ord.status)}
+                      </span>
+                      <span class="text-[11px] font-semibold text-[#1b4d2e]/65 tabular-nums">${escapeHtml(ord.createdAt)}</span>
+                    </div>
+                    <p class="text-sm font-extrabold text-[#1b4d2e] mt-1">
+                      ${escapeHtml(ord.customerName)}
+                      ${ord.phone ? `<span class="text-xs font-bold text-[#2e7d32]">• ${escapeHtml(ord.phone)}</span>` : ''}
+                    </p>
+                    <p class="text-xs text-[#1b4d2e]/80 mt-0.5">${escapeHtml(ord.address)}</p>
+                    <p class="text-[11px] font-bold text-[#2e7d32] mt-0.5">
+                      Slot: ${escapeHtml(ord.slot)} • Token via ${escapeHtml(ord.tokenPaymentMethod)}
+                    </p>
+                  </div>
+
+                  <div class="text-right tabular-nums">
+                    <span class="block text-[10px] font-extrabold uppercase text-[#2e7d32]">Order Total</span>
+                    <span class="text-lg font-extrabold text-[#1b4d2e]">${formatINR(ord.total)}</span>
+                  </div>
+                </div>
+
+                <!-- Real-Time Fulfillment Progress Bar -->
+                <div class="flex items-start gap-1.5 overflow-x-auto pb-0.5">
+                  ${stepperHtml}
+                </div>
+
+                <!-- Itemized Breakdown -->
+                <div class="bg-[#eef7ea]/55 rounded-xl px-3.5 py-2 border border-[#d4e8cc]">
+                  ${linesHtml}
+                </div>
+
+                <!-- Token Amount, Paid/Pending Status & Balance Due -->
+                <div class="bg-[#eef7ea] rounded-xl p-3 border border-[#d4e8cc] grid grid-cols-3 gap-2 text-xs tabular-nums">
+                  <div>
+                    <span class="block text-[10px] font-extrabold uppercase text-[#2e7d32]">Token (${escapeHtml(ord.tokenPercent)}%)</span>
+                    <span class="font-extrabold text-[#1b4d2e] text-sm">${formatINR(ord.tokenAmount)}</span>
+                    <span class="block text-[10px] font-bold ${ord.tokenCollected ? 'text-[#2e7d32]' : 'text-[#1b4d2e]/75'}">
+                      ${ord.tokenCollected ? 'Token Paid ✓' : 'Token Pending'}
+                    </span>
+                  </div>
+                  <div>
+                    <span class="block text-[10px] font-extrabold uppercase text-[#2e7d32]">Balance Due</span>
+                    <span class="font-extrabold text-[#1b4d2e] text-sm">${formatINR(ord.balanceDue)}</span>
+                    <span class="block text-[10px] font-semibold text-[#1b4d2e]/70">On Delivery</span>
+                  </div>
+                  <div class="text-right">
+                    <span class="block text-[10px] font-extrabold uppercase text-[#2e7d32]">Total</span>
+                    <span class="font-extrabold text-[#2e7d32] text-sm">${formatINR(ord.total)}</span>
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+      }
+
+      function populateSyncModal() {
+        const r = document.getElementById('inputRoomCode');
+        const p = document.getElementById('inputSyncPin');
+        const f = document.getElementById('inputFirebaseUrl');
+        const ta = document.getElementById('jsonSnapshotTextarea');
+        const ts = document.getElementById('syncTimestampLabel');
+
+        if (r) r.value = app.config.roomCode;
+        if (p) p.value = app.config.pin;
+        if (f) f.value = app.config.firebaseUrl;
+        if (ta) ta.value = JSON.stringify(app.state, null, 2);
+        if (ts) ts.textContent = `Updated: ${new Date(app.state.updatedAt).toLocaleString('en-IN')}`;
+      }
+
+      function renderAll() {
+        try {
+          renderHeader();
+          renderStorefront();
+          renderCartAndCheckout();
+          renderMyOrders();
+          setActiveSection(app.activeSection);
+
+          const modal = document.getElementById('syncModal');
+          if (modal && !modal.classList.contains('hidden')) {
+            populateSyncModal();
+          }
+        } catch (err) {
+          console.error('Render error:', err);
+        }
+      }
+
+      // -----------------------------------------------------------------------
+      // DELEGATED EVENT LISTENERS
+      // -----------------------------------------------------------------------
+      document.addEventListener('click', async (e) => {
+        try {
+          const btn = e.target && e.target.closest ? e.target.closest('[data-action]') : null;
+          if (!btn) return;
+
+          const action = btn.getAttribute('data-action');
+
+          if (action === 'switch-section') {
+            setActiveSection(btn.getAttribute('data-section') || 'storefront');
+            return;
+          }
+
+          if (action === 'filter-category') {
+            app.categoryFilter = btn.getAttribute('data-filter') || 'ALL';
+            renderStorefront();
+            return;
+          }
+
+          if (action === 'clear-store-search') {
+            app.searchQuery = '';
+            const inp = document.getElementById('storeSearchInput');
+            if (inp) {
+              inp.value = '';
+              inp.focus();
+            }
+            renderStorefront();
+            return;
+          }
+
+          if (action === 'step-qty') {
+            const itemId = btn.getAttribute('data-item-id');
+            const delta = Number(btn.getAttribute('data-delta') || 1);
+            const item = app.state.catalog.find((c) => c.id === itemId);
+            if (!item) return;
+
+            const step = item.step || 0.5;
+            const minQty = item.minQty || step;
+            const maxQty = item.maxQty || 50;
+            const current = getItemSelectedQty(item);
+            const next = Math.min(maxQty, Math.max(minQty, Number((current + delta * step).toFixed(2))));
+            app.selectedQtys[itemId] = next;
+            renderStorefront();
+            return;
+          }
+
+          if (action === 'add-to-cart') {
+            const itemId = btn.getAttribute('data-item-id');
+            if (itemId) addToCart(itemId);
+            return;
+          }
+
+          if (action === 'cart-step') {
+            const idx = Number(btn.getAttribute('data-index'));
+            const delta = Number(btn.getAttribute('data-delta') || 1);
+            const row = app.cart[idx];
+            if (!row) return;
+
+            const step = row.step || 0.5;
+            const nextQty = Number((Number(row.qty) + delta * step).toFixed(2));
+            if (nextQty <= 0) {
+              app.cart.splice(idx, 1);
+            } else {
+              row.qty = nextQty;
+              row.subtotal = Math.round(nextQty * row.rate);
+            }
+            persistCart();
+            renderHeader();
+            renderCartAndCheckout();
+            return;
+          }
+
+          if (action === 'remove-cart-item') {
+            const idx = Number(btn.getAttribute('data-index'));
+            if (idx >= 0 && idx < app.cart.length) {
+              app.cart.splice(idx, 1);
+              persistCart();
+              renderHeader();
+              renderCartAndCheckout();
+            }
+            return;
+          }
+
+          if (action === 'clear-cart') {
+            app.cart = [];
+            persistCart();
+            renderHeader();
+            renderCartAndCheckout();
+            showToast('Cart cleared');
+            return;
+          }
+
+          if (action === 'open-sync') {
+            populateSyncModal();
+            const m = document.getElementById('syncModal');
+            if (m) m.classList.remove('hidden');
+            return;
+          }
+
+          if (action === 'close-sync') {
+            const m = document.getElementById('syncModal');
+            if (m) m.classList.add('hidden');
+            return;
+          }
+
+          if (action === 'save-sync-config') {
+            const r = document.getElementById('inputRoomCode');
+            const p = document.getElementById('inputSyncPin');
+            const f = document.getElementById('inputFirebaseUrl');
+
+            app.config.roomCode = (r?.value || 'AREMEAT-HYD-01').trim().toUpperCase() || 'AREMEAT-HYD-01';
+            app.config.pin = (p?.value || '1234').trim() || '1234';
+            app.config.firebaseUrl = (f?.value || '').trim().replace(/\/+$/, '');
+
+            saveConfig();
+            bindBroadcastChannel();
+            startFirebaseRealtime();
+            await pullLatestFromSync(true);
+            renderAll();
+            showToast(`Connected to ${app.config.roomCode}`);
+            return;
+          }
+
+          if (action === 'pull-sync-now') {
+            await pullLatestFromSync(false);
+            return;
+          }
+
+          if (action === 'push-sync-now') {
+            broadcastLocalState('Pushed local state');
+            if (app.config.firebaseUrl) await pushFullStateToFirebase(false);
+            return;
+          }
+
+          if (action === 'copy-share-link') {
+            const url = new URL(window.location.href.split('?')[0]);
+            if (app.config.firebaseUrl) url.searchParams.set('fb', app.config.firebaseUrl);
+            url.searchParams.set('room', app.config.roomCode);
+            url.searchParams.set('pin', app.config.pin);
+
+            const temp = document.createElement('textarea');
+            temp.value = url.toString();
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+              document.execCommand('copy');
+            } catch (_) {}
+            document.body.removeChild(temp);
+            showToast('Copied pre-configured Customer URL');
+            return;
+          }
+
+          if (action === 'copy-sync-json') {
+            const ta = document.getElementById('jsonSnapshotTextarea');
+            const jsonStr = JSON.stringify(app.state, null, 2);
+            if (ta) {
+              ta.value = jsonStr;
+              ta.select();
+              try {
+                document.execCommand('copy');
+              } catch (_) {}
+            }
+            showToast('Copied JSON snapshot');
+            return;
+          }
+
+          if (action === 'download-sync-json') {
+            const jsonStr = JSON.stringify(app.state, null, 2);
+            const blob = new Blob([jsonStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `are-meat-customer-${app.config.roomCode.toLowerCase()}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('Downloaded .json snapshot');
+            return;
+          }
+
+          if (action === 'trigger-json-upload') {
+            const up = document.getElementById('jsonUploadInput');
+            if (up) {
+              up.value = '';
+              up.click();
+            }
+            return;
+          }
+
+          if (action === 'apply-pasted-json') {
+            const ta = document.getElementById('jsonSnapshotTextarea');
+            if (!ta || !ta.value.trim()) {
+              showToast('Paste JSON first');
+              return;
+            }
+            try {
+              const parsed = JSON.parse(ta.value);
+              const normalized = normalizeStatePayload(parsed);
+              if (!normalized) throw new Error('Invalid JSON');
+              app.state = normalized;
+              broadcastLocalState('Imported JSON & synced');
+            } catch (_) {
+              showToast('Invalid JSON snapshot');
+            }
+          }
+        } catch (err) {
+          console.error('Click handler error:', err);
+        }
+      });
+
+      document.addEventListener('change', async (e) => {
+        try {
+          const target = e.target;
+          if (!target) return;
+
+          if (target.matches('[data-action="select-colour"]')) {
+            const itemId = target.getAttribute('data-item-id');
+            if (itemId) {
+              app.selectedColours[itemId] = target.value;
+            }
+            return;
+          }
+
+          if (target.matches('[data-action="direct-qty"]')) {
+            const itemId = target.getAttribute('data-item-id');
+            const item = app.state.catalog.find((c) => c.id === itemId);
+            if (!item) return;
+
+            const minQty = item.minQty || item.step || 0.5;
+            const maxQty = item.maxQty || 50;
+            const parsed = Number(target.value);
+            const clamped = Number.isFinite(parsed)
+              ? Math.min(maxQty, Math.max(minQty, parsed))
+              : item.defaultQty || minQty;
+            app.selectedQtys[itemId] = clamped;
+            renderStorefront();
+            return;
+          }
+
+          if (target.id === 'jsonUploadInput') {
+            const file = target.files && target.files[0];
+            if (!file) return;
+            try {
+              const text = await file.text();
+              const parsed = JSON.parse(text);
+              const normalized = normalizeStatePayload(parsed);
+              if (!normalized) throw new Error('Invalid JSON');
+              app.state = normalized;
+              broadcastLocalState(`Imported ${file.name}`);
+            } catch (_) {
+              showToast('Invalid .json file');
+            }
+          }
+        } catch (err) {
+          console.error('Change handler error:', err);
+        }
+      });
+
+      document.addEventListener('input', (e) => {
+        if (e.target && e.target.id === 'storeSearchInput') {
+          app.searchQuery = e.target.value || '';
+          renderStorefront();
+        }
+      });
+
+      document.getElementById('checkoutForm')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (app.cart.length === 0) {
+          showToast('Add items to cart before placing an order');
+          setActiveSection('storefront');
+          return;
+        }
+
+        const nameEl = document.getElementById('custNameInput');
+        const phoneEl = document.getElementById('custPhoneInput');
+        const addrEl = document.getElementById('custAddressInput');
+        const slotEl = document.getElementById('custSlotSelect');
+        const payEl = document.getElementById('custTokenPaySelect');
+
+        const customerName = (nameEl?.value || '').trim();
+        const rawPhone = (phoneEl?.value || '').trim();
+        const address = (addrEl?.value || '').trim();
+        const slot = slotEl?.value || 'Morning 7–10 AM';
+        const tokenPaymentMethod = payEl?.value || 'UPI';
+
+        if (!customerName || !rawPhone || !address) {
+          showToast('Please enter your name, mobile number & Hyderabad address');
+          return;
+        }
+
+        const formattedPhone = rawPhone.startsWith('+91') ? rawPhone : `+91 ${rawPhone}`;
+        const orderTotal = app.cart.reduce((s, r) => s + (Number(r.subtotal) || 0), 0);
+        const tokenCalc = computeTokenBreakdown(orderTotal, app.state.tokenPercent, false);
+        const orderId = `ORD-${Math.floor(1000 + Math.random() * 9000)}`;
+
+        const newOrder = {
+          id: orderId,
+          createdAt: new Date().toLocaleString('en-IN', {
+            hour: '2-digit',
+            minute: '2-digit',
+            day: '2-digit',
+            month: 'short'
+          }),
+          customerName,
+          phone: formattedPhone,
+          address,
+          slot,
+          channel: `Customer App (${tokenPaymentMethod})`,
+          tokenPaymentMethod,
+          status: 'Pending',
+          items: app.cart.map((r) => ({
+            itemId: r.itemId,
+            name: r.name,
+            group: r.group,
+            colour: r.colour || '',
+            qty: r.qty,
+            unit: r.unit,
+            rate: r.rate,
+            subtotal: r.subtotal
+          })),
+          total: tokenCalc.total,
+          tokenPercent: tokenCalc.tokenPercent,
+          tokenAmount: tokenCalc.tokenAmount,
+          balanceDue: tokenCalc.balanceDue,
+          tokenCollected: false
+        };
+
+        app.state.orders = [newOrder, ...(Array.isArray(app.state.orders) ? app.state.orders : [])];
+        app.myOrderIds = [orderId, ...app.myOrderIds.filter((id) => id !== orderId)];
+        persistMyOrderIds();
+
+        app.cart = [];
+        persistCart();
+
+        if (nameEl) nameEl.value = '';
+        if (phoneEl) phoneEl.value = '';
+        if (addrEl) addrEl.value = '';
+
+        broadcastLocalState(`Order ${orderId} placed!`);
+        setActiveSection('orders');
+
+        if (app.config.firebaseUrl) {
+          await pushOrderAtomicallyToFirebase(newOrder, false);
+        }
+      });
+
+      document.getElementById('syncModal')?.addEventListener('click', (e) => {
+        if (e.target && e.target.id === 'syncModal') {
+          e.target.classList.add('hidden');
+        }
+      });
+
+      window.addEventListener('beforeunload', () => {
+        stopFirebaseRealtime();
+        if (app.bc) {
+          try { app.bc.close(); } catch (_) {}
+        }
+      });
+
+      // -----------------------------------------------------------------------
+      // FAULT-TOLERANT INITIALIZATION
+      // -----------------------------------------------------------------------
+      let initialized = false;
+      function initCustomerApp() {
+        if (initialized) {
+          renderAll();
+          return;
+        }
+        initialized = true;
+        try {
+          loadInitialState();
+          renderAll();
+          if (app.config.firebaseUrl) {
+            pullLatestFromSync(true);
+          }
+        } catch (err) {
+          console.error('Initialization error:', err);
+          renderAll();
+        }
+      }
+
+      initCustomerApp();
+      if (document.readyState === 'loading') {
+        window.addEventListener('DOMContentLoaded', initCustomerApp);
+      }
+    })();
+  </script>
+</body>
+</html>
