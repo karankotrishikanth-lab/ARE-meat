@@ -3,1948 +3,1439 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ARE MEAT — Live weight at your doorstep</title>
+  <title>ARE meat — Live Weight at Your Door Steps</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <script>
-    // Configure custom Olive Green, sage, parchment, and brass design tokens
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            sans: ["Inter", "system-ui", "-apple-system", "BlinkMacSystemFont", "sans-serif"]
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
           },
           colors: {
-            oliveDeep: "#2c361a",
-            olivePrimary: "#3f4d26",
-            oliveAccent: "#4b5d2b",
-            sageBg: "#f4f6ef",
-            sageSurface: "#e8ede0",
-            sageSoft: "#dce4ce",
-            parchment: "#fbfcf8",
-            oliveInk: "#1d2412",
-            oliveMuted: "#53613c",
-            brass: "#b8862d",
-            oliveBorder: "#c8d2b6"
-          }
-        }
-      }
+            olive: {
+              DEFAULT: '#3d5229',
+              dark: '#283618',
+              light: '#556b2f',
+              muted: '#6b7f3b',
+            },
+            pista: {
+              DEFAULT: '#d8f3dc',
+              soft: '#eefaf0',
+              deep: '#b7e4c7',
+              accent: '#74c69d',
+            },
+          },
+        },
+      },
     };
   </script>
   <style>
-    /* Base storefront surface and smooth card elevation */
-    html, body {
-      background-color: #f4f6ef;
-      color: #1d2412;
-      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-      overflow-x: hidden;
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #eefaf0;
+      color: #283618;
+      -webkit-tap-highlight-color: transparent;
     }
-
-    .option-card {
-      background: linear-gradient(170deg, #fbfcf8 0%, #f4f6ef 100%);
-      border: 1.5px solid #c8d2b6;
-      transition: transform 140ms ease, border-color 140ms ease, box-shadow 140ms ease, background 140ms ease;
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
     }
-
-    .option-card:hover {
-      border-color: #4b5d2b;
-      transform: translateY(-1px);
-      box-shadow: 0 10px 22px -14px rgba(44, 54, 26, 0.35);
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
     }
-
-    .option-card.is-selected {
-      border-color: #3f4d26;
-      background: linear-gradient(170deg, #ffffff 0%, #e8ede0 100%);
-      box-shadow: 0 0 0 2px rgba(184, 134, 45, 0.45), 0 12px 24px -14px rgba(44, 54, 26, 0.35);
-    }
-
-    /* Compact artwork box to prevent oversized icons/images on mobile & desktop */
-    .art-box {
-      width: 100%;
-      height: 104px;
-      max-height: 104px;
-      border-radius: 14px;
-      overflow: hidden;
-      background-color: #e8ede0;
-      border: 1px solid #c8d2b6;
-    }
-
-    @media (min-width: 640px) {
-      .art-box {
-        height: 116px;
-        max-height: 116px;
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
       }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .step-enter {
+      animation: fadeSlideIn 0.22s ease-out forwards;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col bg-sageBg text-oliveInk antialiased">
-  <!-- Sticky Top Brand & Guided Navigation Bar -->
-  <header class="sticky top-0 z-30 bg-parchment/95 backdrop-blur border-b border-oliveBorder">
-    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-      <!-- Brand Mark + Title + Required Tagline -->
-      <div class="flex items-center gap-3 min-w-0">
-        <div class="w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl bg-gradient-to-br from-oliveDeep to-oliveAccent flex items-center justify-center text-parchment border border-brass/50 shrink-0 shadow-xs">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3v3" />
-            <path d="M7.5 8.5L5.5 6.5" />
-            <path d="M16.5 8.5L18.5 6.5" />
-            <rect x="4" y="9.5" width="16" height="9.5" rx="3" />
-            <path d="M9 14.5h6" />
+<body class="min-h-screen flex flex-col items-center bg-pista-soft text-olive-dark selection:bg-pista selection:text-olive-dark">
+  <!-- Mobile-first App Frame -->
+  <div id="appShell" class="w-full max-w-[480px] min-h-screen bg-white shadow-xl flex flex-col border-x border-pista-deep/70 relative">
+
+    <!-- Top Brand Header (No sync status badge or settings/sync controls) -->
+    <header class="sticky top-0 z-30 bg-olive text-white px-4 pt-3.5 pb-3 shadow-md">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-3 min-w-0">
+          <button
+            type="button"
+            id="backBtn"
+            onclick="goBack()"
+            aria-label="Go Back"
+            class="hidden p-2 rounded-xl bg-olive-dark/80 hover:bg-olive-dark text-pista border border-white/15 transition shrink-0"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="text-xl font-extrabold tracking-tight leading-none">ARE meat</span>
+            </div>
+            <p class="text-xs text-pista-deep font-medium mt-1 tracking-wide">
+              live weight at your door steps
+            </p>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onclick="openOrdersModal()"
+          aria-label="My Orders"
+          class="px-3 py-2 rounded-xl bg-olive-dark/85 hover:bg-olive-dark text-pista border border-white/15 transition relative flex items-center gap-1.5 text-xs font-bold shrink-0"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
           </svg>
-        </div>
-        <div class="min-w-0">
-          <h1 id="brand-name" class="text-lg sm:text-xl font-extrabold tracking-tight text-oliveInk truncate">ARE MEAT</h1>
-          <p id="brand-caption" class="text-xs sm:text-sm font-medium text-oliveMuted truncate">Live weight at your doorstep</p>
-        </div>
+          <span>My Orders</span>
+          <span
+            id="ordersCountBadge"
+            class="hidden bg-amber-400 text-olive-dark text-[10px] font-extrabold min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center"
+          >0</span>
+        </button>
       </div>
 
-      <!-- Sync Status Indicator + Refresh Trigger -->
-      <button
-        id="sync-btn"
-        type="button"
-        onclick="syncConfig(true)"
-        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-sageSurface hover:bg-sageSoft border border-oliveBorder text-xs font-bold text-oliveInk shrink-0 transition"
-        title="Refresh live rates and catalog"
-      >
-        <span id="sync-dot" class="w-2 h-2 rounded-full bg-brass"></span>
-        <span id="sync-text">Syncing…</span>
-        <svg id="sync-spin" class="w-3.5 h-3.5 text-oliveMuted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 12a9 9 0 1 1-2.64-6.36" />
-          <path d="M21 3v6h-6" />
-        </svg>
-      </button>
-    </div>
+      <!-- Guided Selection Breadcrumb Trail -->
+      <div id="breadcrumbBar" class="mt-3 pt-2.5 border-t border-white/15 flex items-center gap-1.5 overflow-x-auto no-scrollbar text-xs"></div>
+    </header>
 
-    <!-- Step Navigation Controls: Back, Step Chips, Restart -->
-    <div class="max-w-3xl mx-auto px-4 py-2 border-t border-oliveBorder/70 bg-sageBg/80 flex items-center justify-between gap-2">
-      <button
-        id="back-btn"
-        type="button"
-        onclick="goBack()"
-        class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-parchment hover:bg-sageSoft disabled:opacity-35 disabled:pointer-events-none border border-oliveBorder text-xs font-bold text-oliveInk shrink-0 transition"
-      >
-        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="m15 18-6-6 6-6" />
-        </svg>
-        <span>Back</span>
-      </button>
+    <!-- Validation / Notification Banner (replaces alert()) -->
+    <div id="toastBanner" class="hidden mx-4 mt-3 px-3.5 py-2.5 rounded-2xl text-xs font-semibold border shadow-sm transition-all"></div>
 
-      <div id="step-pills" class="flex items-center gap-1 overflow-x-auto whitespace-nowrap py-0.5 text-[11px] font-semibold text-oliveMuted"></div>
+    <!-- Main Guided Step Content -->
+    <main id="mainContent" class="flex-1 px-4 py-4 pb-24"></main>
 
+    <!-- Sticky Bottom Bar -->
+    <footer class="sticky bottom-0 z-20 bg-white/95 backdrop-blur border-t border-pista-deep px-4 py-2.5 flex items-center justify-between gap-2">
       <button
         type="button"
-        onclick="restartOrder()"
-        class="px-2.5 py-1.5 rounded-lg text-xs font-bold text-oliveMuted hover:text-oliveInk hover:bg-sageSurface shrink-0 transition"
+        onclick="resetFlow()"
+        class="px-3.5 py-2.5 rounded-xl text-xs font-bold bg-pista text-olive-dark hover:bg-pista-deep transition shrink-0"
       >
-        Restart
+        Start Over
       </button>
-    </div>
+      <div id="footerSummary" class="text-right text-xs font-medium text-olive-dark/80 truncate">
+        Choose Goat (Bakra) or Sheep (Potla)
+      </div>
+    </footer>
+  </div>
 
-    <!-- Progress Bar -->
-    <div class="w-full h-1 bg-sageSurface">
-      <div id="progress-bar" class="h-full bg-gradient-to-r from-oliveDeep via-olivePrimary to-brass transition-all duration-300" style="width: 20%;"></div>
+  <!-- My Orders & Receipts Modal -->
+  <div id="ordersModal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-[480px] max-h-[86vh] rounded-t-3xl sm:rounded-3xl overflow-hidden flex flex-col shadow-2xl border border-pista-deep">
+      <div class="bg-olive text-white px-5 py-4 flex items-center justify-between">
+        <div>
+          <h2 class="text-base font-extrabold">My Orders &amp; Receipts</h2>
+          <p class="text-xs text-pista-deep">Saved order history &amp; itemised receipts</p>
+        </div>
+        <button
+          type="button"
+          onclick="closeOrdersModal()"
+          aria-label="Close My Orders"
+          class="p-2 rounded-xl bg-olive-dark text-pista hover:bg-black/25 transition"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="ordersListContainer" class="p-4 overflow-y-auto space-y-3 text-xs"></div>
     </div>
-  </header>
-
-  <!-- Main Customer Ordering Flow -->
-  <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-5 sm:py-7">
-    <!-- Status / Validation Banner -->
-    <div id="banner" class="hidden mb-4 p-3.5 rounded-2xl border text-xs sm:text-sm flex items-start justify-between gap-3" role="status">
-      <div id="banner-msg" class="font-medium leading-relaxed"></div>
-      <button type="button" onclick="hideBanner()" class="text-xs font-bold px-1.5 opacity-75 hover:opacity-100">✕</button>
-    </div>
-
-    <!-- Dynamic Step View -->
-    <section id="step-container" class="space-y-5"></section>
-  </main>
-
-  <!-- Customer Storefront Footer (No Admin Panel / No Admin Controls) -->
-  <footer class="border-t border-oliveBorder bg-sageSurface py-4 px-4 mt-8">
-    <div class="max-w-3xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-1.5 text-xs text-oliveMuted">
-      <span id="footer-brand" class="font-bold text-oliveInk">ARE MEAT — Live weight at your doorstep</span>
-      <span id="footer-status">Fresh meat cuts, organs &amp; doorstep live-weight livestock</span>
-    </div>
-  </footer>
+  </div>
 
   <script>
     // =========================================================================
-    // 1. BACKEND ENDPOINT & DEFAULT RATES / CATALOG
+    // 1. SILENT BACKGROUND ENDPOINT & DEFAULT PRICING / MEDIA DATA
     // =========================================================================
-    const ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbxdRfhtXXFg50a1bzpYxvSkVRkclC6Qxdg3DKpf9tvdMMzFfd4SzQhk4pJgexc8F7oe/exec";
+    // Optional Google Apps Script Web App URL for silent background sync:
+    const BACKEND_ENDPOINT_URL = '';
 
-    const DEFAULT_CONFIG = {
-      brand: {
-        name: "ARE MEAT",
-        caption: "Live weight at your doorstep"
-      },
-      meatRates: {
-        mutton: {
-          curry_cut: 880,
-          biryani: 900,
-          keema: 920,
-          boneless: 980
-        },
-        organs: {
-          boti_kg: 450,
-          paya_4pcs: 320,
-          head_paya: 650,
-          full_set: 1050
-        }
-      },
-      livestockRates: {
-        goat: {
-          any: 480,
-          zed_black: 520,
-          pure_white: 510,
-          brown: 500
-        },
-        sheep_short: {
-          any: 430,
-          zed_black: 460,
-          pure_white: 450,
-          brown: 440
-        },
-        sheep_long: {
-          malwa: {
-            any: 510,
-            zed_black: 550,
-            pure_white: 540,
-            brown: 530
-          },
-          dumba: {
-            any: 540,
-            zed_black: 590,
-            pure_white: 580,
-            brown: 560
-          }
-        }
-      },
-      colours: [
-        { key: "any", label: "Any Colour", hex: "#C2A374" },
-        { key: "zed_black", label: "Zed Black", hex: "#181A14" },
-        { key: "pure_white", label: "Pure White", hex: "#F7F8F4" },
-        { key: "brown", label: "Brown", hex: "#7A421E" }
-      ],
-      pictures: {},
-      settings: {
-        tokenPct: 20,
-        whatsappNumber: "919849000000"
-      }
+    const DEFAULT_COLOUR_PRICING = [
+      { colour: 'Any colour', extra_price_per_kg: 0 },
+      { colour: 'White', extra_price_per_kg: 20 },
+      { colour: 'Black', extra_price_per_kg: 20 },
+      { colour: 'Brown', extra_price_per_kg: 15 },
+    ];
+
+    const DEFAULT_MEDIA_ASSETS = {
+      goat: { asset_key: 'goat', label: 'Goat (Bakra)', image_url: '' },
+      sheep: { asset_key: 'sheep', label: 'Sheep (Potla)', image_url: '' },
+      short_tail: { asset_key: 'short_tail', label: 'Short tail', image_url: '' },
+      long_tail: { asset_key: 'long_tail', label: 'Long tail', image_url: '' },
+      malwa: { asset_key: 'malwa', label: 'Malwa', image_url: '' },
+      dumba: { asset_key: 'dumba', label: 'Dumba', image_url: '' },
+      male: { asset_key: 'male', label: 'Male', image_url: '' },
+      female: { asset_key: 'female', label: 'Female', image_url: '' },
+      boti: { asset_key: 'boti', label: 'Boti', image_url: '' },
+      paya: { asset_key: 'paya', label: 'Paya (4 pieces)', image_url: '' },
+      head_with_paya: { asset_key: 'head_with_paya', label: 'Head with paya', image_url: '' },
+      organ_set: { asset_key: 'organ_set', label: 'Set (boti, paya, head)', image_url: '' },
     };
 
-    const MUTTON_OPTIONS = [
-      { key: "curry_cut", name: "Curry Cut", subtitle: "Balanced bone-in cuts for curries", unit: "kg", step: 0.5, min: 0.5, qty: 1 },
-      { key: "biryani", name: "Biryani Cut", subtitle: "Meaty portions cut for dum biryani", unit: "kg", step: 0.5, min: 0.5, qty: 1 },
-      { key: "keema", name: "Keema", subtitle: "Freshly minced mutton for kebabs & gravies", unit: "kg", step: 0.5, min: 0.5, qty: 1 },
-      { key: "boneless", name: "Boneless", subtitle: "Trimmed boneless meat for roasts & tikkas", unit: "kg", step: 0.5, min: 0.5, qty: 1 }
+    // Individual item pricing templates per animal profile
+    const ITEM_TEMPLATES = [
+      // Mutton cuts (per kg)
+      { code: 'BIRYANI', category: 'Meat', sub_category: 'Mutton', item_name: 'Biryani cut', unit: 'per_kg', unit_label: 'kg', base_price: 800, default_qty: 1, step: 0.5, min: 0.5, media_key: 'goat' },
+      { code: 'CURRY', category: 'Meat', sub_category: 'Mutton', item_name: 'Curry cut', unit: 'per_kg', unit_label: 'kg', base_price: 780, default_qty: 1, step: 0.5, min: 0.5, media_key: 'goat' },
+      { code: 'BONELESS', category: 'Meat', sub_category: 'Mutton', item_name: 'Boneless', unit: 'per_kg', unit_label: 'kg', base_price: 950, default_qty: 1, step: 0.5, min: 0.5, media_key: 'goat' },
+      { code: 'KHEEMA', category: 'Meat', sub_category: 'Mutton', item_name: 'Kheema', unit: 'per_kg', unit_label: 'kg', base_price: 850, default_qty: 1, step: 0.5, min: 0.5, media_key: 'goat' },
+
+      // Organs (per piece / per set)
+      { code: 'BOTI', category: 'Meat', sub_category: 'Organs', item_name: 'Boti', unit: 'per_piece', unit_label: 'pc', base_price: 250, default_qty: 1, step: 1, min: 1, media_key: 'boti' },
+      { code: 'PAYA_4', category: 'Meat', sub_category: 'Organs', item_name: 'Paya (4 pieces)', unit: 'per_set', unit_label: 'set (4 pcs)', base_price: 300, default_qty: 1, step: 1, min: 1, media_key: 'paya' },
+      { code: 'HEAD_PAYA', category: 'Meat', sub_category: 'Organs', item_name: 'Head with paya', unit: 'per_set', unit_label: 'set', base_price: 550, default_qty: 1, step: 1, min: 1, media_key: 'head_with_paya' },
+      { code: 'ORGAN_SET', category: 'Meat', sub_category: 'Organs', item_name: 'Set (boti, paya, head)', unit: 'per_set', unit_label: 'full set', base_price: 750, default_qty: 1, step: 1, min: 1, media_key: 'organ_set' },
+
+      // Livestock (per approx kg + colour extra per kg)
+      { code: 'LIVE_WT', category: 'Livestock', sub_category: 'Live Weight', item_name: 'Live Animal', unit: 'per_approx_kg', unit_label: 'approx kg', base_price: 450, default_qty: 15, step: 1, min: 5, media_key: null },
     ];
 
-    const ORGAN_OPTIONS = [
-      { key: "boti_kg", name: "Boti (per kg)", subtitle: "Cleaned boti priced per kg", unit: "kg", step: 0.5, min: 0.5, qty: 1 },
-      { key: "paya_4pcs", name: "Paya (Set of 4 pcs)", subtitle: "4 trotters per set", unit: "set (4 pcs)", step: 1, min: 1, qty: 1 },
-      { key: "head_paya", name: "Head with Paya", subtitle: "Whole head with 4 paya", unit: "set", step: 1, min: 1, qty: 1 },
-      { key: "full_set", name: "Full Set (Boti, Paya, Head)", subtitle: "Complete organs set", unit: "full set", step: 1, min: 1, qty: 1 }
-    ];
+    /**
+     * Builds the full 72-SKU catalog across Goat and Sheep profiles
+     * with individual pricing hooks by animal, tail type, breed, and gender.
+     */
+    function buildDefaultCatalog() {
+      const profiles = [];
 
-    const PREP_CHOICES = [
-      "Standard Fresh Cut / Cleaned",
-      "Extra Small Pieces",
-      "Large Curry / Cooking Pieces"
-    ];
-
-    const DELIVERY_SLOTS = [
-      "Morning (6:00 AM – 9:00 AM)",
-      "Midday (9:30 AM – 12:30 PM)",
-      "Evening (4:00 PM – 7:00 PM)"
-    ];
-
-    const STEPS = ["location", "type", "category", "sub_colour", "checkout"];
-
-    // =========================================================================
-    // 2. APPLICATION STATE
-    // =========================================================================
-    function cloneDefaults() {
-      return JSON.parse(JSON.stringify(DEFAULT_CONFIG));
-    }
-
-    const appState = {
-      config: cloneDefaults(),
-      syncMode: "default", // "syncing" | "live" | "default"
-      isSyncing: false,
-      stepIdx: 0,
-      trail: [],
-      // For Sheep: "tail" -> (if long: "breed") -> "colour"
-      sheepStage: "tail",
-      submitting: false,
-      submittedOrder: null,
-      locating: false,
-      order: {
-        locationMode: "manual", // "live" | "manual"
-        area: "",
-        pin: "",
-        landmark: "",
-        lat: null,
-        lng: null,
-        gpsNote: "",
-        slot: DELIVERY_SLOTS[0],
-        mainType: "", // "meat" | "livestock"
-        meatGroup: "", // "mutton" | "organs"
-        meatKey: "", // cut or organ key
-        prepChoice: PREP_CHOICES[0],
-        livestockGroup: "", // "goat" | "sheep"
-        sheepTail: "", // "short" | "long"
-        sheepBreed: "", // "malwa" | "dumba"
-        colourKey: "any",
-        qty: 1,
-        customerName: "",
-        customerPhone: "",
-        notes: ""
-      }
-    };
-
-    // =========================================================================
-    // 3. CONFIG LOADING WITH FETCH + JSONP FALLBACK + GRACEFUL DEFAULTS
-    // =========================================================================
-    function syncConfig(userTriggered = false) {
-      if (appState.isSyncing) return;
-      appState.isSyncing = true;
-      setSyncIndicator("syncing", "Syncing…");
-
-      const stamp = "t=" + Date.now();
-      const url = ENDPOINT_URL + (ENDPOINT_URL.includes("?") ? "&" : "?") + stamp;
-
-      fetchWithTimeout(url, 4500)
-        .then((res) => {
-          if (!res.ok) throw new Error("HTTP " + res.status);
-          return res.json();
-        })
-        .then((data) => {
-          if (data && data.ok === true && data.config) {
-            return { ok: true, payload: data };
-          }
-          return fetchJsonp(stamp, 4500);
-        })
-        .catch(() => fetchJsonp(stamp, 4500))
-        .then((result) => {
-          appState.isSyncing = false;
-          if (result && result.ok === true && result.payload && result.payload.config) {
-            mergeConfig(result.payload.config, result.payload.meta || {});
-            setSyncIndicator("live", "Live Rates");
-            updateFooterTimestamp(result.payload.meta);
-            renderBrand();
-            renderCurrentStep();
-            if (userTriggered) {
-              showBanner("success", "Live rates and settings synced from backend.");
-            }
-          } else {
-            // Graceful fallback to built-in default rates
-            setSyncIndicator("default", "Default Rates");
-            renderBrand();
-            renderCurrentStep();
-            if (userTriggered) {
-              showBanner("info", "Showing standard rates. Tap 'Default Rates' to retry live sync.");
-            }
-          }
+      // Goat -> Male / Female
+      ['Male', 'Female'].forEach((gender) => {
+        profiles.push({
+          prefix: `GOAT-${gender.slice(0, 1).toUpperCase()}`,
+          animal: 'Goat',
+          animal_display: 'Goat (Bakra)',
+          tail_type: 'N/A',
+          breed: 'Standard Goat',
+          gender,
+          price_mult: gender === 'Male' ? 1.0 : 0.96,
         });
-    }
-
-    function fetchWithTimeout(url, ms) {
-      const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
-      const timer = setTimeout(() => {
-        if (controller) controller.abort();
-      }, ms);
-
-      return fetch(url, {
-        method: "GET",
-        cache: "no-store",
-        signal: controller ? controller.signal : undefined
-      }).finally(() => clearTimeout(timer));
-    }
-
-    function fetchJsonp(stamp, ms) {
-      return new Promise((resolve) => {
-        const cbName = "areMeatJsonp_" + Math.random().toString(36).slice(2, 10);
-        const script = document.createElement("script");
-        let done = false;
-
-        const finish = (val) => {
-          if (done) return;
-          done = true;
-          clearTimeout(timer);
-          try {
-            delete window[cbName];
-          } catch (_) {
-            window[cbName] = undefined;
-          }
-          if (script.parentNode) script.parentNode.removeChild(script);
-          resolve(val);
-        };
-
-        const timer = setTimeout(() => finish(null), ms);
-
-        window[cbName] = (payload) => {
-          if (payload && payload.ok === true && payload.config) {
-            finish({ ok: true, payload });
-          } else {
-            finish(null);
-          }
-        };
-
-        const sep = ENDPOINT_URL.includes("?") ? "&" : "?";
-        script.src = `${ENDPOINT_URL}${sep}callback=${encodeURIComponent(cbName)}&${stamp}`;
-        script.async = true;
-        script.onerror = () => finish(null);
-        document.body.appendChild(script);
       });
-    }
 
-    function mergeConfig(remote, meta) {
-      const next = cloneDefaults();
-
-      if (remote.brand && typeof remote.brand === "object") {
-        if (remote.brand.name) next.brand.name = String(remote.brand.name).trim();
-        if (remote.brand.caption) next.brand.caption = String(remote.brand.caption).trim();
-      } else if (meta && meta.app_name) {
-        const split = String(meta.app_name).split("—");
-        if (split[0] && split[0].trim()) next.brand.name = split[0].trim();
-        if (split[1] && split[1].trim()) next.brand.caption = split[1].trim();
-      }
-
-      if (remote.meatRates && typeof remote.meatRates === "object") {
-        if (remote.meatRates.mutton && typeof remote.meatRates.mutton === "object") {
-          next.meatRates.mutton = { ...next.meatRates.mutton, ...remote.meatRates.mutton };
-        }
-        if (remote.meatRates.organs && typeof remote.meatRates.organs === "object") {
-          next.meatRates.organs = { ...next.meatRates.organs, ...remote.meatRates.organs };
-        }
-      }
-
-      if (remote.livestockRates && typeof remote.livestockRates === "object") {
-        if (remote.livestockRates.goat && typeof remote.livestockRates.goat === "object") {
-          next.livestockRates.goat = { ...next.livestockRates.goat, ...remote.livestockRates.goat };
-        }
-        if (remote.livestockRates.sheep_short && typeof remote.livestockRates.sheep_short === "object") {
-          next.livestockRates.sheep_short = { ...next.livestockRates.sheep_short, ...remote.livestockRates.sheep_short };
-        }
-        if (remote.livestockRates.sheep_long && typeof remote.livestockRates.sheep_long === "object") {
-          if (remote.livestockRates.sheep_long.malwa) {
-            next.livestockRates.sheep_long.malwa = {
-              ...next.livestockRates.sheep_long.malwa,
-              ...remote.livestockRates.sheep_long.malwa
-            };
-          }
-          if (remote.livestockRates.sheep_long.dumba) {
-            next.livestockRates.sheep_long.dumba = {
-              ...next.livestockRates.sheep_long.dumba,
-              ...remote.livestockRates.sheep_long.dumba
-            };
-          }
-        }
-      }
-
-      if (Array.isArray(remote.colours) && remote.colours.length > 0) {
-        const defaultHex = {
-          any: "#C2A374",
-          zed_black: "#181A14",
-          pure_white: "#F7F8F4",
-          brown: "#7A421E"
-        };
-        next.colours = remote.colours
-          .filter((item) => item && (item.key || item.label))
-          .map((item) => {
-            const key = String(item.key || slugify(item.label)).trim();
-            const label = String(item.label || prettifyKey(key)).trim();
-            return {
-              key,
-              label,
-              hex: item.hex || item.swatch || defaultHex[key] || "#7E8F5B"
-            };
-          });
-      }
-
-      if (remote.pictures && typeof remote.pictures === "object") {
-        next.pictures = { ...next.pictures, ...remote.pictures };
-      }
-
-      if (remote.settings && typeof remote.settings === "object") {
-        next.settings = { ...next.settings, ...remote.settings };
-      }
-
-      appState.config = next;
-      const colourKeys = getColourList().map((c) => c.key);
-      if (!colourKeys.includes(appState.order.colourKey)) {
-        appState.order.colourKey = colourKeys[0] || "any";
-      }
-    }
-
-    function setSyncIndicator(mode, label) {
-      appState.syncMode = mode;
-      const dot = document.getElementById("sync-dot");
-      const txt = document.getElementById("sync-text");
-      const spin = document.getElementById("sync-spin");
-      if (txt) txt.textContent = label;
-      if (dot) {
-        dot.className = "w-2 h-2 rounded-full";
-        if (mode === "live") dot.classList.add("bg-oliveAccent");
-        else if (mode === "syncing") dot.classList.add("bg-brass");
-        else dot.classList.add("bg-oliveMuted");
-      }
-      if (spin) {
-        spin.classList.toggle("animate-spin", mode === "syncing");
-      }
-    }
-
-    function updateFooterTimestamp(meta) {
-      const el = document.getElementById("footer-status");
-      if (!el) return;
-      if (meta && meta.last_updated) {
-        el.textContent = "Rates updated: " + String(meta.last_updated).slice(0, 19).replace("T", " ");
-      }
-    }
-
-    // =========================================================================
-    // 4. PRICING, COLOUR & COMPACT SVG VISUAL HELPERS
-    // =========================================================================
-    function getColourList() {
-      const list = appState.config.colours;
-      return Array.isArray(list) && list.length ? list : DEFAULT_CONFIG.colours;
-    }
-
-    function getColourObj(key) {
-      const list = getColourList();
-      return list.find((c) => c.key === key) || list[0] || DEFAULT_CONFIG.colours[0];
-    }
-
-    function formatRupees(n) {
-      return "₹" + (Number(n) || 0).toLocaleString("en-IN", { maximumFractionDigits: 0 });
-    }
-
-    function slugify(str) {
-      return String(str || "")
-        .toLowerCase()
-        .trim()
-        .replace(/[^a-z0-9]+/g, "_")
-        .replace(/^_+|_+$/g, "");
-    }
-
-    function prettifyKey(key) {
-      return String(key || "")
-        .replace(/[_-]+/g, " ")
-        .replace(/\b\w/g, (ch) => ch.toUpperCase());
-    }
-
-    function getLivestockRateTable() {
-      const o = appState.order;
-      const lr = appState.config.livestockRates || DEFAULT_CONFIG.livestockRates;
-      if (o.livestockGroup === "goat") {
-        return lr.goat || DEFAULT_CONFIG.livestockRates.goat;
-      }
-      if (o.livestockGroup === "sheep") {
-        if (o.sheepTail === "long") {
-          const longMap = lr.sheep_long || DEFAULT_CONFIG.livestockRates.sheep_long;
-          return longMap[o.sheepBreed] || longMap.malwa || {};
-        }
-        return lr.sheep_short || DEFAULT_CONFIG.livestockRates.sheep_short;
-      }
-      return lr.goat || {};
-    }
-
-    function getLivestockRate(colourKey) {
-      const table = getLivestockRateTable();
-      if (table[colourKey] !== undefined && table[colourKey] !== null && !Number.isNaN(Number(table[colourKey]))) {
-        return Number(table[colourKey]);
-      }
-      if (table.any !== undefined && !Number.isNaN(Number(table.any))) {
-        return Number(table.any);
-      }
-      const vals = Object.values(table).map(Number).filter((v) => !Number.isNaN(v) && v > 0);
-      return vals[0] || 480;
-    }
-
-    function getOrderPricing() {
-      const o = appState.order;
-      if (o.mainType === "meat") {
-        if (o.meatGroup === "organs") {
-          const item = ORGAN_OPTIONS.find((x) => x.key === o.meatKey) || ORGAN_OPTIONS[0];
-          const rates = appState.config.meatRates?.organs || DEFAULT_CONFIG.meatRates.organs;
-          const rate = Number(rates[item.key]) || 450;
-          return {
-            itemTitle: item.name,
-            pathLabel: `Meat & Organs › Organs › ${item.name}`,
-            rate,
-            unit: item.unit,
-            rateLabel: `${formatRupees(rate)} / ${item.unit}`,
-            step: item.step,
-            min: item.min
-          };
-        }
-        const cut = MUTTON_OPTIONS.find((x) => x.key === o.meatKey) || MUTTON_OPTIONS[0];
-        const rates = appState.config.meatRates?.mutton || DEFAULT_CONFIG.meatRates.mutton;
-        const rate = Number(rates[cut.key]) || 880;
-        return {
-          itemTitle: `Mutton — ${cut.name}`,
-          pathLabel: `Meat & Organs › Mutton › ${cut.name}`,
-          rate,
-          unit: "kg",
-          rateLabel: `${formatRupees(rate)} / kg`,
-          step: cut.step,
-          min: cut.min
-        };
-      }
-
-      const col = getColourObj(o.colourKey);
-      const rate = getLivestockRate(col.key);
-
-      if (o.livestockGroup === "goat") {
-        return {
-          itemTitle: `Live Goat • ${col.label}`,
-          pathLabel: `Livestock › Goat › ${col.label}`,
-          rate,
-          unit: "kg live weight",
-          rateLabel: `${formatRupees(rate)} / kg live`,
-          step: 1,
-          min: 1
-        };
-      }
-
-      if (o.sheepTail === "long") {
-        const breedName = prettifyKey(o.sheepBreed || "malwa");
-        return {
-          itemTitle: `Live Sheep • Long Tail (${breedName}) • ${col.label}`,
-          pathLabel: `Livestock › Sheep › Long Tail › ${breedName} › ${col.label}`,
-          rate,
-          unit: "kg live weight",
-          rateLabel: `${formatRupees(rate)} / kg live`,
-          step: 1,
-          min: 1
-        };
-      }
-
-      return {
-        itemTitle: `Live Sheep • Short Tail • ${col.label}`,
-        pathLabel: `Livestock › Sheep › Short Tail › ${col.label}`,
-        rate,
-        unit: "kg live weight",
-        rateLabel: `${formatRupees(rate)} / kg live`,
-        step: 1,
-        min: 1
-      };
-    }
-
-    function calculateOrderAmounts() {
-      const p = getOrderPricing();
-      const qty = Math.max(Number(appState.order.qty) || 0, 0);
-      const totalEstimated = Math.round(p.rate * qty);
-      const tokenPct = Number(appState.config.settings?.tokenPct ?? 20);
-      const tokenPayable = Math.round((totalEstimated * tokenPct) / 100);
-      const balancePayable = Math.max(totalEstimated - tokenPayable, 0);
-      return {
-        ...p,
-        qty,
-        totalEstimated,
-        tokenPct,
-        tokenPayable,
-        balancePayable
-      };
-    }
-
-    // Compact SVG artwork renderer (optional URL in config.pictures with instant SVG fallback)
-    function renderArtwork(key, label, hex = null) {
-      const customPic = appState.config.pictures && appState.config.pictures[key];
-      const svgFallback = makeSvgIllustration(key, label, hex);
-
-      if (typeof customPic === "string" && /^https?:\/\//i.test(customPic.trim())) {
-        return `
-          <div class="art-box flex items-center justify-center">
-            <img
-              src="${escapeAttr(customPic.trim())}"
-              alt="${escapeAttr(label)}"
-              class="w-full h-full object-cover"
-              loading="lazy"
-              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-            />
-            <div class="hidden w-full h-full items-center justify-center">${svgFallback}</div>
-          </div>
-        `;
-      }
-
-      return `<div class="art-box">${svgFallback}</div>`;
-    }
-
-    function makeSvgIllustration(key, label, hex) {
-      const k = String(key || "").toLowerCase();
-
-      if (hex) {
-        const lightSwatch = hex.toLowerCase() === "#f7f8f4" || hex.toLowerCase() === "#ffffff";
-        return `
-          <div class="w-full h-full flex flex-col items-center justify-center gap-1.5 px-2 bg-gradient-to-b from-parchment to-sageSurface">
-            <span
-              class="w-9 h-9 rounded-full shadow-xs ${lightSwatch ? "border-2 border-olivePrimary/45" : "border-2 border-parchment"}"
-              style="background-color: ${escapeAttr(hex)};"
-            ></span>
-            <span class="text-[11px] font-bold text-oliveInk truncate max-w-full">${escapeHtml(label)}</span>
-          </div>
-        `;
-      }
-
-      let icon = "";
-      if (k.includes("livestock") || k.includes("goat") || k.includes("sheep") || k.includes("tail") || k.includes("malwa") || k.includes("dumba")) {
-        icon = `
-          <svg class="w-8 h-8 text-olivePrimary" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M11 28c0-6 5-10.5 11.5-10.5H29c3 0 5.5 1.5 7 3.8l4 1.5-3 3.4v7.8h-4v-4.8H19v4.8h-4v-3.3c-2.2-1-4-3-4-5.4z" fill="rgba(75,93,43,0.16)" />
-            <path d="M16 17.5c-1.8-3.2-5-4-7.5-2" />
-            <path d="M30 17.5c1.5-3.2 4.2-4.6 7-3.2" />
-            <circle cx="35.8" cy="22.3" r="1.1" fill="currentColor" />
-          </svg>
-        `;
-      } else if (k.includes("organ") || k.includes("boti") || k.includes("paya") || k.includes("head") || k.includes("full_set")) {
-        icon = `
-          <svg class="w-8 h-8 text-brass" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M10 20c3-5.8 10.5-8.5 18-7 5 1 8.8 4.2 8.8 9.2 0 6.5-5.8 12.2-13.8 12.2-6.6 0-12.5-3.6-14-8.6" fill="rgba(184,134,45,0.18)" />
-            <path d="M18 20.5h10" />
-            <path d="M19.5 25.5h7" />
-          </svg>
-        `;
-      } else {
-        icon = `
-          <svg class="w-8 h-8 text-oliveAccent" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="9" y="13.5" width="30" height="21" rx="7" fill="rgba(75,93,43,0.15)" />
-            <circle cx="17.5" cy="24" r="3.6" fill="rgba(184,134,45,0.25)" />
-            <path d="M25 19.5h8" />
-            <path d="M25 24h6" />
-            <path d="M25 28.5h4.5" />
-          </svg>
-        `;
-      }
-
-      return `
-        <div class="w-full h-full flex flex-col items-center justify-center gap-1 px-2 bg-gradient-to-b from-parchment to-sageSurface">
-          ${icon}
-          <span class="text-[11px] font-bold text-oliveMuted truncate max-w-full">${escapeHtml(label)}</span>
-        </div>
-      `;
-    }
-
-    // =========================================================================
-    // 5. HEADER, STEP NAVIGATION & RENDERING
-    // =========================================================================
-    function renderBrand() {
-      const name = appState.config.brand?.name || "ARE MEAT";
-      const caption = appState.config.brand?.caption || "Live weight at your doorstep";
-      document.title = `${name} — ${caption}`;
-      const nameEl = document.getElementById("brand-name");
-      const capEl = document.getElementById("brand-caption");
-      const footEl = document.getElementById("footer-brand");
-      if (nameEl) nameEl.textContent = name;
-      if (capEl) capEl.textContent = caption;
-      if (footEl) footEl.textContent = `${name} — ${caption}`;
-    }
-
-    function renderNavigation() {
-      const pills = document.getElementById("step-pills");
-      const backBtn = document.getElementById("back-btn");
-      const bar = document.getElementById("progress-bar");
-
-      const labels = ["1. Location", "2. Type", "3. Category", "4. Options", "5. Order"];
-      const canBack =
-        !appState.submittedOrder &&
-        (appState.stepIdx > 0 || (STEPS[appState.stepIdx] === "sub_colour" && appState.sheepStage !== "tail"));
-
-      if (backBtn) backBtn.disabled = !canBack;
-      if (bar) {
-        bar.style.width = `${Math.round(((appState.stepIdx + 1) / STEPS.length) * 100)}%`;
-      }
-
-      if (pills) {
-        pills.innerHTML = labels
-          .map((lbl, idx) => {
-            const active = idx === appState.stepIdx;
-            const cls = active
-              ? "bg-sageSurface text-oliveDeep font-extrabold px-2 py-0.5 rounded-md border border-oliveBorder"
-              : idx < appState.stepIdx
-                ? "text-oliveAccent font-bold px-1"
-                : "text-oliveMuted/70 px-1";
-            const divider = idx < labels.length - 1 ? `<span class="text-oliveBorder mx-0.5">›</span>` : "";
-            return `<span class="${cls}">${lbl}</span>${divider}`;
-          })
-          .join("");
-      }
-    }
-
-    function navigateTo(stepName) {
-      const idx = STEPS.indexOf(stepName);
-      if (idx === -1) return;
-      if (idx !== appState.stepIdx) {
-        appState.trail.push({
-          stepIdx: appState.stepIdx,
-          sheepStage: appState.sheepStage
+      // Sheep -> Short tail -> Male / Female
+      ['Male', 'Female'].forEach((gender) => {
+        profiles.push({
+          prefix: `SHP-ST-${gender.slice(0, 1).toUpperCase()}`,
+          animal: 'Sheep',
+          animal_display: 'Sheep (Potla)',
+          tail_type: 'Short tail',
+          breed: 'Short Tail Sheep',
+          gender,
+          price_mult: gender === 'Male' ? 1.0 : 0.96,
         });
-        appState.stepIdx = idx;
+      });
+
+      // Sheep -> Long tail -> Malwa & Dumba -> Male / Female
+      ['Malwa', 'Dumba'].forEach((breed) => {
+        ['Male', 'Female'].forEach((gender) => {
+          const breedFactor = breed === 'Dumba' ? 1.05 : 1.0;
+          const genderFactor = gender === 'Male' ? 1.0 : 0.96;
+          profiles.push({
+            prefix: `SHP-LT-${breed.slice(0, 3).toUpperCase()}-${gender.slice(0, 1).toUpperCase()}`,
+            animal: 'Sheep',
+            animal_display: 'Sheep (Potla)',
+            tail_type: 'Long tail',
+            breed,
+            gender,
+            price_mult: Number((breedFactor * genderFactor).toFixed(4)),
+          });
+        });
+      });
+
+      const catalog = [];
+      profiles.forEach((p) => {
+        ITEM_TEMPLATES.forEach((t) => {
+          const computedPrice = Math.round((t.base_price * p.price_mult) / 5) * 5;
+          catalog.push({
+            sku_id: `${p.prefix}-${t.code}`,
+            animal: p.animal,
+            animal_display: p.animal_display,
+            tail_type: p.tail_type,
+            breed: p.breed,
+            gender: p.gender,
+            category: t.category,
+            sub_category: t.sub_category,
+            item_name: t.item_name,
+            unit: t.unit,
+            unit_label: t.unit_label,
+            base_unit_price: computedPrice,
+            default_qty: t.default_qty,
+            step: t.step,
+            min_qty: t.min,
+            media_key: t.media_key || (p.animal === 'Goat' ? 'goat' : 'sheep'),
+          });
+        });
+      });
+
+      return catalog;
+    }
+
+    // =========================================================================
+    // 2. LOCAL STATE & STORAGE
+    // =========================================================================
+    const STORAGE_KEYS = {
+      CATALOG: 'are_meat_customer_catalog_v1',
+      COLOURS: 'are_meat_customer_colours_v1',
+      MEDIA: 'are_meat_customer_media_v1',
+      ORDERS: 'are_meat_customer_orders_v1',
+    };
+
+    const state = {
+      endpointUrl: String(BACKEND_ENDPOINT_URL || '').trim(),
+      catalog: loadJSON(STORAGE_KEYS.CATALOG, buildDefaultCatalog()),
+      colours: loadJSON(STORAGE_KEYS.COLOURS, DEFAULT_COLOUR_PRICING),
+      media: loadJSON(STORAGE_KEYS.MEDIA, DEFAULT_MEDIA_ASSETS),
+      orders: loadJSON(STORAGE_KEYS.ORDERS, []),
+
+      // Guided selection path
+      animal: null,        // 'Goat' | 'Sheep'
+      tailType: null,      // 'Short tail' | 'Long tail' (for Sheep)
+      breed: null,         // 'Malwa' | 'Dumba' (for Sheep -> Long tail)
+      gender: null,        // 'Male' | 'Female'
+      category: null,      // 'Meat' | 'Livestock'
+      subCategory: null,   // 'Mutton' | 'Organs' (when category === 'Meat')
+      selectedSku: null,   // Matched catalog SKU object
+
+      // Quantity / weight & colour preference
+      amount: 1,           // kg for Mutton, count/sets for Organs, approx kg for Livestock
+      colour: 'Any colour',
+      customerName: '',
+      customerPhone: '',
+      customerAddress: '',
+      submitting: false,
+      lastConfirmedOrder: null,
+    };
+
+    function loadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return fallback;
+        const parsed = JSON.parse(raw);
+        return parsed ?? fallback;
+      } catch (err) {
+        return fallback;
       }
-      hideBanner();
-      renderCurrentStep();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function saveJSON(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (err) {
+        // Ignore quota errors
+      }
+    }
+
+    // =========================================================================
+    // 3. CUSTOM SVG ILLUSTRATIONS FOR EVERY STEP & OPTION
+    // =========================================================================
+    function getArtworkSVG(key) {
+      const svgs = {
+        goat: `
+          <svg viewBox="0 0 120 86" class="w-full h-24 object-contain" fill="none">
+            <rect width="120" height="86" rx="14" fill="#eefaf0"/>
+            <ellipse cx="60" cy="74" rx="34" ry="6" fill="#b7e4c7" opacity="0.65"/>
+            <path d="M36 52C36 41 45 34 59 34C72 34 80 41 80 52V65H73V53H45V65H38V52Z" fill="#3d5229"/>
+            <path d="M78 39L90 33L94 41L82 46Z" fill="#3d5229"/>
+            <path d="M84 34C83 26 87 21 91 20" stroke="#283618" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M88 35C89 27 93 23 97 23" stroke="#283618" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M36 45C31 44 29 49 32 54" stroke="#283618" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="88" cy="36" r="1.8" fill="#d8f3dc"/>
+            <path d="M91 44C91 48 90 51 89 52" stroke="#556b2f" stroke-width="2" stroke-linecap="round"/>
+          </svg>`,
+        sheep: `
+          <svg viewBox="0 0 120 86" class="w-full h-24 object-contain" fill="none">
+            <rect width="120" height="86" rx="14" fill="#eefaf0"/>
+            <ellipse cx="60" cy="74" rx="35" ry="6" fill="#b7e4c7" opacity="0.65"/>
+            <circle cx="46" cy="46" r="12" fill="#d8f3dc" stroke="#3d5229" stroke-width="2"/>
+            <circle cx="58" cy="43" r="14" fill="#d8f3dc" stroke="#3d5229" stroke-width="2"/>
+            <circle cx="71" cy="46" r="12" fill="#d8f3dc" stroke="#3d5229" stroke-width="2"/>
+            <circle cx="58" cy="52" r="12" fill="#d8f3dc" stroke="#3d5229" stroke-width="2"/>
+            <path d="M40 58V67M51 58V67M67 58V67M77 58V67" stroke="#283618" stroke-width="3" stroke-linecap="round"/>
+            <ellipse cx="87" cy="46" rx="8" ry="6" fill="#3d5229"/>
+            <ellipse cx="83" cy="43" rx="4" ry="2.2" transform="rotate(-20 83 43)" fill="#283618"/>
+            <circle cx="89" cy="45" r="1.6" fill="#eefaf0"/>
+          </svg>`,
+        short_tail: `
+          <svg viewBox="0 0 120 86" class="w-full h-24 object-contain" fill="none">
+            <rect width="120" height="86" rx="14" fill="#eefaf0"/>
+            <circle cx="62" cy="46" r="17" fill="#d8f3dc" stroke="#3d5229" stroke-width="2"/>
+            <path d="M45 45L39 42L41 48Z" fill="#3d5229"/>
+            <ellipse cx="83" cy="45" rx="7.5" ry="5.5" fill="#3d5229"/>
+            <path d="M51 61V69M71 61V69" stroke="#283618" stroke-width="3" stroke-linecap="round"/>
+            <text x="60" y="21" text-anchor="middle" fill="#3d5229" font-size="10" font-weight="700">COMPACT TAIL</text>
+          </svg>`,
+        long_tail: `
+          <svg viewBox="0 0 120 86" class="w-full h-24 object-contain" fill="none">
+            <rect width="120" height="86" rx="14" fill="#eefaf0"/>
+            <circle cx="64" cy="45" r="16" fill="#d8f3dc" stroke="#3d5229" stroke-width="2"/>
+            <path d="M49 47C41 49 38 57 42 63C45 67 49 64 49 58" fill="#74c69d" stroke="#3d5229" stroke-width="2"/>
+            <ellipse cx="84" cy="44" rx="7.5" ry="5.5" fill="#3d5229"/>
+            <path d="M54 60V69M72 60V69" stroke="#283618" stroke-width="3" stroke-linecap="round"/>
+            <text x="60" y="21" text-anchor="middle" fill="#3d5229" font-size="10" font-weight="700">EXTENDED TAIL</text>
+          </svg>`,
+        malwa: `
+          <svg viewBox="0 0 120 86" class="w-full h-24 object-contain" fill="none">
+            <rect width="120" height="86" rx="14" fill="#eefaf0"/>
+            <ellipse cx="60" cy="50" rx="23" ry="14" fill="#d8f3dc" stroke="#3d5229" stroke-width="2"/>
+            <path d="M38 48C32 48 30 55 34 61" stroke="#3d5229" stroke-width="3" stroke-linecap="round"/>
+            <ellipse cx="85" cy="45" rx="8" ry="5.5" fill="#556b2f"/>
+            <path d="M46 63V71M56 63V71M68 63V71M77 63V71" stroke="#283618" stroke-width="2.8" stroke-linecap="round"/>
+            <text x="60" y="20" text-anchor="middle" fill="#283618" font-size="10" font-weight="800">MALWA BREED</text>
+          </svg>`,
+        dumba: `
+          <svg viewBox="0 0 120 86" class="w-full h-24 object-contain" fill="none">
+            <rect width="120" height="86" rx="14" fill="#eefaf0"/>
+            <circle cx="62" cy="46" r="18" fill="#d8f3dc" stroke="#3d5229" stroke-width="2.2"/>
+            <path d="M45 48C35 50 33 63 42 66C49 68 51 59 48 52" fill="#b7e4c7" stroke="#3d5229" stroke-width="2"/>
+            <ellipse cx="84" cy="44" rx="8" ry="5.5" fill="#3d5229"/>
+            <path d="M53 63V71M72 63V71" stroke="#283618" stroke-width="3" stroke-linecap="round"/>
+            <text x="60" y="20" text-anchor="middle" fill="#283618" font-size="10" font-weight="800">DUMBA BREED</text>
+          </svg>`,
+        male: `
+          <svg viewBox="0 0 120 86" class="w-full h-24 object-contain" fill="none">
+            <rect width="120" height="86" rx="14" fill="#eefaf0"/>
+            <circle cx="56" cy="48" r="17" stroke="#3d5229" stroke-width="3.5" fill="#d8f3dc"/>
+            <path d="M69 35L84 20M73 20H84V31" stroke="#283618" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="56" y="52" text-anchor="middle" fill="#283618" font-size="11" font-weight="800">MALE</text>
+          </svg>`,
+        female: `
+          <svg viewBox="0 0 120 86" class="w-full h-24 object-contain" fill="none">
+            <rect width="120" height="86" rx="14" fill="#eefaf0"/>
+            <circle cx="60" cy="39" r="15" stroke="#556b2f" stroke-width="3.5" fill="#d8f3dc"/>
+            <path d="M60 54V72M52 65H68" stroke="#283618" stroke-width="3.5" stroke-linecap="round"/>
+            <text x="60" y="43" text-anchor="middle" fill="#283618" font-size="10" font-weight="800">FEMALE</text>
+          </svg>`,
+        meat: `
+          <svg viewBox="0 0 120 86" class="w-full h-24 object-contain" fill="none">
+            <rect width="120" height="86" rx="14" fill="#eefaf0"/>
+            <path d="M32 48C32 34 48 26 68 28C83 30 90 40 86 52C82 62 66 65 48 63C37 62 32 56 32 48Z" fill="#556b2f" stroke="#283618" stroke-width="2.2"/>
+            <ellipse cx="72" cy="45" rx="9" ry="7" fill="#d8f3dc" stroke="#283618" stroke-width="1.8"/>
+            <circle cx="72" cy="45" r="3" fill="#3d5229"/>
+          </svg>`,
+        livestock: `
+          <svg viewBox="0 0 120 86" class="w-full h-24 object-contain" fill="none">
+            <rect width="120" height="86" rx="14" fill="#eefaf0"/>
+            <rect x="22" y="22" width="76" height="44" rx="10" fill="#d8f3dc" stroke="#3d5229" stroke-width="2"/>
+            <path d="M36 53V59M84 53V59M36 28V33M84 28V33" stroke="#283618" stroke-width="2.5" stroke-linecap="round"/>
+            <text x="60" y="43" text-anchor="middle" fill="#283618" font-size="11" font-weight="800">LIVE WEIGHT</text>
+            <text x="60" y="55" text-anchor="middle" fill="#3d5229" font-size="9" font-weight="700">DOORSTEP DELIVERY</text>
+          </svg>`,
+        mutton: `
+          <svg viewBox="0 0 120 86" class="w-full h-24 object-contain" fill="none">
+            <rect width="120" height="86" rx="14" fill="#eefaf0"/>
+            <rect x="26" y="30" width="28" height="24" rx="6" fill="#556b2f" stroke="#283618" stroke-width="2"/>
+            <rect x="60" y="26" width="32" height="28" rx="6" fill="#3d5229" stroke="#283618" stroke-width="2"/>
+            <circle cx="76" cy="40" r="5" fill="#d8f3dc"/>
+            <text x="60" y="69" text-anchor="middle" fill="#283618" font-size="9.5" font-weight="700">FRESH CUTS / KG</text>
+          </svg>`,
+        organs: `
+          <svg viewBox="0 0 120 86" class="w-full h-24 object-contain" fill="none">
+            <rect width="120" height="86" rx="14" fill="#eefaf0"/>
+            <circle cx="44" cy="44" r="12" fill="#556b2f" stroke="#283618" stroke-width="2"/>
+            <ellipse cx="74" cy="40" rx="13" ry="8" fill="#3d5229" stroke="#283618" stroke-width="2"/>
+            <path d="M66 54L72 65M76 54L82 65" stroke="#283618" stroke-width="3" stroke-linecap="round"/>
+            <text x="60" y="75" text-anchor="middle" fill="#283618" font-size="9" font-weight="700">BOTI · PAYA · HEAD</text>
+          </svg>`,
+        biryani_cut: `
+          <svg viewBox="0 0 120 86" class="w-full h-20 object-contain" fill="none">
+            <rect width="120" height="86" rx="12" fill="#eefaf0"/>
+            <rect x="26" y="28" width="20" height="26" rx="5" fill="#556b2f" stroke="#283618" stroke-width="2"/>
+            <rect x="51" y="28" width="20" height="26" rx="5" fill="#3d5229" stroke="#283618" stroke-width="2"/>
+            <rect x="76" y="28" width="20" height="26" rx="5" fill="#556b2f" stroke="#283618" stroke-width="2"/>
+            <text x="60" y="69" text-anchor="middle" fill="#283618" font-size="9" font-weight="700">MEDIUM BIRYANI PIECES</text>
+          </svg>`,
+        curry_cut: `
+          <svg viewBox="0 0 120 86" class="w-full h-20 object-contain" fill="none">
+            <rect width="120" height="86" rx="12" fill="#eefaf0"/>
+            <rect x="28" y="30" width="16" height="16" rx="4" fill="#3d5229"/>
+            <rect x="50" y="28" width="18" height="18" rx="4" fill="#556b2f"/>
+            <rect x="74" y="32" width="16" height="16" rx="4" fill="#3d5229"/>
+            <rect x="40" y="49" width="16" height="14" rx="4" fill="#556b2f"/>
+            <rect x="62" y="48" width="16" height="15" rx="4" fill="#3d5229"/>
+          </svg>`,
+        boneless: `
+          <svg viewBox="0 0 120 86" class="w-full h-20 object-contain" fill="none">
+            <rect width="120" height="86" rx="12" fill="#eefaf0"/>
+            <rect x="28" y="28" width="28" height="28" rx="8" fill="#556b2f" stroke="#283618" stroke-width="2"/>
+            <rect x="62" y="32" width="30" height="24" rx="8" fill="#3d5229" stroke="#283618" stroke-width="2"/>
+            <text x="60" y="70" text-anchor="middle" fill="#283618" font-size="9" font-weight="700">100% BONELESS CUBES</text>
+          </svg>`,
+        kheema: `
+          <svg viewBox="0 0 120 86" class="w-full h-20 object-contain" fill="none">
+            <rect width="120" height="86" rx="12" fill="#eefaf0"/>
+            <circle cx="42" cy="40" r="4" fill="#3d5229"/>
+            <circle cx="52" cy="35" r="4.5" fill="#556b2f"/>
+            <circle cx="63" cy="39" r="4" fill="#3d5229"/>
+            <circle cx="74" cy="36" r="4.5" fill="#556b2f"/>
+            <circle cx="47" cy="50" r="4.5" fill="#556b2f"/>
+            <circle cx="58" cy="49" r="4" fill="#3d5229"/>
+            <circle cx="69" cy="51" r="4.5" fill="#556b2f"/>
+            <text x="60" y="70" text-anchor="middle" fill="#283618" font-size="9" font-weight="700">FRESHLY MINCED</text>
+          </svg>`,
+        boti: `
+          <svg viewBox="0 0 120 86" class="w-full h-20 object-contain" fill="none">
+            <rect width="120" height="86" rx="12" fill="#eefaf0"/>
+            <rect x="30" y="28" width="26" height="26" rx="7" fill="#556b2f" stroke="#283618" stroke-width="2"/>
+            <rect x="62" y="32" width="28" height="22" rx="7" fill="#3d5229" stroke="#283618" stroke-width="2"/>
+            <text x="60" y="70" text-anchor="middle" fill="#283618" font-size="9" font-weight="700">CLEANED BOTI</text>
+          </svg>`,
+        paya: `
+          <svg viewBox="0 0 120 86" class="w-full h-20 object-contain" fill="none">
+            <rect width="120" height="86" rx="12" fill="#eefaf0"/>
+            <path d="M32 26V52M48 26V52M64 26V52M80 26V52" stroke="#3d5229" stroke-width="5" stroke-linecap="round"/>
+            <text x="60" y="70" text-anchor="middle" fill="#283618" font-size="9" font-weight="700">4 PIECES SET</text>
+          </svg>`,
+        head_with_paya: `
+          <svg viewBox="0 0 120 86" class="w-full h-20 object-contain" fill="none">
+            <rect width="120" height="86" rx="12" fill="#eefaf0"/>
+            <ellipse cx="48" cy="42" rx="16" ry="12" fill="#3d5229" stroke="#283618" stroke-width="2"/>
+            <path d="M74 28V54M86 28V54" stroke="#556b2f" stroke-width="4.5" stroke-linecap="round"/>
+            <text x="60" y="70" text-anchor="middle" fill="#283618" font-size="9" font-weight="700">HEAD + PAYA COMBO</text>
+          </svg>`,
+        organ_set: `
+          <svg viewBox="0 0 120 86" class="w-full h-20 object-contain" fill="none">
+            <rect width="120" height="86" rx="12" fill="#eefaf0"/>
+            <circle cx="38" cy="42" r="10" fill="#556b2f" stroke="#283618" stroke-width="2"/>
+            <ellipse cx="62" cy="42" rx="11" ry="8" fill="#3d5229" stroke="#283618" stroke-width="2"/>
+            <path d="M82 31V53M92 31V53" stroke="#283618" stroke-width="3.5" stroke-linecap="round"/>
+            <text x="60" y="70" text-anchor="middle" fill="#283618" font-size="9" font-weight="700">BOTI + PAYA + HEAD</text>
+          </svg>`,
+      };
+
+      return svgs[key] || svgs.goat;
+    }
+
+    /**
+     * Renders media asset image if configured, falling back to crisp custom SVG artwork.
+     */
+    function renderVisualCardMedia(mediaKey, altText, compact = false) {
+      const asset = state.media && mediaKey ? state.media[mediaKey] : null;
+      const heightClass = compact ? 'h-20' : 'h-24';
+      if (asset && asset.image_url && /^https?:\/\//i.test(asset.image_url.trim())) {
+        const safeUrl = escapeHtml(asset.image_url.trim());
+        const safeAlt = escapeHtml(altText || asset.label || '');
+        return `
+          <div class="w-full ${heightClass} rounded-xl overflow-hidden bg-pista-soft flex items-center justify-center border border-pista-deep/60">
+            <img
+              src="${safeUrl}"
+              alt="${safeAlt}"
+              class="w-full h-full object-cover"
+              onerror="this.parentElement.outerHTML = getArtworkSVG('${escapeHtml(mediaKey)}')"
+            />
+          </div>`;
+      }
+      return getArtworkSVG(mediaKey);
+    }
+
+    // =========================================================================
+    // 4. GUIDED FLOW NAVIGATION & STEP RESOLUTION
+    // =========================================================================
+    function getCurrentStep() {
+      if (!state.animal) return 'ANIMAL';
+
+      if (state.animal === 'Sheep') {
+        if (!state.tailType) return 'TAIL_TYPE';
+        if (state.tailType === 'Long tail' && !state.breed) return 'BREED';
+      }
+
+      if (!state.gender) return 'GENDER';
+      if (!state.category) return 'CATEGORY';
+
+      if (state.category === 'Meat') {
+        if (!state.subCategory) return 'SUB_CATEGORY';
+        if (!state.selectedSku) return 'ITEM_SELECT';
+        return 'CHECKOUT';
+      }
+
+      // Livestock path: category === 'Livestock'
+      if (!state.selectedSku) {
+        const liveSku = findMatchingSku({ itemName: 'Live Animal' });
+        if (liveSku) {
+          state.selectedSku = liveSku;
+          state.amount = liveSku.default_qty || 15;
+        }
+      }
+      return 'CHECKOUT';
+    }
+
+    function selectAnimal(animal) {
+      state.animal = animal;
+      state.tailType = null;
+      state.breed = null;
+      state.gender = null;
+      state.category = null;
+      state.subCategory = null;
+      state.selectedSku = null;
+      state.lastConfirmedOrder = null;
+      clearToast();
+      render();
+    }
+
+    function selectTailType(tailType) {
+      state.tailType = tailType;
+      state.breed = null;
+      state.gender = null;
+      state.category = null;
+      state.subCategory = null;
+      state.selectedSku = null;
+      clearToast();
+      render();
+    }
+
+    function selectBreed(breed) {
+      state.breed = breed;
+      state.gender = null;
+      state.category = null;
+      state.subCategory = null;
+      state.selectedSku = null;
+      clearToast();
+      render();
+    }
+
+    function selectGender(gender) {
+      state.gender = gender;
+      state.category = null;
+      state.subCategory = null;
+      state.selectedSku = null;
+      clearToast();
+      render();
+    }
+
+    function selectCategory(category) {
+      state.category = category;
+      state.subCategory = null;
+      state.selectedSku = null;
+      clearToast();
+
+      if (category === 'Livestock') {
+        const liveSku = findMatchingSku({ itemName: 'Live Animal' });
+        if (liveSku) {
+          state.selectedSku = liveSku;
+          state.amount = liveSku.default_qty || 15;
+        }
+      }
+      render();
+    }
+
+    function selectSubCategory(subCategory) {
+      state.subCategory = subCategory;
+      state.selectedSku = null;
+      clearToast();
+      render();
+    }
+
+    function selectItemSku(skuId) {
+      const found = state.catalog.find((item) => item.sku_id === skuId);
+      if (!found) return;
+      state.selectedSku = found;
+      state.amount = found.default_qty || 1;
+      state.lastConfirmedOrder = null;
+      clearToast();
+      render();
     }
 
     function goBack() {
-      hideBanner();
-      if (appState.submittedOrder) {
-        appState.submittedOrder = null;
-        renderCurrentStep();
+      clearToast();
+      if (state.lastConfirmedOrder) {
+        state.lastConfirmedOrder = null;
+        render();
         return;
       }
 
-      if (
-        STEPS[appState.stepIdx] === "sub_colour" &&
-        appState.order.mainType === "livestock" &&
-        appState.order.livestockGroup === "sheep" &&
-        appState.order.sheepTail === "long"
-      ) {
-        if (appState.sheepStage === "colour") {
-          appState.sheepStage = "breed";
-          renderCurrentStep();
-          return;
+      const step = getCurrentStep();
+      if (step === 'CHECKOUT') {
+        if (state.category === 'Livestock') {
+          state.selectedSku = null;
+          state.category = null;
+        } else {
+          state.selectedSku = null;
         }
-        if (appState.sheepStage === "breed") {
-          appState.sheepStage = "tail";
-          appState.order.sheepTail = "";
-          renderCurrentStep();
-          return;
+      } else if (step === 'ITEM_SELECT') {
+        state.subCategory = null;
+      } else if (step === 'SUB_CATEGORY') {
+        state.category = null;
+      } else if (step === 'CATEGORY') {
+        state.gender = null;
+      } else if (step === 'GENDER') {
+        if (state.animal === 'Sheep' && state.tailType === 'Long tail') {
+          state.breed = null;
+        } else if (state.animal === 'Sheep') {
+          state.tailType = null;
+        } else {
+          state.animal = null;
         }
+      } else if (step === 'BREED') {
+        state.tailType = null;
+      } else if (step === 'TAIL_TYPE') {
+        state.animal = null;
       }
-
-      if (appState.trail.length > 0) {
-        const prev = appState.trail.pop();
-        appState.stepIdx = prev.stepIdx;
-        appState.sheepStage = prev.sheepStage;
-      } else if (appState.stepIdx > 0) {
-        appState.stepIdx -= 1;
-      }
-      renderCurrentStep();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      render();
     }
 
-    function restartOrder() {
-      hideBanner();
-      const keep = {
-        customerName: appState.order.customerName,
-        customerPhone: appState.order.customerPhone,
-        area: appState.order.area,
-        pin: appState.order.pin,
-        landmark: appState.order.landmark,
-        locationMode: appState.order.locationMode,
-        lat: appState.order.lat,
-        lng: appState.order.lng,
-        gpsNote: appState.order.gpsNote,
-        slot: appState.order.slot
-      };
-      appState.stepIdx = 0;
-      appState.trail = [];
-      appState.sheepStage = "tail";
-      appState.submittedOrder = null;
-      appState.order = {
-        ...keep,
-        mainType: "",
-        meatGroup: "",
-        meatKey: "",
-        prepChoice: PREP_CHOICES[0],
-        livestockGroup: "",
-        sheepTail: "",
-        sheepBreed: "",
-        colourKey: getColourList()[0]?.key || "any",
-        qty: 1,
-        notes: ""
-      };
-      renderCurrentStep();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function renderCurrentStep() {
-      renderNavigation();
-      const container = document.getElementById("step-container");
-      if (!container) return;
-
-      const step = STEPS[appState.stepIdx];
-      if (step === "location") container.innerHTML = viewLocation();
-      else if (step === "type") container.innerHTML = viewMainType();
-      else if (step === "category") container.innerHTML = viewCategory();
-      else if (step === "sub_colour") container.innerHTML = viewSubAndColour();
-      else if (step === "checkout") {
-        container.innerHTML = appState.submittedOrder ? viewOrderReceipt() : viewCheckout();
-      }
+    function resetFlow() {
+      state.animal = null;
+      state.tailType = null;
+      state.breed = null;
+      state.gender = null;
+      state.category = null;
+      state.subCategory = null;
+      state.selectedSku = null;
+      state.amount = 1;
+      state.colour = 'Any colour';
+      state.lastConfirmedOrder = null;
+      clearToast();
+      render();
     }
 
     // =========================================================================
-    // 6. STEP 1: LOCATION (LIVE GPS OR MANUAL)
+    // 5. CATALOG QUERIES & INDIVIDUAL PRICING CALCULATOR
     // =========================================================================
-    function viewLocation() {
-      const o = appState.order;
-      const isLive = o.locationMode === "live";
-
-      return `
-        <div class="rounded-3xl p-4 sm:p-5 bg-gradient-to-br from-oliveDeep via-olivePrimary to-oliveAccent text-parchment border border-brass/40 shadow-xs">
-          <div class="text-[11px] font-bold uppercase tracking-wider text-brass">Step 1 • Delivery Location</div>
-          <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5">Where should we deliver?</h2>
-          <p class="text-xs sm:text-sm text-sageSoft mt-1">
-            ${escapeHtml(appState.config.brand.name)} — ${escapeHtml(appState.config.brand.caption)}
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <button
-            type="button"
-            onclick="switchLocationMode('live')"
-            class="option-card p-4 rounded-2xl text-left flex items-start gap-3 ${isLive ? "is-selected" : ""}"
-          >
-            <span class="w-10 h-10 rounded-xl bg-oliveAccent/15 text-olivePrimary flex items-center justify-center shrink-0">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="3" />
-                <path d="M12 2v3" /><path d="M12 19v3" /><path d="M2 12h3" /><path d="M19 12h3" />
-              </svg>
-            </span>
-            <div>
-              <div class="font-bold text-sm sm:text-base text-oliveInk">Live Location (GPS)</div>
-              <p class="text-xs text-oliveMuted mt-0.5">Detect coordinates &amp; nearby locality</p>
-            </div>
-          </button>
-
-          <button
-            type="button"
-            onclick="switchLocationMode('manual')"
-            class="option-card p-4 rounded-2xl text-left flex items-start gap-3 ${!isLive ? "is-selected" : ""}"
-          >
-            <span class="w-10 h-10 rounded-xl bg-brass/20 text-brass flex items-center justify-center shrink-0">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-                <circle cx="12" cy="10" r="3" />
-              </svg>
-            </span>
-            <div>
-              <div class="font-bold text-sm sm:text-base text-oliveInk">Manual Address</div>
-              <p class="text-xs text-oliveMuted mt-0.5">Enter area, 6-digit PIN &amp; time slot</p>
-            </div>
-          </button>
-        </div>
-
-        <div class="rounded-2xl p-4 sm:p-5 bg-parchment border border-oliveBorder space-y-4">
-          ${isLive ? `
-            <div class="p-3.5 rounded-xl bg-sageSurface border border-oliveBorder flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div class="space-y-0.5">
-                <div class="text-[11px] font-bold uppercase tracking-wider text-olivePrimary">GPS Coordinates</div>
-                <div class="text-xs sm:text-sm font-semibold text-oliveInk">
-                  ${escapeHtml(o.gpsNote || "Tap 'Get Live Location' to capture your spot.")}
-                </div>
-                ${o.lat !== null && o.lng !== null ? `
-                  <div class="text-[11px] font-mono text-oliveMuted">
-                    Lat ${Number(o.lat).toFixed(5)}, Lng ${Number(o.lng).toFixed(5)}
-                  </div>
-                ` : ""}
-              </div>
-              <button
-                type="button"
-                onclick="requestLiveLocation()"
-                ${appState.locating ? "disabled" : ""}
-                class="px-4 py-2.5 rounded-xl bg-oliveAccent hover:bg-olivePrimary disabled:opacity-60 text-parchment text-xs font-bold shrink-0 transition"
-              >
-                ${appState.locating ? "Locating…" : "Get Live Location"}
-              </button>
-            </div>
-          ` : ""}
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-            <div class="sm:col-span-2">
-              <label for="loc-area" class="block text-xs font-bold uppercase tracking-wider text-oliveMuted mb-1.5">
-                Area / Locality *
-              </label>
-              <input
-                id="loc-area"
-                type="text"
-                value="${escapeAttr(o.area)}"
-                oninput="appState.order.area = this.value"
-                placeholder="e.g. Banjara Hills, Tolichowki"
-                class="w-full px-3.5 py-2.5 rounded-xl bg-sageBg border border-oliveBorder focus:border-oliveAccent focus:outline-none text-sm text-oliveInk"
-              />
-            </div>
-
-            <div>
-              <label for="loc-pin" class="block text-xs font-bold uppercase tracking-wider text-oliveMuted mb-1.5">
-                6-Digit PIN *
-              </label>
-              <input
-                id="loc-pin"
-                type="text"
-                inputmode="numeric"
-                maxlength="6"
-                value="${escapeAttr(o.pin)}"
-                oninput="appState.order.pin = this.value.replace(/[^0-9]/g, ''); this.value = appState.order.pin;"
-                placeholder="500034"
-                class="w-full px-3.5 py-2.5 rounded-xl bg-sageBg border border-oliveBorder focus:border-oliveAccent focus:outline-none text-sm text-oliveInk"
-              />
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            <div>
-              <label for="loc-landmark" class="block text-xs font-bold uppercase tracking-wider text-oliveMuted mb-1.5">
-                Landmark / House No. (Optional)
-              </label>
-              <input
-                id="loc-landmark"
-                type="text"
-                value="${escapeAttr(o.landmark)}"
-                oninput="appState.order.landmark = this.value"
-                placeholder="Street, apartment, or landmark"
-                class="w-full px-3.5 py-2.5 rounded-xl bg-sageBg border border-oliveBorder focus:border-oliveAccent focus:outline-none text-sm text-oliveInk"
-              />
-            </div>
-
-            <div>
-              <label for="loc-slot" class="block text-xs font-bold uppercase tracking-wider text-oliveMuted mb-1.5">
-                Delivery Slot *
-              </label>
-              <select
-                id="loc-slot"
-                onchange="appState.order.slot = this.value"
-                class="w-full px-3.5 py-2.5 rounded-xl bg-sageBg border border-oliveBorder focus:border-oliveAccent focus:outline-none text-sm text-oliveInk"
-              >
-                ${DELIVERY_SLOTS.map((slot) => `
-                  <option value="${escapeAttr(slot)}" ${o.slot === slot ? "selected" : ""}>${escapeHtml(slot)}</option>
-                `).join("")}
-              </select>
-            </div>
-          </div>
-
-          <div class="pt-1 flex justify-end">
-            <button
-              type="button"
-              onclick="continueFromLocation()"
-              class="w-full sm:w-auto px-6 py-3 rounded-xl bg-oliveAccent hover:bg-olivePrimary text-parchment font-bold text-sm transition shadow-xs"
-            >
-              Continue to Meat or Livestock →
-            </button>
-          </div>
-        </div>
-      `;
-    }
-
-    function switchLocationMode(mode) {
-      appState.order.locationMode = mode;
-      hideBanner();
-      renderCurrentStep();
-      if (mode === "live" && appState.order.lat === null && !appState.locating) {
-        requestLiveLocation();
-      }
-    }
-
-    function requestLiveLocation() {
-      if (!navigator.geolocation) {
-        appState.order.gpsNote = "Geolocation is not supported on this device. Please fill Area and PIN.";
-        renderCurrentStep();
-        showBanner("info", "GPS unavailable here. Enter your Area and 6-digit PIN manually.");
-        return;
-      }
-
-      appState.locating = true;
-      appState.order.gpsNote = "Fetching GPS coordinates…";
-      renderCurrentStep();
-
-      navigator.geolocation.getCurrentPosition(
-        async (pos) => {
-          const lat = pos.coords.latitude;
-          const lng = pos.coords.longitude;
-          appState.order.lat = lat;
-          appState.order.lng = lng;
-          appState.order.gpsNote = `Captured ${lat.toFixed(4)}, ${lng.toFixed(4)}`;
-
-          try {
-            const resp = await fetch(
-              `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lng)}`,
-              { headers: { Accept: "application/json" } }
-            );
-            if (resp.ok) {
-              const info = await resp.json();
-              const addr = info.address || {};
-              const areaSuggestion = addr.suburb || addr.neighbourhood || addr.city_district || addr.city || addr.town || "";
-              const pinSuggestion = addr.postcode ? String(addr.postcode).replace(/[^0-9]/g, "").slice(0, 6) : "";
-              if (areaSuggestion && !appState.order.area) appState.order.area = areaSuggestion;
-              if (pinSuggestion && !appState.order.pin) appState.order.pin = pinSuggestion;
-              if (info.display_name) {
-                appState.order.gpsNote = info.display_name.split(",").slice(0, 3).join(", ");
-              }
-            }
-          } catch (_) {
-            // Keep raw coordinates if reverse lookup is blocked
-          }
-
-          appState.locating = false;
-          renderCurrentStep();
-        },
-        (err) => {
-          appState.locating = false;
-          const msg = err && err.code === 1
-            ? "Location access denied. Enter Area and 6-digit PIN manually."
-            : "Could not read GPS position. Enter Area and 6-digit PIN manually.";
-          appState.order.gpsNote = msg;
-          renderCurrentStep();
-          showBanner("info", msg);
-        },
-        { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
+    function findMatchingSku({ itemName }) {
+      return (
+        state.catalog.find(
+          (row) =>
+            row.animal === state.animal &&
+            (state.animal === 'Goat' || row.tail_type === state.tailType) &&
+            (state.animal === 'Goat' || state.tailType !== 'Long tail' || row.breed === state.breed) &&
+            row.gender === state.gender &&
+            row.item_name === itemName
+        ) || null
       );
     }
 
-    function continueFromLocation() {
-      const o = appState.order;
-      const areaInput = document.getElementById("loc-area");
-      const pinInput = document.getElementById("loc-pin");
-      const lmInput = document.getElementById("loc-landmark");
-      const slotSelect = document.getElementById("loc-slot");
+    function getItemsForCurrentSelection() {
+      return state.catalog.filter(
+        (row) =>
+          row.animal === state.animal &&
+          (state.animal === 'Goat' || row.tail_type === state.tailType) &&
+          (state.animal === 'Goat' || state.tailType !== 'Long tail' || row.breed === state.breed) &&
+          row.gender === state.gender &&
+          row.category === state.category &&
+          (!state.subCategory || row.sub_category === state.subCategory)
+      );
+    }
 
-      if (areaInput) o.area = areaInput.value.trim();
-      if (pinInput) o.pin = pinInput.value.trim();
-      if (lmInput) o.landmark = lmInput.value.trim();
-      if (slotSelect) o.slot = slotSelect.value;
+    function getColourExtraPerKg(colourName) {
+      const match = state.colours.find((c) => c.colour === colourName);
+      return match ? Number(match.extra_price_per_kg || 0) : 0;
+    }
 
-      if (!o.area && o.lat !== null && o.lng !== null) {
-        o.area = `GPS (${Number(o.lat).toFixed(4)}, ${Number(o.lng).toFixed(4)})`;
+    /**
+     * Individual pricing calculator supporting:
+     * - per_kg (Mutton cuts)
+     * - per_piece / per_set (Organs)
+     * - per_approx_kg (Livestock + colour extra per kg)
+     */
+    function calculatePricing(sku, amount, colourName) {
+      if (!sku) {
+        return {
+          baseUnitPrice: 0,
+          colourExtraPerKg: 0,
+          effectiveUnitPrice: 0,
+          subtotal: 0,
+          colourSurchargeTotal: 0,
+          totalPrice: 0,
+          unitSummary: '',
+        };
       }
 
-      if (!o.area) {
-        showBanner("error", "Please enter your Area / Locality or use Live Location.");
-        return;
-      }
-      if (!/^\d{6}$/.test(o.pin)) {
-        showBanner("error", "Please enter a valid 6-digit PIN code.");
-        return;
+      const qty = Math.max(Number(amount || 0), 0);
+      const baseUnitPrice = Number(sku.base_unit_price || 0);
+      const colourExtraPerKg = getColourExtraPerKg(colourName);
+
+      if (sku.unit === 'per_approx_kg') {
+        const effectivePerKg = baseUnitPrice + colourExtraPerKg;
+        const basePart = Math.round(baseUnitPrice * qty);
+        const colourPart = Math.round(colourExtraPerKg * qty);
+        const totalPrice = basePart + colourPart;
+        return {
+          baseUnitPrice,
+          colourExtraPerKg,
+          effectiveUnitPrice: effectivePerKg,
+          subtotal: basePart,
+          colourSurchargeTotal: colourPart,
+          totalPrice,
+          unitSummary: `${qty} approx kg @ ₹${effectivePerKg}/kg`,
+        };
       }
 
-      navigateTo("type");
+      if (sku.unit === 'per_kg') {
+        const totalPrice = Math.round(baseUnitPrice * qty);
+        return {
+          baseUnitPrice,
+          colourExtraPerKg: 0,
+          effectiveUnitPrice: baseUnitPrice,
+          subtotal: totalPrice,
+          colourSurchargeTotal: 0,
+          totalPrice,
+          unitSummary: `${qty} kg @ ₹${baseUnitPrice}/kg`,
+        };
+      }
+
+      // Organs: per_piece or per_set
+      const wholeUnits = Math.max(1, Math.round(qty));
+      const totalPrice = Math.round(baseUnitPrice * wholeUnits);
+      const labelSuffix = sku.unit === 'per_piece' ? (wholeUnits === 1 ? 'pc' : 'pcs') : (wholeUnits === 1 ? 'set' : 'sets');
+      return {
+        baseUnitPrice,
+        colourExtraPerKg: 0,
+        effectiveUnitPrice: baseUnitPrice,
+        subtotal: totalPrice,
+        colourSurchargeTotal: 0,
+        totalPrice,
+        unitSummary: `${wholeUnits} ${labelSuffix} @ ₹${baseUnitPrice}/${sku.unit === 'per_piece' ? 'pc' : 'set'}`,
+      };
     }
 
     // =========================================================================
-    // 7. STEP 2: FRESH MEAT & ORGANS OR LIVE GOAT & SHEEP
+    // 6. RENDERING VIEWS
     // =========================================================================
-    function viewMainType() {
-      const o = appState.order;
+    function render() {
+      const step = getCurrentStep();
+      const backBtn = document.getElementById('backBtn');
+      backBtn.classList.toggle('hidden', step === 'ANIMAL' && !state.lastConfirmedOrder);
+
+      renderBreadcrumb();
+      updateOrdersBadge();
+
+      const main = document.getElementById('mainContent');
+      main.innerHTML = '';
+
+      const wrapper = document.createElement('div');
+      wrapper.className = 'step-enter space-y-4';
+
+      if (state.lastConfirmedOrder) {
+        wrapper.innerHTML = renderOrderConfirmation(state.lastConfirmedOrder);
+      } else if (step === 'ANIMAL') {
+        wrapper.innerHTML = renderAnimalStep();
+      } else if (step === 'TAIL_TYPE') {
+        wrapper.innerHTML = renderTailTypeStep();
+      } else if (step === 'BREED') {
+        wrapper.innerHTML = renderBreedStep();
+      } else if (step === 'GENDER') {
+        wrapper.innerHTML = renderGenderStep();
+      } else if (step === 'CATEGORY') {
+        wrapper.innerHTML = renderCategoryStep();
+      } else if (step === 'SUB_CATEGORY') {
+        wrapper.innerHTML = renderSubCategoryStep();
+      } else if (step === 'ITEM_SELECT') {
+        wrapper.innerHTML = renderItemSelectStep();
+      } else if (step === 'CHECKOUT') {
+        wrapper.innerHTML = renderCheckoutStep();
+      }
+
+      main.appendChild(wrapper);
+      updateFooterSummary(step);
+    }
+
+    function renderBreadcrumb() {
+      const bar = document.getElementById('breadcrumbBar');
+      const crumbs = [];
+      if (state.animal) crumbs.push(state.animal === 'Goat' ? 'Goat (Bakra)' : 'Sheep (Potla)');
+      if (state.tailType) crumbs.push(state.tailType);
+      if (state.breed) crumbs.push(state.breed);
+      if (state.gender) crumbs.push(state.gender);
+      if (state.category) crumbs.push(state.category);
+      if (state.subCategory) crumbs.push(state.subCategory);
+      if (state.selectedSku && getCurrentStep() === 'CHECKOUT') crumbs.push(state.selectedSku.item_name);
+
+      if (!crumbs.length) {
+        bar.innerHTML = `<span class="text-pista-deep/90 font-medium">Step 1: Choose Animal</span>`;
+        return;
+      }
+
+      bar.innerHTML = crumbs
+        .map(
+          (c, idx) => `
+          <span class="px-2.5 py-0.5 rounded-full bg-olive-dark text-pista font-semibold whitespace-nowrap border border-white/10">
+            ${escapeHtml(c)}
+          </span>
+          ${idx < crumbs.length - 1 ? `<span class="text-pista-deep">›</span>` : ''}
+        `
+        )
+        .join('');
+    }
+
+    function renderStepHeader(badge, title, subtitle) {
       return `
-        <div>
-          <div class="text-[11px] font-bold uppercase tracking-wider text-olivePrimary">Step 2 • Choose Ordering Type</div>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-oliveInk mt-0.5">Fresh Meat &amp; Organs or Live Goat &amp; Sheep?</h2>
-          <p class="text-xs sm:text-sm text-oliveMuted mt-0.5">
-            Delivering to <span class="font-bold text-oliveInk">${escapeHtml(o.area)}</span> (${escapeHtml(o.pin)}) • ${escapeHtml(o.slot)}
+        <div class="bg-pista-soft border border-pista-deep rounded-2xl p-3.5">
+          <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-olive text-pista">
+            ${escapeHtml(badge)}
+          </span>
+          <h1 class="text-lg font-extrabold text-olive-dark mt-1.5 leading-snug">${escapeHtml(title)}</h1>
+          <p class="text-xs text-olive-dark/75 mt-0.5">${escapeHtml(subtitle)}</p>
+        </div>`;
+    }
+
+    function renderAnimalStep() {
+      const goatPrice = state.catalog.find((x) => x.sku_id === 'GOAT-M-LIVE_WT')?.base_unit_price || 450;
+      const sheepPrice = state.catalog.find((x) => x.sku_id === 'SHP-ST-M-LIVE_WT')?.base_unit_price || 450;
+
+      return `
+        <div class="rounded-3xl bg-gradient-to-br from-olive to-olive-dark text-white p-4 shadow-md border border-olive-light/40">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <p class="text-[11px] uppercase tracking-widest text-pista font-bold">Welcome to ARE meat</p>
+              <h1 class="text-xl font-black tracking-tight mt-0.5">ARE meat</h1>
+              <p class="text-xs text-pista-deep mt-0.5">live weight at your door steps</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-xl bg-pista text-olive-dark text-[11px] font-extrabold">
+              Fresh &amp; Live
+            </span>
+          </div>
+          <p class="text-xs text-white/85 mt-3 leading-relaxed">
+            Select your preferred animal below to explore fresh meat cuts, organs, or live weight delivered to your doorstep.
           </p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="grid grid-cols-2 gap-3 pt-1">
           <button
             type="button"
-            onclick="pickMainType('meat')"
-            class="option-card p-4 rounded-2xl text-left flex flex-col gap-3 ${o.mainType === "meat" ? "is-selected" : ""}"
+            onclick="selectAnimal('Goat')"
+            class="group text-left bg-white hover:bg-pista-soft border-2 border-pista-deep hover:border-olive rounded-2xl p-3 transition shadow-xs flex flex-col justify-between"
           >
-            ${renderArtwork("meat", "Fresh Meat & Organs")}
             <div>
-              <div class="flex items-center justify-between gap-2">
-                <h3 class="text-base sm:text-lg font-extrabold text-oliveInk">Fresh Meat &amp; Organs</h3>
-                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-sageSurface text-olivePrimary border border-oliveBorder">Cuts &amp; Sets</span>
-              </div>
-              <p class="text-xs text-oliveMuted mt-1">Mutton cuts (Curry Cut, Biryani Cut, Keema, Boneless) &amp; Organs.</p>
+              ${renderVisualCardMedia('goat', 'Goat (Bakra)')}
+              <h2 class="text-sm font-extrabold text-olive-dark mt-2.5">Goat (bakra)</h2>
+              <p class="text-[11px] text-olive-dark/70 mt-0.5">Male &amp; Female · Cuts, Organs &amp; Live</p>
+            </div>
+            <div class="mt-3 pt-2 border-t border-pista-deep/60 flex items-center justify-between text-[11px] font-bold text-olive">
+              <span>Live from ₹${goatPrice}/kg</span>
+              <span>Select →</span>
             </div>
           </button>
 
           <button
             type="button"
-            onclick="pickMainType('livestock')"
-            class="option-card p-4 rounded-2xl text-left flex flex-col gap-3 ${o.mainType === "livestock" ? "is-selected" : ""}"
+            onclick="selectAnimal('Sheep')"
+            class="group text-left bg-white hover:bg-pista-soft border-2 border-pista-deep hover:border-olive rounded-2xl p-3 transition shadow-xs flex flex-col justify-between"
           >
-            ${renderArtwork("livestock", "Live Goat & Sheep")}
             <div>
-              <div class="flex items-center justify-between gap-2">
-                <h3 class="text-base sm:text-lg font-extrabold text-oliveInk">Live Goat &amp; Sheep</h3>
-                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-brass/15 text-oliveDeep border border-brass/35">Live Weight</span>
-              </div>
-              <p class="text-xs text-oliveMuted mt-1">Goat or Sheep (Short Tail, Malwa, Dumba) with colour rates.</p>
+              ${renderVisualCardMedia('sheep', 'Sheep (Potla)')}
+              <h2 class="text-sm font-extrabold text-olive-dark mt-2.5">Sheep (potla)</h2>
+              <p class="text-[11px] text-olive-dark/70 mt-0.5">Short tail &amp; Long tail · Cuts, Organs &amp; Live</p>
+            </div>
+            <div class="mt-3 pt-2 border-t border-pista-deep/60 flex items-center justify-between text-[11px] font-bold text-olive">
+              <span>Live from ₹${sheepPrice}/kg</span>
+              <span>Select →</span>
             </div>
           </button>
         </div>
       `;
     }
 
-    function pickMainType(type) {
-      appState.order.mainType = type;
-      appState.order.meatGroup = "";
-      appState.order.meatKey = "";
-      appState.order.livestockGroup = "";
-      appState.order.sheepTail = "";
-      appState.order.sheepBreed = "";
-      appState.sheepStage = "tail";
-      navigateTo("category");
+    function renderTailTypeStep() {
+      return `
+        ${renderStepHeader('Sheep (Potla)', 'Choose tail type', 'Select Short tail or Long tail for Sheep (Potla)')}
+        <div class="grid grid-cols-2 gap-3">
+          <button
+            type="button"
+            onclick="selectTailType('Short tail')"
+            class="text-left bg-white hover:bg-pista-soft border-2 border-pista-deep hover:border-olive rounded-2xl p-3 transition flex flex-col justify-between"
+          >
+            <div>
+              ${renderVisualCardMedia('short_tail', 'Short tail')}
+              <h2 class="text-sm font-extrabold text-olive-dark mt-2.5">Short tail</h2>
+              <p class="text-[11px] text-olive-dark/70 mt-0.5">Proceeds to Male / Female</p>
+            </div>
+            <div class="mt-3 pt-2 border-t border-pista-deep/60 text-[11px] font-bold text-olive">Choose →</div>
+          </button>
+
+          <button
+            type="button"
+            onclick="selectTailType('Long tail')"
+            class="text-left bg-white hover:bg-pista-soft border-2 border-pista-deep hover:border-olive rounded-2xl p-3 transition flex flex-col justify-between"
+          >
+            <div>
+              ${renderVisualCardMedia('long_tail', 'Long tail')}
+              <h2 class="text-sm font-extrabold text-olive-dark mt-2.5">Long tail</h2>
+              <p class="text-[11px] text-olive-dark/70 mt-0.5">Choose Malwa or Dumba breed</p>
+            </div>
+            <div class="mt-3 pt-2 border-t border-pista-deep/60 text-[11px] font-bold text-olive">Choose →</div>
+          </button>
+        </div>
+      `;
     }
 
-    // =========================================================================
-    // 8. STEP 3: CATEGORY (MUTTON / ORGANS OR GOAT / SHEEP)
-    // =========================================================================
-    function viewCategory() {
-      const o = appState.order;
+    function renderBreedStep() {
+      return `
+        ${renderStepHeader('Sheep · Long tail', 'Select breed', 'Choose Malwa or Dumba for Long tail sheep')}
+        <div class="grid grid-cols-2 gap-3">
+          <button
+            type="button"
+            onclick="selectBreed('Malwa')"
+            class="text-left bg-white hover:bg-pista-soft border-2 border-pista-deep hover:border-olive rounded-2xl p-3 transition flex flex-col justify-between"
+          >
+            <div>
+              ${renderVisualCardMedia('malwa', 'Malwa')}
+              <h2 class="text-sm font-extrabold text-olive-dark mt-2.5">Malwa</h2>
+              <p class="text-[11px] text-olive-dark/70 mt-0.5">Long tail · Male &amp; Female</p>
+            </div>
+            <div class="mt-3 pt-2 border-t border-pista-deep/60 text-[11px] font-bold text-olive">Select →</div>
+          </button>
 
-      if (o.mainType === "meat") {
-        const muttonVals = Object.values(appState.config.meatRates?.mutton || DEFAULT_CONFIG.meatRates.mutton).map(Number).filter((v) => v > 0);
-        const organVals = Object.values(appState.config.meatRates?.organs || DEFAULT_CONFIG.meatRates.organs).map(Number).filter((v) => v > 0);
-        const minMutton = muttonVals.length ? Math.min(...muttonVals) : 880;
-        const minOrgan = organVals.length ? Math.min(...organVals) : 320;
+          <button
+            type="button"
+            onclick="selectBreed('Dumba')"
+            class="text-left bg-white hover:bg-pista-soft border-2 border-pista-deep hover:border-olive rounded-2xl p-3 transition flex flex-col justify-between"
+          >
+            <div>
+              ${renderVisualCardMedia('dumba', 'Dumba')}
+              <h2 class="text-sm font-extrabold text-olive-dark mt-2.5">Dumba</h2>
+              <p class="text-[11px] text-olive-dark/70 mt-0.5">Long tail · Male &amp; Female</p>
+            </div>
+            <div class="mt-3 pt-2 border-t border-pista-deep/60 text-[11px] font-bold text-olive">Select →</div>
+          </button>
+        </div>
+      `;
+    }
 
-        return `
-          <div>
-            <div class="text-[11px] font-bold uppercase tracking-wider text-olivePrimary">Step 3 • Meat &amp; Organs Category</div>
-            <h2 class="text-xl sm:text-2xl font-extrabold text-oliveInk mt-0.5">Mutton Cuts or Organs?</h2>
-            <p class="text-xs sm:text-sm text-oliveMuted mt-0.5">Select a category to choose your cut or organ set.</p>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <button
-              type="button"
-              onclick="pickMeatGroup('mutton')"
-              class="option-card p-4 rounded-2xl text-left flex flex-col gap-3 ${o.meatGroup === "mutton" ? "is-selected" : ""}"
-            >
-              ${renderArtwork("mutton", "Mutton Cuts")}
-              <div class="flex items-center justify-between">
-                <h3 class="text-base sm:text-lg font-extrabold text-oliveInk">Mutton Cuts</h3>
-                <span class="text-xs font-extrabold text-brass">From ${formatRupees(minMutton)}/kg</span>
-              </div>
-              <p class="text-xs text-oliveMuted">Curry Cut, Biryani Cut, Keema, and Boneless.</p>
-            </button>
-
-            <button
-              type="button"
-              onclick="pickMeatGroup('organs')"
-              class="option-card p-4 rounded-2xl text-left flex flex-col gap-3 ${o.meatGroup === "organs" ? "is-selected" : ""}"
-            >
-              ${renderArtwork("organs", "Organs")}
-              <div class="flex items-center justify-between">
-                <h3 class="text-base sm:text-lg font-extrabold text-oliveInk">Organs</h3>
-                <span class="text-xs font-extrabold text-brass">From ${formatRupees(minOrgan)}</span>
-              </div>
-              <p class="text-xs text-oliveMuted">Boti / kg, Paya / 4 pcs, Head with Paya, and Full Set.</p>
-            </button>
-          </div>
-        `;
-      }
-
-      const goatRate = Number(appState.config.livestockRates?.goat?.any) || 480;
-      const shortSheepRate = Number(appState.config.livestockRates?.sheep_short?.any) || 430;
-      const malwaRate = Number(appState.config.livestockRates?.sheep_long?.malwa?.any) || 510;
-      const minSheep = Math.min(shortSheepRate, malwaRate);
+    function renderGenderStep() {
+      const scopeLabel =
+        state.animal === 'Goat'
+          ? 'Goat (Bakra)'
+          : state.tailType === 'Long tail'
+          ? `Sheep · Long tail · ${state.breed}`
+          : 'Sheep · Short tail';
 
       return `
-        <div>
-          <div class="text-[11px] font-bold uppercase tracking-wider text-olivePrimary">Step 3 • Livestock Category</div>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-oliveInk mt-0.5">Goat or Sheep?</h2>
-          <p class="text-xs sm:text-sm text-oliveMuted mt-0.5">Choose animal category for live-weight pricing.</p>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        ${renderStepHeader(scopeLabel, 'Select gender', 'Choose Male or Female')}
+        <div class="grid grid-cols-2 gap-3">
           <button
             type="button"
-            onclick="pickLivestockGroup('goat')"
-            class="option-card p-4 rounded-2xl text-left flex flex-col gap-3 ${o.livestockGroup === "goat" ? "is-selected" : ""}"
+            onclick="selectGender('Male')"
+            class="text-left bg-white hover:bg-pista-soft border-2 border-pista-deep hover:border-olive rounded-2xl p-3 transition flex flex-col justify-between"
           >
-            ${renderArtwork("goat", "Goat")}
-            <div class="flex items-center justify-between">
-              <h3 class="text-base sm:text-lg font-extrabold text-oliveInk">Goat</h3>
-              <span class="text-xs font-extrabold text-brass">From ${formatRupees(goatRate)}/kg</span>
+            <div>
+              ${renderVisualCardMedia('male', 'Male')}
+              <h2 class="text-sm font-extrabold text-olive-dark mt-2.5">Male</h2>
+              <p class="text-[11px] text-olive-dark/70 mt-0.5">Meat or Livestock</p>
             </div>
-            <p class="text-xs text-oliveMuted">Select colour preference with live rate per kg.</p>
+            <div class="mt-3 pt-2 border-t border-pista-deep/60 text-[11px] font-bold text-olive">Select →</div>
           </button>
 
           <button
             type="button"
-            onclick="pickLivestockGroup('sheep')"
-            class="option-card p-4 rounded-2xl text-left flex flex-col gap-3 ${o.livestockGroup === "sheep" ? "is-selected" : ""}"
+            onclick="selectGender('Female')"
+            class="text-left bg-white hover:bg-pista-soft border-2 border-pista-deep hover:border-olive rounded-2xl p-3 transition flex flex-col justify-between"
           >
-            ${renderArtwork("sheep", "Sheep")}
-            <div class="flex items-center justify-between">
-              <h3 class="text-base sm:text-lg font-extrabold text-oliveInk">Sheep</h3>
-              <span class="text-xs font-extrabold text-brass">From ${formatRupees(minSheep)}/kg</span>
+            <div>
+              ${renderVisualCardMedia('female', 'Female')}
+              <h2 class="text-sm font-extrabold text-olive-dark mt-2.5">Female</h2>
+              <p class="text-[11px] text-olive-dark/70 mt-0.5">Meat or Livestock</p>
             </div>
-            <p class="text-xs text-oliveMuted">Short Tail or Long Tail (Malwa / Dumba) + colour.</p>
+            <div class="mt-3 pt-2 border-t border-pista-deep/60 text-[11px] font-bold text-olive">Select →</div>
           </button>
         </div>
       `;
     }
 
-    function pickMeatGroup(group) {
-      appState.order.meatGroup = group;
-      appState.order.meatKey = "";
-      navigateTo("sub_colour");
+    function renderCategoryStep() {
+      const liveSku = findMatchingSku({ itemName: 'Live Animal' });
+      const currySku = findMatchingSku({ itemName: 'Curry cut' });
+      const profileTitle = `${state.animal} (${state.gender})${state.breed ? ' · ' + state.breed : ''}`;
+
+      return `
+        ${renderStepHeader(profileTitle, 'Meat or Livestock?', 'Choose dressed Meat (Mutton & Organs) or Live Animal weight')}
+        <div class="grid grid-cols-2 gap-3">
+          <button
+            type="button"
+            onclick="selectCategory('Meat')"
+            class="text-left bg-white hover:bg-pista-soft border-2 border-pista-deep hover:border-olive rounded-2xl p-3 transition flex flex-col justify-between"
+          >
+            <div>
+              ${getArtworkSVG('meat')}
+              <h2 class="text-sm font-extrabold text-olive-dark mt-2.5">Meat</h2>
+              <p class="text-[11px] text-olive-dark/70 mt-0.5">Mutton cuts &amp; Organs</p>
+            </div>
+            <div class="mt-3 pt-2 border-t border-pista-deep/60 text-[11px] font-bold text-olive">
+              Cuts from ₹${currySku ? currySku.base_unit_price : 780}/kg
+            </div>
+          </button>
+
+          <button
+            type="button"
+            onclick="selectCategory('Livestock')"
+            class="text-left bg-white hover:bg-pista-soft border-2 border-pista-deep hover:border-olive rounded-2xl p-3 transition flex flex-col justify-between"
+          >
+            <div>
+              ${getArtworkSVG('livestock')}
+              <h2 class="text-sm font-extrabold text-olive-dark mt-2.5">Livestock</h2>
+              <p class="text-[11px] text-olive-dark/70 mt-0.5">Live weight &amp; colour preference</p>
+            </div>
+            <div class="mt-3 pt-2 border-t border-pista-deep/60 text-[11px] font-bold text-olive">
+              ₹${liveSku ? liveSku.base_unit_price : 450}/approx kg
+            </div>
+          </button>
+        </div>
+      `;
     }
 
-    function pickLivestockGroup(group) {
-      appState.order.livestockGroup = group;
-      appState.order.sheepTail = "";
-      appState.order.sheepBreed = "";
-      appState.sheepStage = group === "sheep" ? "tail" : "colour";
-      navigateTo("sub_colour");
+    function renderSubCategoryStep() {
+      const profileTitle = `${state.animal} (${state.gender}) · Meat`;
+
+      return `
+        ${renderStepHeader(profileTitle, 'Choose Mutton or Organs', 'Select Mutton cutting sizes or Organ items')}
+        <div class="grid grid-cols-2 gap-3">
+          <button
+            type="button"
+            onclick="selectSubCategory('Mutton')"
+            class="text-left bg-white hover:bg-pista-soft border-2 border-pista-deep hover:border-olive rounded-2xl p-3 transition flex flex-col justify-between"
+          >
+            <div>
+              ${getArtworkSVG('mutton')}
+              <h2 class="text-sm font-extrabold text-olive-dark mt-2.5">Mutton</h2>
+              <p class="text-[11px] text-olive-dark/70 mt-0.5">Biryani cut, Curry cut, Boneless, Kheema</p>
+            </div>
+            <div class="mt-3 pt-2 border-t border-pista-deep/60 text-[11px] font-bold text-olive">4 cutting sizes →</div>
+          </button>
+
+          <button
+            type="button"
+            onclick="selectSubCategory('Organs')"
+            class="text-left bg-white hover:bg-pista-soft border-2 border-pista-deep hover:border-olive rounded-2xl p-3 transition flex flex-col justify-between"
+          >
+            <div>
+              ${getArtworkSVG('organs')}
+              <h2 class="text-sm font-extrabold text-olive-dark mt-2.5">Organs</h2>
+              <p class="text-[11px] text-olive-dark/70 mt-0.5">Boti, Paya (4 pcs), Head with paya, Set</p>
+            </div>
+            <div class="mt-3 pt-2 border-t border-pista-deep/60 text-[11px] font-bold text-olive">4 organ options →</div>
+          </button>
+        </div>
+      `;
     }
 
-    // =========================================================================
-    // 9. STEP 4: CUTS / ORGANS / TAIL / SUB-BREED & COLOUR SELECTION
-    // =========================================================================
-    function viewSubAndColour() {
-      const o = appState.order;
+    function renderItemSelectStep() {
+      const items = getItemsForCurrentSelection();
+      const isOrgans = state.subCategory === 'Organs';
+      const headerTitle = isOrgans ? 'Select Organ item' : 'Select cutting size';
+      const headerSub = isOrgans
+        ? 'Choose Boti, Paya (4 pieces), Head with paya, or Set (boti, paya, head)'
+        : 'Choose Biryani cut, Curry cut, Boneless, or Kheema';
 
-      // Mutton Cuts + Prep Preference
-      if (o.mainType === "meat" && o.meatGroup === "mutton") {
-        const rates = appState.config.meatRates?.mutton || DEFAULT_CONFIG.meatRates.mutton;
-        return `
-          <div>
-            <div class="text-[11px] font-bold uppercase tracking-wider text-olivePrimary">Step 4 • Mutton Cut &amp; Prep</div>
-            <h2 class="text-xl sm:text-2xl font-extrabold text-oliveInk mt-0.5">Choose Mutton Cut</h2>
-            <p class="text-xs sm:text-sm text-oliveMuted mt-0.5">Select your preferred cut and preparation style.</p>
-          </div>
-
-          <div class="rounded-2xl p-3.5 bg-parchment border border-oliveBorder">
-            <label for="mutton-prep" class="block text-xs font-bold uppercase tracking-wider text-oliveMuted mb-1.5">
-              Preparation / Cut Preference
-            </label>
-            <select
-              id="mutton-prep"
-              onchange="appState.order.prepChoice = this.value"
-              class="w-full px-3.5 py-2 rounded-xl bg-sageBg border border-oliveBorder focus:border-oliveAccent focus:outline-none text-sm text-oliveInk"
-            >
-              ${PREP_CHOICES.map((p) => `
-                <option value="${escapeAttr(p)}" ${o.prepChoice === p ? "selected" : ""}>${escapeHtml(p)}</option>
-              `).join("")}
-            </select>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            ${MUTTON_OPTIONS.map((cut) => {
-              const rate = Number(rates[cut.key]) || 880;
-              const active = o.meatKey === cut.key;
+      return `
+        ${renderStepHeader(`${state.animal} · ${state.gender} · ${state.subCategory}`, headerTitle, headerSub)}
+        <div class="grid grid-cols-2 gap-3">
+          ${items
+            .map((sku) => {
+              const unitSuffix =
+                sku.unit === 'per_kg'
+                  ? '/kg'
+                  : sku.unit === 'per_piece'
+                  ? '/pc'
+                  : '/set';
               return `
                 <button
                   type="button"
-                  onclick="selectMeatOption('${escapeAttr(cut.key)}', ${cut.qty})"
-                  class="option-card p-4 rounded-2xl text-left flex flex-col gap-3 ${active ? "is-selected" : ""}"
+                  onclick="selectItemSku('${escapeHtml(sku.sku_id)}')"
+                  class="text-left bg-white hover:bg-pista-soft border-2 border-pista-deep hover:border-olive rounded-2xl p-3 transition flex flex-col justify-between"
                 >
-                  ${renderArtwork(cut.key, cut.name)}
-                  <div class="flex items-start justify-between gap-2">
-                    <div>
-                      <h3 class="text-base font-extrabold text-oliveInk">${escapeHtml(cut.name)}</h3>
-                      <p class="text-xs text-oliveMuted mt-0.5">${escapeHtml(cut.subtitle)}</p>
-                    </div>
-                    <span class="text-sm font-extrabold text-brass shrink-0">${formatRupees(rate)}/kg</span>
+                  <div>
+                    ${renderVisualCardMedia(sku.media_key, sku.item_name, true)}
+                    <h2 class="text-sm font-extrabold text-olive-dark mt-2 leading-tight">${escapeHtml(sku.item_name)}</h2>
+                    <p class="text-[11px] text-olive-dark/70 mt-0.5">${escapeHtml(sku.sub_category)} · ${escapeHtml(sku.unit_label)}</p>
+                  </div>
+                  <div class="mt-3 pt-2 border-t border-pista-deep/60 flex items-center justify-between">
+                    <span class="text-xs font-extrabold text-olive">₹${Number(sku.base_unit_price).toLocaleString('en-IN')}${unitSuffix}</span>
+                    <span class="text-[11px] font-bold text-olive-dark">Order →</span>
                   </div>
                 </button>
               `;
-            }).join("")}
-          </div>
-        `;
-      }
-
-      // Organs + Prep Preference
-      if (o.mainType === "meat" && o.meatGroup === "organs") {
-        const rates = appState.config.meatRates?.organs || DEFAULT_CONFIG.meatRates.organs;
-        return `
-          <div>
-            <div class="text-[11px] font-bold uppercase tracking-wider text-olivePrimary">Step 4 • Organs Selection &amp; Prep</div>
-            <h2 class="text-xl sm:text-2xl font-extrabold text-oliveInk mt-0.5">Choose Organs Option</h2>
-            <p class="text-xs sm:text-sm text-oliveMuted mt-0.5">Pick boti per kg or organ sets with live pricing.</p>
-          </div>
-
-          <div class="rounded-2xl p-3.5 bg-parchment border border-oliveBorder">
-            <label for="organ-prep" class="block text-xs font-bold uppercase tracking-wider text-oliveMuted mb-1.5">
-              Cleaning &amp; Prep Preference
-            </label>
-            <select
-              id="organ-prep"
-              onchange="appState.order.prepChoice = this.value"
-              class="w-full px-3.5 py-2 rounded-xl bg-sageBg border border-oliveBorder focus:border-oliveAccent focus:outline-none text-sm text-oliveInk"
-            >
-              ${PREP_CHOICES.map((p) => `
-                <option value="${escapeAttr(p)}" ${o.prepChoice === p ? "selected" : ""}>${escapeHtml(p)}</option>
-              `).join("")}
-            </select>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            ${ORGAN_OPTIONS.map((item) => {
-              const rate = Number(rates[item.key]) || 320;
-              const active = o.meatKey === item.key;
-              return `
-                <button
-                  type="button"
-                  onclick="selectMeatOption('${escapeAttr(item.key)}', ${item.qty})"
-                  class="option-card p-4 rounded-2xl text-left flex flex-col gap-3 ${active ? "is-selected" : ""}"
-                >
-                  ${renderArtwork(item.key, item.name)}
-                  <div class="flex items-start justify-between gap-2">
-                    <div>
-                      <h3 class="text-base font-extrabold text-oliveInk">${escapeHtml(item.name)}</h3>
-                      <p class="text-xs text-oliveMuted mt-0.5">${escapeHtml(item.subtitle)}</p>
-                    </div>
-                    <span class="text-xs sm:text-sm font-extrabold text-brass shrink-0">
-                      ${formatRupees(rate)}<span class="text-[11px] font-medium text-oliveMuted">/${escapeHtml(item.unit)}</span>
-                    </span>
-                  </div>
-                </button>
-              `;
-            }).join("")}
-          </div>
-        `;
-      }
-
-      // Sheep Flow: Short Tail vs Long Tail -> (Malwa vs Dumba) -> Colour
-      if (o.mainType === "livestock" && o.livestockGroup === "sheep") {
-        if (appState.sheepStage === "tail") {
-          const shortBase = Number(appState.config.livestockRates?.sheep_short?.any) || 430;
-          const longBase = Math.min(
-            Number(appState.config.livestockRates?.sheep_long?.malwa?.any) || 510,
-            Number(appState.config.livestockRates?.sheep_long?.dumba?.any) || 540
-          );
-
-          return `
-            <div>
-              <div class="text-[11px] font-bold uppercase tracking-wider text-olivePrimary">Step 4 • Sheep Tail Type</div>
-              <h2 class="text-xl sm:text-2xl font-extrabold text-oliveInk mt-0.5">Short Tail or Long Tail?</h2>
-              <p class="text-xs sm:text-sm text-oliveMuted mt-0.5">Select tail type for your sheep order.</p>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <button
-                type="button"
-                onclick="pickShortTail()"
-                class="option-card p-4 rounded-2xl text-left flex flex-col gap-3 ${o.sheepTail === "short" ? "is-selected" : ""}"
-              >
-                ${renderArtwork("short_tail", "Short Tail")}
-                <div class="flex items-center justify-between">
-                  <h3 class="text-base sm:text-lg font-extrabold text-oliveInk">Short Tail</h3>
-                  <span class="text-xs font-extrabold text-brass">From ${formatRupees(shortBase)}/kg</span>
-                </div>
-                <p class="text-xs text-oliveMuted">Proceeds directly to colour selection.</p>
-              </button>
-
-              <button
-                type="button"
-                onclick="pickLongTail()"
-                class="option-card p-4 rounded-2xl text-left flex flex-col gap-3 ${o.sheepTail === "long" ? "is-selected" : ""}"
-              >
-                ${renderArtwork("long_tail", "Long Tail")}
-                <div class="flex items-center justify-between">
-                  <h3 class="text-base sm:text-lg font-extrabold text-oliveInk">Long Tail</h3>
-                  <span class="text-xs font-extrabold text-brass">From ${formatRupees(longBase)}/kg</span>
-                </div>
-                <p class="text-xs text-oliveMuted">Choose Malwa or Dumba sub-breed next.</p>
-              </button>
-            </div>
-          `;
-        }
-
-        if (appState.sheepStage === "breed") {
-          const malwaBase = Number(appState.config.livestockRates?.sheep_long?.malwa?.any) || 510;
-          const dumbaBase = Number(appState.config.livestockRates?.sheep_long?.dumba?.any) || 540;
-
-          return `
-            <div>
-              <div class="text-[11px] font-bold uppercase tracking-wider text-olivePrimary">Step 4 • Long Tail Sub-Breed</div>
-              <h2 class="text-xl sm:text-2xl font-extrabold text-oliveInk mt-0.5">Malwa or Dumba?</h2>
-              <p class="text-xs sm:text-sm text-oliveMuted mt-0.5">Select sub-breed, then pick colour preference.</p>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <button
-                type="button"
-                onclick="pickLongBreed('malwa')"
-                class="option-card p-4 rounded-2xl text-left flex flex-col gap-3 ${o.sheepBreed === "malwa" ? "is-selected" : ""}"
-              >
-                ${renderArtwork("malwa", "Malwa")}
-                <div class="flex items-center justify-between">
-                  <h3 class="text-base sm:text-lg font-extrabold text-oliveInk">Malwa</h3>
-                  <span class="text-xs font-extrabold text-brass">From ${formatRupees(malwaBase)}/kg</span>
-                </div>
-                <p class="text-xs text-oliveMuted">Long Tail • Malwa sub-breed.</p>
-              </button>
-
-              <button
-                type="button"
-                onclick="pickLongBreed('dumba')"
-                class="option-card p-4 rounded-2xl text-left flex flex-col gap-3 ${o.sheepBreed === "dumba" ? "is-selected" : ""}"
-              >
-                ${renderArtwork("dumba", "Dumba")}
-                <div class="flex items-center justify-between">
-                  <h3 class="text-base sm:text-lg font-extrabold text-oliveInk">Dumba</h3>
-                  <span class="text-xs font-extrabold text-brass">From ${formatRupees(dumbaBase)}/kg</span>
-                </div>
-                <p class="text-xs text-oliveMuted">Long Tail • Dumba sub-breed.</p>
-              </button>
-            </div>
-          `;
-        }
-      }
-
-      // Colour Selection (Goat, Short Tail Sheep, or Malwa / Dumba Long Tail Sheep)
-      return viewColourSelection();
-    }
-
-    function viewColourSelection() {
-      const o = appState.order;
-      const colours = getColourList();
-
-      let contextLine = "Goat";
-      if (o.livestockGroup === "sheep") {
-        contextLine = o.sheepTail === "long"
-          ? `Sheep • Long Tail • ${prettifyKey(o.sheepBreed || "malwa")}`
-          : "Sheep • Short Tail";
-      }
-
-      return `
-        <div>
-          <div class="text-[11px] font-bold uppercase tracking-wider text-olivePrimary">Step 4 • Colour Selection</div>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-oliveInk mt-0.5">Choose Colour Preference</h2>
-          <p class="text-xs sm:text-sm text-oliveMuted mt-0.5">
-            ${escapeHtml(contextLine)} — default is Any Colour; each colour has its own per-kg live rate.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          ${colours.map((col, i) => {
-            const rate = getLivestockRate(col.key);
-            const selected = o.colourKey === col.key;
-            const isDefault = col.key === "any" || i === 0;
-            return `
-              <button
-                type="button"
-                onclick="selectColour('${escapeAttr(col.key)}')"
-                class="option-card p-4 rounded-2xl text-left flex flex-col gap-3 ${selected ? "is-selected" : ""}"
-              >
-                ${renderArtwork("colour_" + col.key, col.label, col.hex)}
-                <div class="flex items-center justify-between gap-2">
-                  <div class="min-w-0">
-                    <div class="font-extrabold text-sm sm:text-base text-oliveInk truncate">${escapeHtml(col.label)}</div>
-                    ${isDefault ? `<span class="text-[11px] font-bold text-oliveAccent">Default</span>` : ""}
-                  </div>
-                  <div class="text-right shrink-0">
-                    <div class="text-sm sm:text-base font-extrabold text-brass">${formatRupees(rate)}</div>
-                    <div class="text-[11px] text-oliveMuted">/ kg live</div>
-                  </div>
-                </div>
-              </button>
-            `;
-          }).join("")}
+            })
+            .join('')}
         </div>
       `;
     }
 
-    function selectMeatOption(key, defaultQty) {
-      const prepEl = document.getElementById("mutton-prep") || document.getElementById("organ-prep");
-      if (prepEl) appState.order.prepChoice = prepEl.value;
-      appState.order.meatKey = key;
-      appState.order.qty = defaultQty || 1;
-      navigateTo("checkout");
-    }
+    function renderCheckoutStep() {
+      const sku = state.selectedSku;
+      if (!sku) return '';
 
-    function pickShortTail() {
-      appState.order.sheepTail = "short";
-      appState.order.sheepBreed = "";
-      appState.sheepStage = "colour";
-      renderCurrentStep();
-    }
+      const isLivestock = sku.unit === 'per_approx_kg';
+      const isWeightBased = sku.unit === 'per_kg' || sku.unit === 'per_approx_kg';
+      const pricing = calculatePricing(sku, state.amount, state.colour);
 
-    function pickLongTail() {
-      appState.order.sheepTail = "long";
-      appState.order.sheepBreed = "";
-      appState.sheepStage = "breed";
-      renderCurrentStep();
-    }
+      const quickPresets = isLivestock
+        ? [10, 15, 20, 25]
+        : sku.unit === 'per_kg'
+        ? [0.5, 1, 2, 3]
+        : [1, 2, 3, 4];
 
-    function pickLongBreed(breed) {
-      appState.order.sheepTail = "long";
-      appState.order.sheepBreed = breed;
-      appState.sheepStage = "colour";
-      renderCurrentStep();
-    }
-
-    function selectColour(key) {
-      appState.order.colourKey = key;
-      if (!appState.order.qty || appState.order.qty < 12) {
-        appState.order.qty = 15;
-      }
-      navigateTo("checkout");
-    }
-
-    // =========================================================================
-    // 10. STEP 5: QUANTITY, PRICING CALCULATOR & ORDER SUBMISSION
-    // =========================================================================
-    function viewCheckout() {
-      const o = appState.order;
-      const calc = calculateOrderAmounts();
+      const unitLabelText = isLivestock
+        ? 'Approx Live Weight (kg)'
+        : sku.unit === 'per_kg'
+        ? 'Weight (kg)'
+        : sku.unit === 'per_piece'
+        ? 'Quantity (pieces)'
+        : 'Quantity (sets)';
 
       return `
-        <div>
-          <div class="text-[11px] font-bold uppercase tracking-wider text-olivePrimary">Step 5 • Quantity, Pricing &amp; Order</div>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-oliveInk mt-0.5">Review &amp; Place Order</h2>
-          <p class="text-xs sm:text-sm text-oliveMuted mt-0.5">${escapeHtml(calc.pathLabel)}</p>
-        </div>
+        ${renderStepHeader(
+          `${sku.animal} · ${sku.gender} · ${sku.category}`,
+          `${sku.item_name} — Pricing & Checkout`,
+          `${sku.breed}${sku.tail_type !== 'N/A' ? ' (' + sku.tail_type + ')' : ''} · SKU ${sku.sku_id}`
+        )}
 
-        <!-- Live Pricing Breakdown Card -->
-        <div class="rounded-2xl p-4 sm:p-5 bg-parchment border border-oliveBorder space-y-4">
-          <div class="flex flex-wrap items-start justify-between gap-2">
+        <!-- Individual Pricing & Quantity / Weight Box -->
+        <div class="bg-white border-2 border-pista-deep rounded-2xl p-4 space-y-3.5">
+          <div class="flex items-start justify-between gap-2">
             <div>
-              <div class="text-xs font-bold uppercase tracking-wider text-oliveMuted">Selected Item</div>
-              <div class="text-base sm:text-lg font-extrabold text-oliveInk mt-0.5">${escapeHtml(calc.itemTitle)}</div>
-              <div class="text-xs text-oliveMuted mt-0.5">
-                ${escapeHtml(o.area)} (${escapeHtml(o.pin)}) • ${escapeHtml(o.slot)}
-              </div>
-              ${o.mainType === "meat" ? `
-                <div class="text-xs font-medium text-oliveAccent mt-0.5">Prep: ${escapeHtml(o.prepChoice)}</div>
-              ` : ""}
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-pista text-olive-dark">
+                ${escapeHtml(sku.sub_category)}
+              </span>
+              <h2 class="text-base font-extrabold text-olive-dark mt-1">${escapeHtml(sku.item_name)}</h2>
             </div>
             <div class="text-right">
-              <div class="text-xs text-oliveMuted">Unit Rate</div>
-              <div class="text-base sm:text-lg font-extrabold text-brass">${escapeHtml(calc.rateLabel)}</div>
+              <div class="text-xs text-olive-dark/70">Base Rate</div>
+              <div class="text-sm font-extrabold text-olive">
+                ₹${Number(sku.base_unit_price).toLocaleString('en-IN')}/${sku.unit === 'per_approx_kg' ? 'approx kg' : sku.unit === 'per_kg' ? 'kg' : sku.unit === 'per_piece' ? 'pc' : 'set'}
+              </div>
             </div>
           </div>
 
-          <div class="grid grid-cols-3 gap-2.5">
-            <div class="p-3 rounded-xl bg-sageSurface border border-oliveBorder text-center">
-              <div class="text-[11px] font-semibold text-oliveMuted">Est. Total</div>
-              <div id="sum-total" class="text-sm sm:text-base font-extrabold text-oliveInk mt-0.5">${formatRupees(calc.totalEstimated)}</div>
+          <!-- Weight / Quantity Stepper -->
+          <div>
+            <label class="block text-xs font-bold text-olive-dark mb-1.5">${unitLabelText}</label>
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                onclick="adjustAmount(-${sku.step})"
+                class="w-11 h-11 rounded-xl bg-pista hover:bg-pista-deep text-olive-dark font-black text-lg flex items-center justify-center transition"
+              >−</button>
+              <input
+                type="number"
+                id="amountInput"
+                step="${sku.step}"
+                min="${sku.min_qty}"
+                value="${state.amount}"
+                oninput="onAmountInput(this.value)"
+                class="flex-1 h-11 px-3 rounded-xl border border-pista-deep bg-pista-soft text-center font-extrabold text-olive-dark text-sm focus:outline-none focus:border-olive"
+              />
+              <button
+                type="button"
+                onclick="adjustAmount(${sku.step})"
+                class="w-11 h-11 rounded-xl bg-pista hover:bg-pista-deep text-olive-dark font-black text-lg flex items-center justify-center transition"
+              >+</button>
             </div>
-            <div class="p-3 rounded-xl bg-sageSurface border border-brass/45 text-center">
-              <div class="text-[11px] font-bold text-olivePrimary">Token (${calc.tokenPct}%)</div>
-              <div id="sum-token" class="text-sm sm:text-base font-extrabold text-brass mt-0.5">${formatRupees(calc.tokenPayable)}</div>
+
+            <!-- Quick Weight / Quantity Pills -->
+            <div class="flex flex-wrap gap-1.5 mt-2">
+              ${quickPresets
+                .map(
+                  (preset) => `
+                  <button
+                    type="button"
+                    onclick="setAmountPreset(${preset})"
+                    class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${
+                      Number(state.amount) === preset
+                        ? 'bg-olive text-white'
+                        : 'bg-pista-soft text-olive-dark border border-pista-deep hover:bg-pista'
+                    }"
+                  >
+                    ${preset} ${isWeightBased ? 'kg' : sku.unit === 'per_piece' ? 'pc' : 'set'}
+                  </button>`
+                )
+                .join('')}
             </div>
-            <div class="p-3 rounded-xl bg-sageSurface border border-oliveBorder text-center">
-              <div class="text-[11px] font-semibold text-oliveMuted">Balance Due</div>
-              <div id="sum-balance" class="text-sm sm:text-base font-extrabold text-oliveInk mt-0.5">${formatRupees(calc.balancePayable)}</div>
+          </div>
+
+          <!-- Colour Preference Selector (Prominent for Livestock, Optional at Checkout for All) -->
+          <div class="pt-1 border-t border-pista-deep/70">
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="text-xs font-bold text-olive-dark">
+                ${isLivestock ? 'Colour Preference (Per kg rate)' : 'Colour Preference (Optional)'}
+              </label>
+              <span class="text-[11px] font-semibold text-olive">
+                ${isLivestock ? `+₹${pricing.colourExtraPerKg}/kg selected` : 'No extra charge on dressed cuts'}
+              </span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              ${state.colours
+                .map((c) => {
+                  const active = state.colour === c.colour;
+                  const extra = Number(c.extra_price_per_kg || 0);
+                  const swatchClass =
+                    c.colour === 'White'
+                      ? 'bg-white border-gray-300'
+                      : c.colour === 'Black'
+                      ? 'bg-gray-900 border-gray-900'
+                      : c.colour === 'Brown'
+                      ? 'bg-amber-800 border-amber-900'
+                      : 'bg-gradient-to-tr from-pista to-olive-light border-olive';
+                  return `
+                    <button
+                      type="button"
+                      onclick="selectColour('${escapeHtml(c.colour)}')"
+                      class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border-2 text-left transition ${
+                        active
+                          ? 'border-olive bg-pista-soft font-bold text-olive-dark'
+                          : 'border-pista-deep bg-white text-olive-dark/80 hover:bg-pista-soft/60'
+                      }"
+                    >
+                      <span class="flex items-center gap-2 min-w-0">
+                        <span class="w-3.5 h-3.5 rounded-full border shrink-0 ${swatchClass}"></span>
+                        <span class="text-xs truncate">${escapeHtml(c.colour)}</span>
+                      </span>
+                      <span class="text-[11px] font-extrabold text-olive shrink-0">
+                        ${extra > 0 ? `+₹${extra}/kg` : '+₹0/kg'}
+                      </span>
+                    </button>`;
+                })
+                .join('')}
+            </div>
+          </div>
+
+          <!-- Live Price Breakdown -->
+          <div class="bg-pista-soft border border-pista-deep rounded-xl p-3 space-y-1.5 text-xs">
+            <div class="flex justify-between text-olive-dark/80">
+              <span>${escapeHtml(pricing.unitSummary)}</span>
+              <span class="font-semibold">₹${pricing.subtotal.toLocaleString('en-IN')}</span>
+            </div>
+            ${
+              isLivestock
+                ? `<div class="flex justify-between text-olive-dark/80">
+                    <span>Colour surcharge (${escapeHtml(state.colour)}: +₹${pricing.colourExtraPerKg}/kg × ${state.amount} kg)</span>
+                    <span class="font-semibold">₹${pricing.colourSurchargeTotal.toLocaleString('en-IN')}</span>
+                  </div>`
+                : `<div class="flex justify-between text-olive-dark/70">
+                    <span>Colour preference</span>
+                    <span>${escapeHtml(state.colour)}</span>
+                  </div>`
+            }
+            <div class="pt-1.5 border-t border-pista-deep flex items-center justify-between text-sm font-black text-olive-dark">
+              <span>Estimated Total</span>
+              <span class="text-olive text-base">₹${pricing.totalPrice.toLocaleString('en-IN')}</span>
             </div>
           </div>
         </div>
 
-        <!-- Quantity & Customer Details Form -->
-        <form onsubmit="handleOrderSubmit(event)" class="rounded-2xl p-4 sm:p-5 bg-parchment border border-oliveBorder space-y-4">
-          <div>
-            <label for="qty-input" class="block text-xs font-bold uppercase tracking-wider text-oliveMuted mb-1.5">
-              Estimated Weight / Quantity (${escapeHtml(calc.unit)}) *
-            </label>
-            <div class="flex items-center gap-2.5 max-w-xs">
-              <button
-                type="button"
-                onclick="stepQty(-${calc.step})"
-                class="w-11 h-11 rounded-xl bg-sageSurface hover:bg-sageSoft border border-oliveBorder text-lg font-bold text-oliveInk shrink-0"
-              >
-                −
-              </button>
-              <input
-                id="qty-input"
-                type="number"
-                step="${calc.step}"
-                min="${calc.min}"
-                value="${escapeAttr(o.qty)}"
-                oninput="updateQtyFromInput(this.value)"
-                required
-                class="w-full px-3 py-2.5 rounded-xl bg-sageBg border border-oliveBorder focus:border-oliveAccent focus:outline-none text-center text-base font-extrabold text-oliveInk"
-              />
-              <button
-                type="button"
-                onclick="stepQty(${calc.step})"
-                class="w-11 h-11 rounded-xl bg-sageSurface hover:bg-sageSoft border border-oliveBorder text-lg font-bold text-oliveInk shrink-0"
-              >
-                +
-              </button>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            <div>
-              <label for="cust-name" class="block text-xs font-bold uppercase tracking-wider text-oliveMuted mb-1.5">
-                Your Name *
-              </label>
-              <input
-                id="cust-name"
-                type="text"
-                required
-                value="${escapeAttr(o.customerName)}"
-                oninput="appState.order.customerName = this.value"
-                placeholder="Full name"
-                class="w-full px-3.5 py-2.5 rounded-xl bg-sageBg border border-oliveBorder focus:border-oliveAccent focus:outline-none text-sm text-oliveInk"
-              />
-            </div>
-
-            <div>
-              <label for="cust-phone" class="block text-xs font-bold uppercase tracking-wider text-oliveMuted mb-1.5">
-                10-Digit Phone Number *
-              </label>
-              <input
-                id="cust-phone"
-                type="tel"
-                inputmode="numeric"
-                maxlength="10"
-                required
-                value="${escapeAttr(o.customerPhone)}"
-                oninput="appState.order.customerPhone = this.value.replace(/[^0-9]/g, ''); this.value = appState.order.customerPhone;"
-                placeholder="98XXXXXXXX"
-                class="w-full px-3.5 py-2.5 rounded-xl bg-sageBg border border-oliveBorder focus:border-oliveAccent focus:outline-none text-sm text-oliveInk"
-              />
-            </div>
-          </div>
+        <!-- Customer Delivery Details Form -->
+        <form id="checkoutForm" onsubmit="submitOrder(event)" class="bg-white border-2 border-pista-deep rounded-2xl p-4 space-y-3">
+          <h3 class="text-sm font-extrabold text-olive-dark">Delivery Details</h3>
 
           <div>
-            <label for="cust-notes" class="block text-xs font-bold uppercase tracking-wider text-oliveMuted mb-1.5">
-              Optional Notes
-            </label>
+            <label for="customerName" class="block text-xs font-bold text-olive-dark mb-1">Full Name *</label>
             <input
-              id="cust-notes"
               type="text"
-              value="${escapeAttr(o.notes)}"
-              oninput="appState.order.notes = this.value"
-              placeholder="Any delivery or cutting instructions"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-sageBg border border-oliveBorder focus:border-oliveAccent focus:outline-none text-sm text-oliveInk"
+              id="customerName"
+              required
+              value="${escapeHtml(state.customerName)}"
+              oninput="state.customerName = this.value"
+              placeholder="Enter your name"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-pista-deep bg-pista-soft/50 text-xs font-medium text-olive-dark focus:outline-none focus:border-olive focus:bg-white"
             />
+          </div>
+
+          <div>
+            <label for="customerPhone" class="block text-xs font-bold text-olive-dark mb-1">Phone Number *</label>
+            <input
+              type="tel"
+              id="customerPhone"
+              required
+              value="${escapeHtml(state.customerPhone)}"
+              oninput="state.customerPhone = this.value"
+              placeholder="10-digit mobile number"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-pista-deep bg-pista-soft/50 text-xs font-medium text-olive-dark focus:outline-none focus:border-olive focus:bg-white"
+            />
+          </div>
+
+          <div>
+            <label for="customerAddress" class="block text-xs font-bold text-olive-dark mb-1">Delivery Address *</label>
+            <textarea
+              id="customerAddress"
+              rows="2"
+              required
+              oninput="state.customerAddress = this.value"
+              placeholder="House / street / landmark / area"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-pista-deep bg-pista-soft/50 text-xs font-medium text-olive-dark focus:outline-none focus:border-olive focus:bg-white"
+            >${escapeHtml(state.customerAddress)}</textarea>
           </div>
 
           <button
             type="submit"
-            ${appState.submitting ? "disabled" : ""}
-            class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-oliveDeep to-oliveAccent hover:brightness-105 disabled:opacity-60 text-parchment font-extrabold text-sm sm:text-base shadow-xs transition"
+            ${state.submitting ? 'disabled' : ''}
+            class="w-full py-3.5 rounded-2xl bg-olive hover:bg-olive-dark disabled:opacity-60 text-white font-extrabold text-sm shadow-md transition flex items-center justify-center gap-2"
           >
-            ${appState.submitting ? "Submitting Order…" : `Submit Order • Token ${formatRupees(calc.tokenPayable)}`}
+            <span>${state.submitting ? 'Placing Order...' : `Place Order · ₹${pricing.totalPrice.toLocaleString('en-IN')}`}</span>
           </button>
         </form>
       `;
     }
 
-    function stepQty(delta) {
-      const p = getOrderPricing();
-      const cur = Number(appState.order.qty) || p.min || 1;
-      const next = Math.max(p.min || 0.5, Number((cur + delta).toFixed(2)));
-      appState.order.qty = next;
-      const el = document.getElementById("qty-input");
-      if (el) el.value = next;
-      refreshSummaryTotals();
-    }
-
-    function updateQtyFromInput(val) {
-      const parsed = parseFloat(val);
-      appState.order.qty = Number.isNaN(parsed) ? 0 : Math.max(0, parsed);
-      refreshSummaryTotals();
-    }
-
-    function refreshSummaryTotals() {
-      const calc = calculateOrderAmounts();
-      const totEl = document.getElementById("sum-total");
-      const tokEl = document.getElementById("sum-token");
-      const balEl = document.getElementById("sum-balance");
-      if (totEl) totEl.textContent = formatRupees(calc.totalEstimated);
-      if (tokEl) tokEl.textContent = formatRupees(calc.tokenPayable);
-      if (balEl) balEl.textContent = formatRupees(calc.balancePayable);
-    }
-
-    async function handleOrderSubmit(e) {
-      e.preventDefault();
-      if (appState.submitting) return;
-
-      const o = appState.order;
-      o.customerName = (document.getElementById("cust-name")?.value || o.customerName || "").trim();
-      o.customerPhone = (document.getElementById("cust-phone")?.value || o.customerPhone || "").replace(/[^0-9]/g, "").trim();
-      o.notes = (document.getElementById("cust-notes")?.value || o.notes || "").trim();
-
-      const calc = calculateOrderAmounts();
-      if (!o.customerName) {
-        showBanner("error", "Please enter your name.");
-        return;
-      }
-      if (!/^\d{10}$/.test(o.customerPhone)) {
-        showBanner("error", "Please enter a valid 10-digit phone number.");
-        return;
-      }
-      if (calc.qty <= 0) {
-        showBanner("error", "Please enter a valid weight or quantity.");
-        return;
-      }
-
-      const orderId = `ARE-${Date.now().toString().slice(-6)}`;
-      const gpsPart = o.lat !== null && o.lng !== null
-        ? ` [GPS ${Number(o.lat).toFixed(5)}, ${Number(o.lng).toFixed(5)}]`
-        : "";
-      const fullArea = `${o.area}${o.landmark ? ` • ${o.landmark}` : ""}${gpsPart}`;
-
-      const noteParts = [];
-      if (o.mainType === "meat" && o.prepChoice) noteParts.push(`Prep: ${o.prepChoice}`);
-      if (o.notes) noteParts.push(o.notes);
-
-      const orderRecord = {
-        id: orderId,
-        customerName: o.customerName,
-        customerPhone: o.customerPhone,
-        area: fullArea,
-        pin: o.pin,
-        slot: o.slot,
-        animal: o.mainType === "livestock"
-          ? (o.livestockGroup === "goat" ? "Goat" : "Sheep")
-          : (o.meatGroup === "organs" ? "Organs" : "Mutton"),
-        gender: "",
-        tailType: o.mainType === "livestock" && o.livestockGroup === "sheep"
-          ? (o.sheepTail === "long" ? "Long Tail" : "Short Tail")
-          : "",
-        subBreed: o.mainType === "livestock" && o.livestockGroup === "sheep" && o.sheepTail === "long"
-          ? prettifyKey(o.sheepBreed || "malwa")
-          : "",
-        format: o.mainType,
-        formatLabel: calc.itemTitle,
-        prefSummary: `${calc.itemTitle} • ${calc.qty} ${calc.unit} • ${o.slot}`,
-        estimatedQty: calc.qty,
-        verifiedQty: "",
-        rateApplied: calc.rate,
-        rateLabel: calc.rateLabel,
-        organsAddon: "",
-        butcherAddon: "",
-        tokenPct: calc.tokenPct,
-        tokenPaid: calc.tokenPayable,
-        status: "Pending Confirmation",
-        notes: noteParts.join(" | "),
-        createdAt: new Date().toISOString()
-      };
-
-      appState.submitting = true;
-      renderCurrentStep();
-
-      const requestBody = JSON.stringify({
-        action: "create_order",
-        order: orderRecord
-      });
-
-      try {
-        const resp = await fetch(ENDPOINT_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: requestBody
-        });
-
-        if (resp.type !== "opaque") {
-          const text = await resp.text();
-          if (text) {
-            try {
-              const json = JSON.parse(text);
-              if (json && json.ok === false) {
-                throw new Error(json.error || "Order submission failed");
-              }
-            } catch (parseErr) {
-              if (!resp.ok) throw new Error("Server error (" + resp.status + ")");
-            }
-          }
-        }
-
-        completeOrderSubmission(orderRecord, calc);
-      } catch (_) {
-        // Fallback mode: "no-cors" for environments blocking CORS on redirect responses
-        try {
-          await fetch(ENDPOINT_URL, {
-            method: "POST",
-            mode: "no-cors",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: requestBody
-          });
-          completeOrderSubmission(orderRecord, calc);
-        } catch (err) {
-          appState.submitting = false;
-          renderCurrentStep();
-          showBanner("error", "Unable to submit your order right now. Please check your connection and retry.");
-        }
-      }
-    }
-
-    function completeOrderSubmission(orderRecord, calc) {
-      appState.submitting = false;
-      appState.submittedOrder = {
-        ...orderRecord,
-        totalEstimated: calc.totalEstimated,
-        balancePayable: calc.balancePayable
-      };
-      hideBanner();
-      renderCurrentStep();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function viewOrderReceipt() {
-      const r = appState.submittedOrder;
-      if (!r) return viewCheckout();
-
-      const waDigits = String(appState.config.settings?.whatsappNumber || "919849000000").replace(/[^0-9]/g, "");
-      const waMessage = [
-        `*${appState.config.brand.name}* — ${appState.config.brand.caption}`,
-        `Order ID: *${r.id}*`,
-        `Item: ${r.formatLabel}`,
-        `Qty: ${r.estimatedQty} (${r.rateLabel})`,
-        `Est. Total: ${formatRupees(r.totalEstimated)}`,
-        `Token (${r.tokenPct}%): ${formatRupees(r.tokenPaid)}`,
-        `Slot: ${r.slot}`,
-        `Location: ${r.area} (${r.pin})`,
-        `Customer: ${r.customerName} — ${r.customerPhone}`,
-        r.notes ? `Notes: ${r.notes}` : ""
-      ].filter(Boolean).join("\n");
-
-      const waUrl = `https://wa.me/${encodeURIComponent(waDigits)}?text=${encodeURIComponent(waMessage)}`;
-
+    function renderOrderConfirmation(order) {
       return `
-        <div class="rounded-3xl p-5 sm:p-6 bg-parchment border border-oliveAccent/50 shadow-xs space-y-5">
-          <div class="flex items-start gap-3.5">
-            <div class="w-11 h-11 rounded-2xl bg-oliveAccent/15 text-olivePrimary border border-oliveAccent/35 flex items-center justify-center shrink-0">
-              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M20 6 9 17l-5-5" />
-              </svg>
+        <div class="bg-white border-2 border-olive rounded-3xl p-4 space-y-3.5 shadow-sm">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-1 rounded-full bg-pista text-olive-dark text-[11px] font-extrabold">
+              Order Placed
+            </span>
+            <span class="text-xs font-extrabold text-olive">${escapeHtml(order.order_id)}</span>
+          </div>
+
+          <div>
+            <h1 class="text-lg font-black text-olive-dark">Thank you, ${escapeHtml(order.customer_name)}!</h1>
+            <p class="text-xs text-olive-dark/75 mt-0.5">Your receipt is saved under My Orders.</p>
+          </div>
+
+          <div class="bg-pista-soft border border-pista-deep rounded-2xl p-3 space-y-1.5 text-xs">
+            <div class="flex justify-between">
+              <span class="text-olive-dark/70">Selection</span>
+              <span class="font-bold text-olive-dark">${escapeHtml(order.animal)} (${escapeHtml(order.gender)}) · ${escapeHtml(order.item_name)}</span>
             </div>
-            <div>
-              <span class="text-[11px] font-bold uppercase tracking-wider text-olivePrimary">Order Recorded</span>
-              <h2 class="text-xl sm:text-2xl font-extrabold text-oliveInk mt-0.5">Order ID: ${escapeHtml(r.id)}</h2>
-              <p class="text-xs sm:text-sm text-oliveMuted mt-0.5">
-                Thank you, <span class="font-bold text-oliveInk">${escapeHtml(r.customerName)}</span>. Share your order summary on WhatsApp below.
-              </p>
+            ${
+              order.tail_type && order.tail_type !== 'N/A'
+                ? `<div class="flex justify-between">
+                    <span class="text-olive-dark/70">Tail &amp; Breed</span>
+                    <span class="font-bold text-olive-dark">${escapeHtml(order.tail_type)}${order.breed ? ' · ' + escapeHtml(order.breed) : ''}</span>
+                  </div>`
+                : ''
+            }
+            <div class="flex justify-between">
+              <span class="text-olive-dark/70">Colour Preference</span>
+              <span class="font-bold text-olive-dark">${escapeHtml(order.colour)}</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-olive-dark/70">Weight / Qty</span>
+              <span class="font-bold text-olive-dark">${order.weight_kg ? order.weight_kg + ' kg' : order.quantity + ' unit(s)'}</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-olive-dark/70">Deliver To</span>
+              <span class="font-semibold text-olive-dark text-right max-w-[220px]">${escapeHtml(order.address)}</span>
+            </div>
+            <div class="pt-2 border-t border-pista-deep flex justify-between text-sm font-black text-olive">
+              <span>Total Amount</span>
+              <span>₹${Number(order.total_price).toLocaleString('en-IN')}</span>
             </div>
           </div>
 
-          <div class="rounded-2xl p-4 bg-sageBg border border-oliveBorder space-y-2 text-xs sm:text-sm">
-            <div class="flex justify-between gap-2">
-              <span class="text-oliveMuted">Item</span>
-              <span class="font-bold text-oliveInk text-right">${escapeHtml(r.formatLabel)}</span>
-            </div>
-            <div class="flex justify-between gap-2">
-              <span class="text-oliveMuted">Quantity &amp; Rate</span>
-              <span class="font-bold text-brass text-right">${escapeHtml(String(r.estimatedQty))} @ ${escapeHtml(r.rateLabel)}</span>
-            </div>
-            <div class="flex justify-between gap-2">
-              <span class="text-oliveMuted">Estimated Total</span>
-              <span class="font-extrabold text-oliveInk">${formatRupees(r.totalEstimated)}</span>
-            </div>
-            <div class="flex justify-between gap-2">
-              <span class="text-oliveMuted">Token Payable (${r.tokenPct}%)</span>
-              <span class="font-bold text-brass">${formatRupees(r.tokenPaid)}</span>
-            </div>
-            <div class="flex justify-between gap-2">
-              <span class="text-oliveMuted">Delivery Slot</span>
-              <span class="text-oliveInk text-right">${escapeHtml(r.slot)}</span>
-            </div>
-            <div class="flex justify-between gap-2">
-              <span class="text-oliveMuted">Location</span>
-              <span class="text-oliveInk text-right">${escapeHtml(r.area)} (${escapeHtml(r.pin)})</span>
-            </div>
-          </div>
-
-          <div class="flex flex-col sm:flex-row gap-3">
-            <a
-              href="${waUrl}"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="flex-1 py-3 px-5 rounded-xl bg-oliveAccent hover:bg-olivePrimary text-parchment font-bold text-sm text-center transition"
-            >
-              Send / Share on WhatsApp
-            </a>
+          <div class="grid grid-cols-2 gap-2.5 pt-1">
             <button
               type="button"
-              onclick="restartOrder()"
-              class="flex-1 py-3 px-5 rounded-xl bg-sageSurface hover:bg-sageSoft border border-oliveBorder text-oliveInk font-bold text-sm transition"
+              onclick="openOrdersModal()"
+              class="py-3 rounded-xl bg-pista hover:bg-pista-deep text-olive-dark font-bold text-xs transition"
             >
-              Start Another Order
+              View Receipt in My Orders
+            </button>
+            <button
+              type="button"
+              onclick="resetFlow()"
+              class="py-3 rounded-xl bg-olive hover:bg-olive-dark text-white font-bold text-xs transition"
+            >
+              New Order
             </button>
           </div>
         </div>
@@ -1952,46 +1443,267 @@
     }
 
     // =========================================================================
-    // 11. BANNERS, ESCAPING & INIT
+    // 7. CONTROLS, ORDER SUBMISSION & SILENT BACKGROUND SYNC
     // =========================================================================
-    function showBanner(type, message) {
-      const box = document.getElementById("banner");
-      const msgEl = document.getElementById("banner-msg");
-      if (!box || !msgEl) return;
-      box.className = "mb-4 p-3.5 rounded-2xl border text-xs sm:text-sm flex items-start justify-between gap-3";
-      if (type === "error") {
-        box.classList.add("bg-red-50", "border-red-300", "text-red-900");
-      } else if (type === "success") {
-        box.classList.add("bg-sageSurface", "border-oliveAccent/50", "text-oliveDeep");
-      } else {
-        box.classList.add("bg-parchment", "border-brass/50", "text-oliveInk");
-      }
-      msgEl.textContent = message;
-      box.classList.remove("hidden");
+    function adjustAmount(delta) {
+      const sku = state.selectedSku;
+      if (!sku) return;
+      const minVal = Number(sku.min_qty || 0.5);
+      const next = Math.max(minVal, Math.round((Number(state.amount || minVal) + delta) * 100) / 100);
+      state.amount = next;
+      const input = document.getElementById('amountInput');
+      if (input) input.value = String(next);
+      refreshCheckoutTotalsOnly();
     }
 
-    function hideBanner() {
-      const box = document.getElementById("banner");
-      if (box) box.classList.add("hidden");
+    function setAmountPreset(val) {
+      state.amount = Number(val);
+      render();
+    }
+
+    function onAmountInput(val) {
+      const parsed = parseFloat(val);
+      if (!Number.isNaN(parsed) && parsed > 0) {
+        state.amount = parsed;
+      }
+      refreshCheckoutTotalsOnly();
+    }
+
+    function selectColour(colourName) {
+      state.colour = colourName;
+      render();
+    }
+
+    function refreshCheckoutTotalsOnly() {
+      const sku = state.selectedSku;
+      if (!sku) return;
+      const pricing = calculatePricing(sku, state.amount, state.colour);
+      const submitBtn = document.querySelector('#checkoutForm button[type="submit"] span');
+      if (submitBtn && !state.submitting) {
+        submitBtn.textContent = `Place Order · ₹${pricing.totalPrice.toLocaleString('en-IN')}`;
+      }
+      updateFooterSummary('CHECKOUT');
+    }
+
+    async function submitOrder(event) {
+      event.preventDefault();
+      clearToast();
+
+      const sku = state.selectedSku;
+      if (!sku) {
+        showToast('Please select an item first.', 'error');
+        return;
+      }
+
+      const name = String(state.customerName || '').trim();
+      const phone = String(state.customerPhone || '').trim();
+      const address = String(state.customerAddress || '').trim();
+      const qty = Number(state.amount || 0);
+
+      if (!name || !phone || !address || qty <= 0) {
+        showToast('Please enter your name, phone number, delivery address, and valid weight/quantity.', 'error');
+        return;
+      }
+
+      const pricing = calculatePricing(sku, qty, state.colour);
+      const isWeight = sku.unit === 'per_kg' || sku.unit === 'per_approx_kg';
+      const orderId = 'ARE-' + Date.now().toString().slice(-6);
+
+      const orderRecord = {
+        order_id: orderId,
+        created_at: new Date().toISOString(),
+        customer_name: name,
+        phone,
+        address,
+        sku_id: sku.sku_id,
+        animal: sku.animal,
+        tail_type: sku.tail_type,
+        breed: sku.breed,
+        gender: sku.gender,
+        category: sku.category,
+        sub_category: sku.sub_category,
+        item_name: sku.item_name,
+        unit: sku.unit,
+        colour: state.colour,
+        weight_kg: isWeight ? qty : '',
+        quantity: isWeight ? '' : Math.round(qty),
+        base_unit_price: pricing.baseUnitPrice,
+        colour_extra_per_kg: pricing.colourExtraPerKg,
+        total_price: pricing.totalPrice,
+        status: 'Pending',
+      };
+
+      state.submitting = true;
+      render();
+
+      // Silent background POST if endpointUrl is configured
+      if (state.endpointUrl) {
+        try {
+          await fetch(state.endpointUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'create_order', order: orderRecord }),
+          });
+        } catch (err) {
+          // Order remains safely saved in localStorage
+        }
+      }
+
+      state.orders.unshift(orderRecord);
+      saveJSON(STORAGE_KEYS.ORDERS, state.orders);
+      state.lastConfirmedOrder = orderRecord;
+      state.submitting = false;
+      render();
+    }
+
+    /**
+     * Quietly fetches updated catalog, colour pricing, and media assets
+     * from BACKEND_ENDPOINT_URL without showing any sync UI to customers.
+     */
+    async function syncCatalogSilently() {
+      if (!state.endpointUrl) return;
+      try {
+        const sep = state.endpointUrl.includes('?') ? '&' : '?';
+        const res = await fetch(`${state.endpointUrl}${sep}action=bootstrap`);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data || !data.ok) return;
+
+        if (Array.isArray(data.catalog) && data.catalog.length) {
+          state.catalog = data.catalog;
+          saveJSON(STORAGE_KEYS.CATALOG, state.catalog);
+        }
+        if (Array.isArray(data.colours) && data.colours.length) {
+          state.colours = data.colours.map((c) => ({
+            colour: String(c.colour),
+            extra_price_per_kg: Number(c.extra_price_per_kg || 0),
+          }));
+          saveJSON(STORAGE_KEYS.COLOURS, state.colours);
+        }
+        if (Array.isArray(data.media) && data.media.length) {
+          const merged = { ...DEFAULT_MEDIA_ASSETS };
+          data.media.forEach((m) => {
+            if (m && m.asset_key) {
+              const k = String(m.asset_key).trim();
+              merged[k] = {
+                asset_key: k,
+                label: String(m.label || k),
+                image_url: String(m.image_url || ''),
+              };
+            }
+          });
+          state.media = merged;
+          saveJSON(STORAGE_KEYS.MEDIA, state.media);
+        }
+        render();
+      } catch (err) {
+        // Silent fallback to local defaults
+      }
+    }
+
+    // =========================================================================
+    // 8. MY ORDERS MODAL, FOOTER & HELPERS
+    // =========================================================================
+    function openOrdersModal() {
+      const container = document.getElementById('ordersListContainer');
+      if (!state.orders.length) {
+        container.innerHTML = `
+          <div class="text-center py-10 space-y-1">
+            <p class="font-bold text-olive-dark">No orders yet</p>
+            <p class="text-olive-dark/65">Your placed orders and receipts will appear here.</p>
+          </div>`;
+      } else {
+        container.innerHTML = state.orders
+          .map((o) => {
+            const qtyText = o.weight_kg ? `${o.weight_kg} kg` : `${o.quantity} unit(s)`;
+            const dateStr = o.created_at ? new Date(o.created_at).toLocaleString('en-IN') : '';
+            return `
+              <div class="p-3.5 rounded-2xl bg-pista-soft border border-pista-deep space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-extrabold text-olive-dark">${escapeHtml(o.order_id)}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-pista text-olive-dark">
+                    ${escapeHtml(o.status || 'Pending')}
+                  </span>
+                </div>
+                <div class="font-bold text-olive-dark">
+                  ${escapeHtml(o.item_name)} · ${escapeHtml(o.animal)} (${escapeHtml(o.gender)})
+                </div>
+                <div class="text-[11px] text-olive-dark/80">
+                  ${o.breed && o.breed !== 'Standard Goat' ? `Breed: ${escapeHtml(o.breed)} · ` : ''}Colour: ${escapeHtml(o.colour)} · ${escapeHtml(qtyText)}
+                </div>
+                <div class="flex items-center justify-between pt-1 border-t border-pista-deep/60">
+                  <span class="text-[11px] text-olive-dark/70">${escapeHtml(o.customer_name)} (${escapeHtml(o.phone)})</span>
+                  <span class="text-xs font-black text-olive">₹${Number(o.total_price || 0).toLocaleString('en-IN')}</span>
+                </div>
+                ${dateStr ? `<div class="text-[10px] text-olive-dark/55">${escapeHtml(dateStr)}</div>` : ''}
+              </div>
+            `;
+          })
+          .join('');
+      }
+      document.getElementById('ordersModal').classList.remove('hidden');
+    }
+
+    function closeOrdersModal() {
+      document.getElementById('ordersModal').classList.add('hidden');
+    }
+
+    function updateOrdersBadge() {
+      const badge = document.getElementById('ordersCountBadge');
+      if (state.orders.length > 0) {
+        badge.textContent = String(state.orders.length);
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function updateFooterSummary(step) {
+      const el = document.getElementById('footerSummary');
+      if (!el) return;
+      if (step === 'CHECKOUT' && state.selectedSku) {
+        const p = calculatePricing(state.selectedSku, state.amount, state.colour);
+        el.textContent = `${state.selectedSku.item_name} · ₹${p.totalPrice.toLocaleString('en-IN')}`;
+      } else if (state.animal) {
+        const parts = [state.animal, state.tailType, state.breed, state.gender, state.category, state.subCategory].filter(Boolean);
+        el.textContent = parts.join(' › ');
+      } else {
+        el.textContent = 'Choose Goat (Bakra) or Sheep (Potla)';
+      }
+    }
+
+    function showToast(message, type = 'info') {
+      const banner = document.getElementById('toastBanner');
+      if (!banner) return;
+      banner.textContent = message;
+      banner.className =
+        type === 'error'
+          ? 'mx-4 mt-3 px-3.5 py-2.5 rounded-2xl text-xs font-semibold border bg-red-50 text-red-800 border-red-200 block'
+          : 'mx-4 mt-3 px-3.5 py-2.5 rounded-2xl text-xs font-semibold border bg-pista text-olive-dark border-pista-deep block';
+    }
+
+    function clearToast() {
+      const banner = document.getElementById('toastBanner');
+      if (!banner) return;
+      banner.textContent = '';
+      banner.className = 'hidden';
     }
 
     function escapeHtml(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
-    function escapeAttr(str) {
-      return escapeHtml(str);
-    }
-
-    document.addEventListener("DOMContentLoaded", () => {
-      renderBrand();
-      renderCurrentStep();
-      syncConfig(false);
+    window.addEventListener('DOMContentLoaded', () => {
+      render();
+      if (state.endpointUrl) {
+        syncCatalogSilently();
+      }
     });
   </script>
 </body>
