@@ -1,20 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Responsive viewport for mobile-first layout -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ARE meat — Admin Console</title>
-
-  <!-- Tailwind CSS CDN -->
+  <title>ARE meat — Live Weight at Your Door Steps</title>
   <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Inter Google Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-
-  <!-- Olive Green & Pista Green Theme Configuration -->
   <script>
     tailwind.config = {
       theme: {
@@ -40,7 +33,6 @@
       },
     };
   </script>
-
   <style>
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
@@ -48,8 +40,6 @@
       color: #283618;
       -webkit-tap-highlight-color: transparent;
     }
-
-    /* Hide horizontal scrollbars on tab and chip strips while preserving touch scroll */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -57,370 +47,277 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
-
-    @keyframes cardFade {
+    @keyframes fadeSlideIn {
       from {
         opacity: 0;
-        transform: translateY(6px);
+        transform: translateY(8px);
       }
       to {
         opacity: 1;
         transform: translateY(0);
       }
     }
-    .card-enter {
-      animation: cardFade 0.2s ease-out forwards;
+    .step-enter {
+      animation: fadeSlideIn 0.22s ease-out forwards;
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col items-center bg-pista-soft text-olive-dark selection:bg-pista selection:text-olive-dark">
+  <!-- Mobile-first App Frame -->
+  <div id="appShell" class="w-full max-w-[480px] min-h-screen bg-white shadow-xl flex flex-col border-x border-pista-deep/70 relative">
 
-  <!-- Mobile-First Container (max-w-[540px]) -->
-  <div class="w-full max-w-[540px] min-h-screen bg-white shadow-xl flex flex-col border-x border-pista-deep/80">
-
-    <!-- Clean Header: Brand + Endpoint & Sync Actions + 4 Tabs (No sync room or sync status badge) -->
+    <!-- Top Brand Header (No sync status badge or settings/sync controls) -->
     <header class="sticky top-0 z-30 bg-olive text-white px-4 pt-3.5 pb-3 shadow-md">
       <div class="flex items-center justify-between gap-2">
-        <div class="min-w-0">
-          <div class="text-lg font-extrabold tracking-tight leading-none truncate">
-            ARE meat Admin
+        <div class="flex items-center gap-3 min-w-0">
+          <button
+            type="button"
+            id="backBtn"
+            onclick="goBack()"
+            aria-label="Go Back"
+            class="hidden p-2 rounded-xl bg-olive-dark/80 hover:bg-olive-dark text-pista border border-white/15 transition shrink-0"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="text-xl font-extrabold tracking-tight leading-none">ARE meat</span>
+            </div>
+            <p class="text-xs text-pista-deep font-medium mt-1 tracking-wide">
+              live weight at your door steps
+            </p>
           </div>
-          <p class="text-xs text-pista-deep font-medium mt-1 truncate">
-            live weight at your door steps
-          </p>
         </div>
 
-        <div class="flex items-center gap-1.5 shrink-0">
-          <button
-            type="button"
-            onclick="openEndpointModal()"
-            aria-label="Configure Apps Script Endpoint"
-            class="px-3 py-2 rounded-xl bg-olive-dark/80 hover:bg-olive-dark active:scale-95 text-pista border border-white/15 text-xs font-bold transition"
-          >
-            Endpoint
-          </button>
-          <button
-            type="button"
-            onclick="syncAllFromBackend(true)"
-            aria-label="Sync Data"
-            class="px-3 py-2 rounded-xl bg-olive-dark hover:bg-black/25 active:scale-95 text-white border border-white/15 text-xs font-bold flex items-center gap-1.5 transition"
-          >
-            <svg id="refreshIcon" class="w-4 h-4 transition-transform duration-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-            </svg>
-            <span>Sync</span>
-          </button>
-        </div>
+        <button
+          type="button"
+          onclick="openOrdersModal()"
+          aria-label="My Orders"
+          class="px-3 py-2 rounded-xl bg-olive-dark/85 hover:bg-olive-dark text-pista border border-white/15 transition relative flex items-center gap-1.5 text-xs font-bold shrink-0"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+          </svg>
+          <span>My Orders</span>
+          <span
+            id="ordersCountBadge"
+            class="hidden bg-amber-400 text-olive-dark text-[10px] font-extrabold min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center"
+          >0</span>
+        </button>
       </div>
 
-      <!-- Primary Admin Tabs -->
-      <nav class="mt-3 pt-2.5 border-t border-white/15 flex gap-1.5 overflow-x-auto no-scrollbar text-xs font-bold" aria-label="Admin Tabs">
-        <button
-          type="button"
-          data-tab="orders"
-          onclick="switchTab('orders')"
-          class="tab-btn px-3.5 py-2 rounded-xl bg-pista text-olive-dark transition shrink-0"
-        >
-          Orders
-        </button>
-        <button
-          type="button"
-          data-tab="catalog"
-          onclick="switchTab('catalog')"
-          class="tab-btn px-3.5 py-2 rounded-xl bg-olive-dark/70 text-pista hover:bg-olive-dark transition shrink-0"
-        >
-          Catalog (72)
-        </button>
-        <button
-          type="button"
-          data-tab="colours"
-          onclick="switchTab('colours')"
-          class="tab-btn px-3.5 py-2 rounded-xl bg-olive-dark/70 text-pista hover:bg-olive-dark transition shrink-0"
-        >
-          Colours
-        </button>
-        <button
-          type="button"
-          data-tab="media"
-          onclick="switchTab('media')"
-          class="tab-btn px-3.5 py-2 rounded-xl bg-olive-dark/70 text-pista hover:bg-olive-dark transition shrink-0"
-        >
-          Media (12)
-        </button>
-      </nav>
+      <!-- Guided Selection Breadcrumb Trail -->
+      <div id="breadcrumbBar" class="mt-3 pt-2.5 border-t border-white/15 flex items-center gap-1.5 overflow-x-auto no-scrollbar text-xs"></div>
     </header>
 
-    <!-- Feedback Banner (replaces alert/confirm) -->
-    <div id="banner" class="hidden mx-4 mt-3 px-3.5 py-2.5 rounded-2xl text-xs font-semibold border shadow-sm"></div>
+    <!-- Validation / Notification Banner (replaces alert()) -->
+    <div id="toastBanner" class="hidden mx-4 mt-3 px-3.5 py-2.5 rounded-2xl text-xs font-semibold border shadow-sm transition-all"></div>
 
-    <!-- Main Dynamic Content -->
-    <main id="adminMain" class="flex-1 p-4 pb-8 space-y-4"></main>
+    <!-- Main Guided Step Content -->
+    <main id="mainContent" class="flex-1 px-4 py-4 pb-24"></main>
+
+    <!-- Sticky Bottom Bar -->
+    <footer class="sticky bottom-0 z-20 bg-white/95 backdrop-blur border-t border-pista-deep px-4 py-2.5 flex items-center justify-between gap-2">
+      <button
+        type="button"
+        onclick="resetFlow()"
+        class="px-3.5 py-2.5 rounded-xl text-xs font-bold bg-pista text-olive-dark hover:bg-pista-deep transition shrink-0"
+      >
+        Start Over
+      </button>
+      <div id="footerSummary" class="text-right text-xs font-medium text-olive-dark/80 truncate">
+        Choose Goat (Bakra) or Sheep (Potla)
+      </div>
+    </footer>
   </div>
 
-  <!-- Apps Script /exec Endpoint Modal -->
-  <div id="endpointModal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-[2px] flex items-center justify-center p-4">
-    <div class="bg-white w-full max-w-[460px] rounded-3xl overflow-hidden shadow-2xl border border-pista-deep">
-      <div class="bg-olive text-white px-5 py-4 flex items-center justify-between gap-2">
+  <!-- My Orders & Receipts Modal -->
+  <div id="ordersModal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-[480px] max-h-[86vh] rounded-t-3xl sm:rounded-3xl overflow-hidden flex flex-col shadow-2xl border border-pista-deep">
+      <div class="bg-olive text-white px-5 py-4 flex items-center justify-between">
         <div>
-          <h2 class="text-sm font-extrabold">Google Apps Script Endpoint</h2>
-          <p class="text-[11px] text-pista-deep">ARE_Meat_Backend Web App URL</p>
+          <h2 class="text-base font-extrabold">My Orders &amp; Receipts</h2>
+          <p class="text-xs text-pista-deep">Saved order history &amp; itemised receipts</p>
         </div>
         <button
           type="button"
-          onclick="closeEndpointModal()"
-          class="px-2.5 py-1.5 rounded-xl bg-olive-dark text-pista text-xs font-bold"
+          onclick="closeOrdersModal()"
+          aria-label="Close My Orders"
+          class="p-2 rounded-xl bg-olive-dark text-pista hover:bg-black/25 transition"
         >
-          Close
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
         </button>
       </div>
-
-      <div class="p-4 space-y-3 text-xs">
-        <div>
-          <label for="endpointInput" class="block font-bold text-olive-dark mb-1">
-            Web App URL (<span class="font-mono">/exec</span>)
-          </label>
-          <input
-            id="endpointInput"
-            type="url"
-            placeholder="https://script.google.com/macros/s/.../exec"
-            class="w-full px-3 py-2.5 rounded-xl border border-pista-deep bg-pista-soft/40 font-medium focus:outline-none focus:border-olive focus:bg-white"
-          />
-        </div>
-
-        <p class="text-[11px] text-olive-dark/75 leading-relaxed">
-          Enter your deployed Google Apps Script Web App URL to read and write <span class="font-semibold">Orders</span>, <span class="font-semibold">Catalog_Pricing</span>, <span class="font-semibold">Colour_Pricing</span>, and <span class="font-semibold">Media_Assets</span>. You can also set <span class="font-mono">BACKEND_ENDPOINT_URL</span> directly in the script.
-        </p>
-
-        <div class="flex items-center justify-end gap-2 pt-1">
-          <button
-            type="button"
-            onclick="saveEndpointModal()"
-            class="px-4 py-2.5 rounded-xl bg-olive hover:bg-olive-dark text-white font-bold transition"
-          >
-            Save &amp; Sync
-          </button>
-        </div>
-      </div>
+      <div id="ordersListContainer" class="p-4 overflow-y-auto space-y-3 text-xs"></div>
     </div>
   </div>
 
   <script>
     // =========================================================================
-    // 1. BACKEND CONFIGURATION & SCHEMA DEFAULTS (ARE_Meat_Backend)
+    // 1. SILENT BACKGROUND ENDPOINT & DEFAULT PRICING / MEDIA DATA
     // =========================================================================
-    // Set your Google Apps Script Web App (/exec) URL here or via the Endpoint modal:
+    // Optional Google Apps Script Web App URL for silent background sync:
     const BACKEND_ENDPOINT_URL = '';
 
-    const STORAGE_KEYS = {
-      ENDPOINT: 'are_meat_admin_endpoint_url_v1',
-      ORDERS: 'are_meat_admin_orders_v1',
-      CATALOG: 'are_meat_admin_catalog_v1',
-      COLOURS: 'are_meat_admin_colours_v1',
-      MEDIA: 'are_meat_admin_media_v1',
-      CUSTOMER_ORDERS: 'are_meat_customer_orders_v1',
-      SEEDED_SAMPLES: 'are_meat_admin_seeded_samples_v1',
+    const DEFAULT_COLOUR_PRICING = [
+      { colour: 'Any colour', extra_price_per_kg: 0 },
+      { colour: 'White', extra_price_per_kg: 20 },
+      { colour: 'Black', extra_price_per_kg: 20 },
+      { colour: 'Brown', extra_price_per_kg: 15 },
+    ];
+
+    const DEFAULT_MEDIA_ASSETS = {
+      goat: { asset_key: 'goat', label: 'Goat (Bakra)', image_url: '' },
+      sheep: { asset_key: 'sheep', label: 'Sheep (Potla)', image_url: '' },
+      short_tail: { asset_key: 'short_tail', label: 'Short tail', image_url: '' },
+      long_tail: { asset_key: 'long_tail', label: 'Long tail', image_url: '' },
+      malwa: { asset_key: 'malwa', label: 'Malwa', image_url: '' },
+      dumba: { asset_key: 'dumba', label: 'Dumba', image_url: '' },
+      male: { asset_key: 'male', label: 'Male', image_url: '' },
+      female: { asset_key: 'female', label: 'Female', image_url: '' },
+      boti: { asset_key: 'boti', label: 'Boti', image_url: '' },
+      paya: { asset_key: 'paya', label: 'Paya (4 pieces)', image_url: '' },
+      head_with_paya: { asset_key: 'head_with_paya', label: 'Head with paya', image_url: '' },
+      organ_set: { asset_key: 'organ_set', label: 'Set (boti, paya, head)', image_url: '' },
     };
 
-    const ORDER_STATUSES = [
-      'Pending',
-      'Confirmed',
-      'Out for Delivery',
-      'Delivered',
-      'Cancelled',
-    ];
+    // Individual item pricing templates per animal profile
+    const ITEM_TEMPLATES = [
+      // Mutton cuts (per kg)
+      { code: 'BIRYANI', category: 'Meat', sub_category: 'Mutton', item_name: 'Biryani cut', unit: 'per_kg', unit_label: 'kg', base_price: 800, default_qty: 1, step: 0.5, min: 0.5, media_key: 'goat' },
+      { code: 'CURRY', category: 'Meat', sub_category: 'Mutton', item_name: 'Curry cut', unit: 'per_kg', unit_label: 'kg', base_price: 780, default_qty: 1, step: 0.5, min: 0.5, media_key: 'goat' },
+      { code: 'BONELESS', category: 'Meat', sub_category: 'Mutton', item_name: 'Boneless', unit: 'per_kg', unit_label: 'kg', base_price: 950, default_qty: 1, step: 0.5, min: 0.5, media_key: 'goat' },
+      { code: 'KHEEMA', category: 'Meat', sub_category: 'Mutton', item_name: 'Kheema', unit: 'per_kg', unit_label: 'kg', base_price: 850, default_qty: 1, step: 0.5, min: 0.5, media_key: 'goat' },
 
-    const DEFAULT_COLOURS = [
-      { colour_id: 'COL-ANY', colour_name: 'Any colour', extra_price_per_kg: 0 },
-      { colour_id: 'COL-WHT', colour_name: 'White', extra_price_per_kg: 20 },
-      { colour_id: 'COL-BLK', colour_name: 'Black', extra_price_per_kg: 20 },
-      { colour_id: 'COL-BRN', colour_name: 'Brown', extra_price_per_kg: 15 },
-    ];
+      // Organs (per piece / per set)
+      { code: 'BOTI', category: 'Meat', sub_category: 'Organs', item_name: 'Boti', unit: 'per_piece', unit_label: 'pc', base_price: 250, default_qty: 1, step: 1, min: 1, media_key: 'boti' },
+      { code: 'PAYA_4', category: 'Meat', sub_category: 'Organs', item_name: 'Paya (4 pieces)', unit: 'per_set', unit_label: 'set (4 pcs)', base_price: 300, default_qty: 1, step: 1, min: 1, media_key: 'paya' },
+      { code: 'HEAD_PAYA', category: 'Meat', sub_category: 'Organs', item_name: 'Head with paya', unit: 'per_set', unit_label: 'set', base_price: 550, default_qty: 1, step: 1, min: 1, media_key: 'head_with_paya' },
+      { code: 'ORGAN_SET', category: 'Meat', sub_category: 'Organs', item_name: 'Set (boti, paya, head)', unit: 'per_set', unit_label: 'full set', base_price: 750, default_qty: 1, step: 1, min: 1, media_key: 'organ_set' },
 
-    const DEFAULT_MEDIA = [
-      { asset_key: 'goat', label: 'Goat (Bakra)', image_url: '' },
-      { asset_key: 'sheep', label: 'Sheep (Potla)', image_url: '' },
-      { asset_key: 'short_tail', label: 'Short tail Sheep', image_url: '' },
-      { asset_key: 'long_tail', label: 'Long tail Sheep', image_url: '' },
-      { asset_key: 'malwa', label: 'Long tail Malwa Sheep', image_url: '' },
-      { asset_key: 'dumba', label: 'Long tail Dumba Sheep', image_url: '' },
-      { asset_key: 'male', label: 'Male', image_url: '' },
-      { asset_key: 'female', label: 'Female', image_url: '' },
-      { asset_key: 'boti', label: 'Boti', image_url: '' },
-      { asset_key: 'paya', label: 'Paya (4 pieces)', image_url: '' },
-      { asset_key: 'head_with_paya', label: 'Head with paya', image_url: '' },
-      { asset_key: 'organ_set', label: 'Set (boti, paya, head)', image_url: '' },
-    ];
-
-    // 9 item templates per profile (8 profiles x 9 items = 72 SKUs)
-    const ITEM_SPECS = [
-      { code: 'MUT-BIR', category: 'Meat', sub_category: 'Mutton', item_name: 'Biryani cut', unit: 'per_kg', price: 800 },
-      { code: 'MUT-CUR', category: 'Meat', sub_category: 'Mutton', item_name: 'Curry cut', unit: 'per_kg', price: 780 },
-      { code: 'MUT-BON', category: 'Meat', sub_category: 'Mutton', item_name: 'Boneless', unit: 'per_kg', price: 950 },
-      { code: 'MUT-KHE', category: 'Meat', sub_category: 'Mutton', item_name: 'Kheema', unit: 'per_kg', price: 850 },
-      { code: 'ORG-BOT', category: 'Meat', sub_category: 'Organs', item_name: 'Boti', unit: 'per_piece', price: 250 },
-      { code: 'ORG-PAY', category: 'Meat', sub_category: 'Organs', item_name: 'Paya (4 pieces)', unit: 'per_set', price: 300 },
-      { code: 'ORG-HDP', category: 'Meat', sub_category: 'Organs', item_name: 'Head with paya', unit: 'per_set', price: 550 },
-      { code: 'ORG-SET', category: 'Meat', sub_category: 'Organs', item_name: 'Set (boti, paya, head)', unit: 'per_set', price: 750 },
-      { code: 'LIV-WGT', category: 'Livestock', sub_category: 'Live Weight', item_name: 'Live Animal', unit: 'per_approx_kg', price: 450 },
+      // Livestock (per approx kg + colour extra per kg)
+      { code: 'LIVE_WT', category: 'Livestock', sub_category: 'Live Weight', item_name: 'Live Animal', unit: 'per_approx_kg', unit_label: 'approx kg', base_price: 450, default_qty: 15, step: 1, min: 5, media_key: null },
     ];
 
     /**
-     * Generates all 72 catalog rows across Goat, Short tail Sheep,
-     * Long tail Malwa Sheep, and Long tail Dumba Sheep (Male & Female).
+     * Builds the full 72-SKU catalog across Goat and Sheep profiles
+     * with individual pricing hooks by animal, tail type, breed, and gender.
      */
     function buildDefaultCatalog() {
-      const profiles = [
-        { prefix: 'GT-M', animal: 'Goat', tail_type: 'None', breed: 'None', gender: 'Male' },
-        { prefix: 'GT-F', animal: 'Goat', tail_type: 'None', breed: 'None', gender: 'Female' },
-        { prefix: 'SH-ST-M', animal: 'Sheep', tail_type: 'Short tail', breed: 'None', gender: 'Male' },
-        { prefix: 'SH-ST-F', animal: 'Sheep', tail_type: 'Short tail', breed: 'None', gender: 'Female' },
-        { prefix: 'SH-LT-ML-M', animal: 'Sheep', tail_type: 'Long tail', breed: 'Malwa', gender: 'Male' },
-        { prefix: 'SH-LT-ML-F', animal: 'Sheep', tail_type: 'Long tail', breed: 'Malwa', gender: 'Female' },
-        { prefix: 'SH-LT-DM-M', animal: 'Sheep', tail_type: 'Long tail', breed: 'Dumba', gender: 'Male' },
-        { prefix: 'SH-LT-DM-F', animal: 'Sheep', tail_type: 'Long tail', breed: 'Dumba', gender: 'Female' },
-      ];
+      const profiles = [];
 
-      const rows = [];
-      profiles.forEach((profile) => {
-        ITEM_SPECS.forEach((spec) => {
-          rows.push({
-            sku_id: `${profile.prefix}-${spec.code}`,
-            animal: profile.animal,
-            tail_type: profile.tail_type,
-            breed: profile.breed,
-            gender: profile.gender,
-            category: spec.category,
-            sub_category: spec.sub_category,
-            item_name: spec.item_name,
-            unit: spec.unit,
-            price: spec.price,
+      // Goat -> Male / Female
+      ['Male', 'Female'].forEach((gender) => {
+        profiles.push({
+          prefix: `GOAT-${gender.slice(0, 1).toUpperCase()}`,
+          animal: 'Goat',
+          animal_display: 'Goat (Bakra)',
+          tail_type: 'N/A',
+          breed: 'Standard Goat',
+          gender,
+          price_mult: gender === 'Male' ? 1.0 : 0.96,
+        });
+      });
+
+      // Sheep -> Short tail -> Male / Female
+      ['Male', 'Female'].forEach((gender) => {
+        profiles.push({
+          prefix: `SHP-ST-${gender.slice(0, 1).toUpperCase()}`,
+          animal: 'Sheep',
+          animal_display: 'Sheep (Potla)',
+          tail_type: 'Short tail',
+          breed: 'Short Tail Sheep',
+          gender,
+          price_mult: gender === 'Male' ? 1.0 : 0.96,
+        });
+      });
+
+      // Sheep -> Long tail -> Malwa & Dumba -> Male / Female
+      ['Malwa', 'Dumba'].forEach((breed) => {
+        ['Male', 'Female'].forEach((gender) => {
+          const breedFactor = breed === 'Dumba' ? 1.05 : 1.0;
+          const genderFactor = gender === 'Male' ? 1.0 : 0.96;
+          profiles.push({
+            prefix: `SHP-LT-${breed.slice(0, 3).toUpperCase()}-${gender.slice(0, 1).toUpperCase()}`,
+            animal: 'Sheep',
+            animal_display: 'Sheep (Potla)',
+            tail_type: 'Long tail',
+            breed,
+            gender,
+            price_mult: Number((breedFactor * genderFactor).toFixed(4)),
           });
         });
       });
-      return rows;
-    }
 
-    /**
-     * Sample orders for initial preview when no backend endpoint or saved orders exist.
-     */
-    function buildSampleOrders() {
-      return [
-        {
-          order_id: 'ARE-20261215-101',
-          created_at: '2026-12-15 09:15 IST',
-          customer_name: 'Farhan Siddiqui',
-          phone: '+91 98490 21458',
-          address: 'Road No. 12, Banjara Hills, Hyderabad',
-          sku_id: 'GT-M-MUT-BIR',
-          animal: 'Goat',
-          tail_type: 'None',
-          breed: 'None',
-          gender: 'Male',
-          category: 'Meat',
-          sub_category: 'Mutton',
-          item_name: 'Biryani cut',
-          colour: 'Black',
-          weight_kg: 3,
-          quantity: 1,
-          base_unit_price: 800,
-          colour_extra_per_kg: 20,
-          total_price: 2460,
-          status: 'Pending',
-        },
-        {
-          order_id: 'ARE-20261215-102',
-          created_at: '2026-12-15 09:42 IST',
-          customer_name: 'Kavitha Reddy',
-          phone: '+91 98851 77312',
-          address: 'Madhapur Main Rd, Kavuri Hills, Hyderabad',
-          sku_id: 'SH-LT-ML-M-LIV-WGT',
-          animal: 'Sheep',
-          tail_type: 'Long tail',
-          breed: 'Malwa',
-          gender: 'Male',
-          category: 'Livestock',
-          sub_category: 'Live Weight',
-          item_name: 'Live Animal',
-          colour: 'White',
-          weight_kg: 18,
-          quantity: 1,
-          base_unit_price: 450,
-          colour_extra_per_kg: 20,
-          total_price: 8460,
-          status: 'Confirmed',
-        },
-        {
-          order_id: 'ARE-20261215-103',
-          created_at: '2026-12-15 10:05 IST',
-          customer_name: 'Imran Qureshi',
-          phone: '+91 97013 64029',
-          address: 'Tolichowki Hakimpet Rd, Hyderabad',
-          sku_id: 'SH-LT-DM-M-ORG-SET',
-          animal: 'Sheep',
-          tail_type: 'Long tail',
-          breed: 'Dumba',
-          gender: 'Male',
-          category: 'Meat',
-          sub_category: 'Organs',
-          item_name: 'Set (boti, paya, head)',
-          colour: 'Brown',
-          weight_kg: 0,
-          quantity: 2,
-          base_unit_price: 750,
-          colour_extra_per_kg: 0,
-          total_price: 1500,
-          status: 'Out for Delivery',
-        },
-        {
-          order_id: 'ARE-20261215-104',
-          created_at: '2026-12-15 08:20 IST',
-          customer_name: 'Sandeep Verma',
-          phone: '+91 99492 88104',
-          address: 'Gachibowli Financial District, Hyderabad',
-          sku_id: 'SH-ST-F-MUT-BON',
-          animal: 'Sheep',
-          tail_type: 'Short tail',
-          breed: 'None',
-          gender: 'Female',
-          category: 'Meat',
-          sub_category: 'Mutton',
-          item_name: 'Boneless',
-          colour: 'Any colour',
-          weight_kg: 2,
-          quantity: 1,
-          base_unit_price: 950,
-          colour_extra_per_kg: 0,
-          total_price: 1900,
-          status: 'Delivered',
-        },
-        {
-          order_id: 'ARE-20261215-105',
-          created_at: '2026-12-15 07:50 IST',
-          customer_name: 'Ayesha Begum',
-          phone: '+91 90001 55219',
-          address: 'Mehdipatnam Pillar No. 48, Hyderabad',
-          sku_id: 'GT-F-MUT-CUR',
-          animal: 'Goat',
-          tail_type: 'None',
-          breed: 'None',
-          gender: 'Female',
-          category: 'Meat',
-          sub_category: 'Mutton',
-          item_name: 'Curry cut',
-          colour: 'Brown',
-          weight_kg: 2.5,
-          quantity: 1,
-          base_unit_price: 780,
-          colour_extra_per_kg: 15,
-          total_price: 1988,
-          status: 'Cancelled',
-        },
-      ];
+      const catalog = [];
+      profiles.forEach((p) => {
+        ITEM_TEMPLATES.forEach((t) => {
+          const computedPrice = Math.round((t.base_price * p.price_mult) / 5) * 5;
+          catalog.push({
+            sku_id: `${p.prefix}-${t.code}`,
+            animal: p.animal,
+            animal_display: p.animal_display,
+            tail_type: p.tail_type,
+            breed: p.breed,
+            gender: p.gender,
+            category: t.category,
+            sub_category: t.sub_category,
+            item_name: t.item_name,
+            unit: t.unit,
+            unit_label: t.unit_label,
+            base_unit_price: computedPrice,
+            default_qty: t.default_qty,
+            step: t.step,
+            min_qty: t.min,
+            media_key: t.media_key || (p.animal === 'Goat' ? 'goat' : 'sheep'),
+          });
+        });
+      });
+
+      return catalog;
     }
 
     // =========================================================================
-    // 2. SAFE LOCALSTORAGE & STATE INITIALIZATION
+    // 2. LOCAL STATE & STORAGE
     // =========================================================================
+    const STORAGE_KEYS = {
+      CATALOG: 'are_meat_customer_catalog_v1',
+      COLOURS: 'are_meat_customer_colours_v1',
+      MEDIA: 'are_meat_customer_media_v1',
+      ORDERS: 'are_meat_customer_orders_v1',
+    };
+
+    const state = {
+      endpointUrl: String(BACKEND_ENDPOINT_URL || '').trim(),
+      catalog: loadJSON(STORAGE_KEYS.CATALOG, buildDefaultCatalog()),
+      colours: loadJSON(STORAGE_KEYS.COLOURS, DEFAULT_COLOUR_PRICING),
+      media: loadJSON(STORAGE_KEYS.MEDIA, DEFAULT_MEDIA_ASSETS),
+      orders: loadJSON(STORAGE_KEYS.ORDERS, []),
+
+      // Guided selection path
+      animal: null,        // 'Goat' | 'Sheep'
+      tailType: null,      // 'Short tail' | 'Long tail' (for Sheep)
+      breed: null,         // 'Malwa' | 'Dumba' (for Sheep -> Long tail)
+      gender: null,        // 'Male' | 'Female'
+      category: null,      // 'Meat' | 'Livestock'
+      subCategory: null,   // 'Mutton' | 'Organs' (when category === 'Meat')
+      selectedSku: null,   // Matched catalog SKU object
+
+      // Quantity / weight & colour preference
+      amount: 1,           // kg for Mutton, count/sets for Organs, approx kg for Livestock
+      colour: 'Any colour',
+      customerName: '',
+      customerPhone: '',
+      customerAddress: '',
+      submitting: false,
+      lastConfirmedOrder: null,
+    };
+
     function loadJSON(key, fallback) {
       try {
         const raw = localStorage.getItem(key);
@@ -428,7 +325,6 @@
         const parsed = JSON.parse(raw);
         return parsed ?? fallback;
       } catch (err) {
-        console.error('Error reading localStorage key:', key, err);
         return fallback;
       }
     }
@@ -437,797 +333,1377 @@
       try {
         localStorage.setItem(key, JSON.stringify(value));
       } catch (err) {
-        console.error('Error writing localStorage key:', key, err);
+        // Ignore quota errors
       }
     }
 
-    function getEndpointUrl() {
-      const stored = String(localStorage.getItem(STORAGE_KEYS.ENDPOINT) || '').trim();
-      return stored || String(BACKEND_ENDPOINT_URL || '').trim();
-    }
-
-    function mergeInitialOrders() {
-      const savedAdmin = loadJSON(STORAGE_KEYS.ORDERS, []);
-      const customerOrders = loadJSON(STORAGE_KEYS.CUSTOMER_ORDERS, []);
-      const alreadySeeded = Boolean(loadJSON(STORAGE_KEYS.SEEDED_SAMPLES, false));
-
-      const orderMap = new Map();
-
-      if (!alreadySeeded && savedAdmin.length === 0 && customerOrders.length === 0) {
-        buildSampleOrders().forEach((ord) => orderMap.set(ord.order_id, ord));
-        saveJSON(STORAGE_KEYS.SEEDED_SAMPLES, true);
-      } else {
-        customerOrders.forEach((ord) => {
-          if (ord && ord.order_id) orderMap.set(ord.order_id, ord);
-        });
-        savedAdmin.forEach((ord) => {
-          if (ord && ord.order_id) orderMap.set(ord.order_id, ord);
-        });
-      }
-
-      const merged = Array.from(orderMap.values());
-      saveJSON(STORAGE_KEYS.ORDERS, merged);
-      return merged;
-    }
-
-    const adminState = {
-      activeTab: 'orders',
-      statusFilter: 'All',
-      itemFilter: 'All',
-      searchQuery: '',
-      orders: mergeInitialOrders(),
-      catalog: loadJSON(STORAGE_KEYS.CATALOG, buildDefaultCatalog()),
-      colours: loadJSON(STORAGE_KEYS.COLOURS, DEFAULT_COLOURS),
-      media: loadJSON(STORAGE_KEYS.MEDIA, DEFAULT_MEDIA),
-    };
-
     // =========================================================================
-    // 3. BANNER, MODAL & CACHE-BUSTED SYNC HELPERS
+    // 3. CUSTOM SVG ILLUSTRATIONS FOR EVERY STEP & OPTION
     // =========================================================================
-    function showBanner(message, type = 'info') {
-      const banner = document.getElementById('banner');
-      const styles = {
-        info: 'bg-pista-soft border-pista-accent text-olive-dark',
-        success: 'bg-emerald-50 border-emerald-300 text-emerald-950',
-        error: 'bg-red-50 border-red-300 text-red-900',
+    function getArtworkSVG(key) {
+      const svgs = {
+        goat: `
+          <svg viewBox="0 0 120 86" class="w-full h-24 object-contain" fill="none">
+            <rect width="120" height="86" rx="14" fill="#eefaf0"/>
+            <ellipse cx="60" cy="74" rx="34" ry="6" fill="#b7e4c7" opacity="0.65"/>
+            <path d="M36 52C36 41 45 34 59 34C72 34 80 41 80 52V65H73V53H45V65H38V52Z" fill="#3d5229"/>
+            <path d="M78 39L90 33L94 41L82 46Z" fill="#3d5229"/>
+            <path d="M84 34C83 26 87 21 91 20" stroke="#283618" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M88 35C89 27 93 23 97 23" stroke="#283618" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M36 45C31 44 29 49 32 54" stroke="#283618" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="88" cy="36" r="1.8" fill="#d8f3dc"/>
+            <path d="M91 44C91 48 90 51 89 52" stroke="#556b2f" stroke-width="2" stroke-linecap="round"/>
+          </svg>`,
+        sheep: `
+          <svg viewBox="0 0 120 86" class="w-full h-24 object-contain" fill="none">
+            <rect width="120" height="86" rx="14" fill="#eefaf0"/>
+            <ellipse cx="60" cy="74" rx="35" ry="6" fill="#b7e4c7" opacity="0.65"/>
+            <circle cx="46" cy="46" r="12" fill="#d8f3dc" stroke="#3d5229" stroke-width="2"/>
+            <circle cx="58" cy="43" r="14" fill="#d8f3dc" stroke="#3d5229" stroke-width="2"/>
+            <circle cx="71" cy="46" r="12" fill="#d8f3dc" stroke="#3d5229" stroke-width="2"/>
+            <circle cx="58" cy="52" r="12" fill="#d8f3dc" stroke="#3d5229" stroke-width="2"/>
+            <path d="M40 58V67M51 58V67M67 58V67M77 58V67" stroke="#283618" stroke-width="3" stroke-linecap="round"/>
+            <ellipse cx="87" cy="46" rx="8" ry="6" fill="#3d5229"/>
+            <ellipse cx="83" cy="43" rx="4" ry="2.2" transform="rotate(-20 83 43)" fill="#283618"/>
+            <circle cx="89" cy="45" r="1.6" fill="#eefaf0"/>
+          </svg>`,
+        short_tail: `
+          <svg viewBox="0 0 120 86" class="w-full h-24 object-contain" fill="none">
+            <rect width="120" height="86" rx="14" fill="#eefaf0"/>
+            <circle cx="62" cy="46" r="17" fill="#d8f3dc" stroke="#3d5229" stroke-width="2"/>
+            <path d="M45 45L39 42L41 48Z" fill="#3d5229"/>
+            <ellipse cx="83" cy="45" rx="7.5" ry="5.5" fill="#3d5229"/>
+            <path d="M51 61V69M71 61V69" stroke="#283618" stroke-width="3" stroke-linecap="round"/>
+            <text x="60" y="21" text-anchor="middle" fill="#3d5229" font-size="10" font-weight="700">COMPACT TAIL</text>
+          </svg>`,
+        long_tail: `
+          <svg viewBox="0 0 120 86" class="w-full h-24 object-contain" fill="none">
+            <rect width="120" height="86" rx="14" fill="#eefaf0"/>
+            <circle cx="64" cy="45" r="16" fill="#d8f3dc" stroke="#3d5229" stroke-width="2"/>
+            <path d="M49 47C41 49 38 57 42 63C45 67 49 64 49 58" fill="#74c69d" stroke="#3d5229" stroke-width="2"/>
+            <ellipse cx="84" cy="44" rx="7.5" ry="5.5" fill="#3d5229"/>
+            <path d="M54 60V69M72 60V69" stroke="#283618" stroke-width="3" stroke-linecap="round"/>
+            <text x="60" y="21" text-anchor="middle" fill="#3d5229" font-size="10" font-weight="700">EXTENDED TAIL</text>
+          </svg>`,
+        malwa: `
+          <svg viewBox="0 0 120 86" class="w-full h-24 object-contain" fill="none">
+            <rect width="120" height="86" rx="14" fill="#eefaf0"/>
+            <ellipse cx="60" cy="50" rx="23" ry="14" fill="#d8f3dc" stroke="#3d5229" stroke-width="2"/>
+            <path d="M38 48C32 48 30 55 34 61" stroke="#3d5229" stroke-width="3" stroke-linecap="round"/>
+            <ellipse cx="85" cy="45" rx="8" ry="5.5" fill="#556b2f"/>
+            <path d="M46 63V71M56 63V71M68 63V71M77 63V71" stroke="#283618" stroke-width="2.8" stroke-linecap="round"/>
+            <text x="60" y="20" text-anchor="middle" fill="#283618" font-size="10" font-weight="800">MALWA BREED</text>
+          </svg>`,
+        dumba: `
+          <svg viewBox="0 0 120 86" class="w-full h-24 object-contain" fill="none">
+            <rect width="120" height="86" rx="14" fill="#eefaf0"/>
+            <circle cx="62" cy="46" r="18" fill="#d8f3dc" stroke="#3d5229" stroke-width="2.2"/>
+            <path d="M45 48C35 50 33 63 42 66C49 68 51 59 48 52" fill="#b7e4c7" stroke="#3d5229" stroke-width="2"/>
+            <ellipse cx="84" cy="44" rx="8" ry="5.5" fill="#3d5229"/>
+            <path d="M53 63V71M72 63V71" stroke="#283618" stroke-width="3" stroke-linecap="round"/>
+            <text x="60" y="20" text-anchor="middle" fill="#283618" font-size="10" font-weight="800">DUMBA BREED</text>
+          </svg>`,
+        male: `
+          <svg viewBox="0 0 120 86" class="w-full h-24 object-contain" fill="none">
+            <rect width="120" height="86" rx="14" fill="#eefaf0"/>
+            <circle cx="56" cy="48" r="17" stroke="#3d5229" stroke-width="3.5" fill="#d8f3dc"/>
+            <path d="M69 35L84 20M73 20H84V31" stroke="#283618" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="56" y="52" text-anchor="middle" fill="#283618" font-size="11" font-weight="800">MALE</text>
+          </svg>`,
+        female: `
+          <svg viewBox="0 0 120 86" class="w-full h-24 object-contain" fill="none">
+            <rect width="120" height="86" rx="14" fill="#eefaf0"/>
+            <circle cx="60" cy="39" r="15" stroke="#556b2f" stroke-width="3.5" fill="#d8f3dc"/>
+            <path d="M60 54V72M52 65H68" stroke="#283618" stroke-width="3.5" stroke-linecap="round"/>
+            <text x="60" y="43" text-anchor="middle" fill="#283618" font-size="10" font-weight="800">FEMALE</text>
+          </svg>`,
+        meat: `
+          <svg viewBox="0 0 120 86" class="w-full h-24 object-contain" fill="none">
+            <rect width="120" height="86" rx="14" fill="#eefaf0"/>
+            <path d="M32 48C32 34 48 26 68 28C83 30 90 40 86 52C82 62 66 65 48 63C37 62 32 56 32 48Z" fill="#556b2f" stroke="#283618" stroke-width="2.2"/>
+            <ellipse cx="72" cy="45" rx="9" ry="7" fill="#d8f3dc" stroke="#283618" stroke-width="1.8"/>
+            <circle cx="72" cy="45" r="3" fill="#3d5229"/>
+          </svg>`,
+        livestock: `
+          <svg viewBox="0 0 120 86" class="w-full h-24 object-contain" fill="none">
+            <rect width="120" height="86" rx="14" fill="#eefaf0"/>
+            <rect x="22" y="22" width="76" height="44" rx="10" fill="#d8f3dc" stroke="#3d5229" stroke-width="2"/>
+            <path d="M36 53V59M84 53V59M36 28V33M84 28V33" stroke="#283618" stroke-width="2.5" stroke-linecap="round"/>
+            <text x="60" y="43" text-anchor="middle" fill="#283618" font-size="11" font-weight="800">LIVE WEIGHT</text>
+            <text x="60" y="55" text-anchor="middle" fill="#3d5229" font-size="9" font-weight="700">DOORSTEP DELIVERY</text>
+          </svg>`,
+        mutton: `
+          <svg viewBox="0 0 120 86" class="w-full h-24 object-contain" fill="none">
+            <rect width="120" height="86" rx="14" fill="#eefaf0"/>
+            <rect x="26" y="30" width="28" height="24" rx="6" fill="#556b2f" stroke="#283618" stroke-width="2"/>
+            <rect x="60" y="26" width="32" height="28" rx="6" fill="#3d5229" stroke="#283618" stroke-width="2"/>
+            <circle cx="76" cy="40" r="5" fill="#d8f3dc"/>
+            <text x="60" y="69" text-anchor="middle" fill="#283618" font-size="9.5" font-weight="700">FRESH CUTS / KG</text>
+          </svg>`,
+        organs: `
+          <svg viewBox="0 0 120 86" class="w-full h-24 object-contain" fill="none">
+            <rect width="120" height="86" rx="14" fill="#eefaf0"/>
+            <circle cx="44" cy="44" r="12" fill="#556b2f" stroke="#283618" stroke-width="2"/>
+            <ellipse cx="74" cy="40" rx="13" ry="8" fill="#3d5229" stroke="#283618" stroke-width="2"/>
+            <path d="M66 54L72 65M76 54L82 65" stroke="#283618" stroke-width="3" stroke-linecap="round"/>
+            <text x="60" y="75" text-anchor="middle" fill="#283618" font-size="9" font-weight="700">BOTI · PAYA · HEAD</text>
+          </svg>`,
+        biryani_cut: `
+          <svg viewBox="0 0 120 86" class="w-full h-20 object-contain" fill="none">
+            <rect width="120" height="86" rx="12" fill="#eefaf0"/>
+            <rect x="26" y="28" width="20" height="26" rx="5" fill="#556b2f" stroke="#283618" stroke-width="2"/>
+            <rect x="51" y="28" width="20" height="26" rx="5" fill="#3d5229" stroke="#283618" stroke-width="2"/>
+            <rect x="76" y="28" width="20" height="26" rx="5" fill="#556b2f" stroke="#283618" stroke-width="2"/>
+            <text x="60" y="69" text-anchor="middle" fill="#283618" font-size="9" font-weight="700">MEDIUM BIRYANI PIECES</text>
+          </svg>`,
+        curry_cut: `
+          <svg viewBox="0 0 120 86" class="w-full h-20 object-contain" fill="none">
+            <rect width="120" height="86" rx="12" fill="#eefaf0"/>
+            <rect x="28" y="30" width="16" height="16" rx="4" fill="#3d5229"/>
+            <rect x="50" y="28" width="18" height="18" rx="4" fill="#556b2f"/>
+            <rect x="74" y="32" width="16" height="16" rx="4" fill="#3d5229"/>
+            <rect x="40" y="49" width="16" height="14" rx="4" fill="#556b2f"/>
+            <rect x="62" y="48" width="16" height="15" rx="4" fill="#3d5229"/>
+          </svg>`,
+        boneless: `
+          <svg viewBox="0 0 120 86" class="w-full h-20 object-contain" fill="none">
+            <rect width="120" height="86" rx="12" fill="#eefaf0"/>
+            <rect x="28" y="28" width="28" height="28" rx="8" fill="#556b2f" stroke="#283618" stroke-width="2"/>
+            <rect x="62" y="32" width="30" height="24" rx="8" fill="#3d5229" stroke="#283618" stroke-width="2"/>
+            <text x="60" y="70" text-anchor="middle" fill="#283618" font-size="9" font-weight="700">100% BONELESS CUBES</text>
+          </svg>`,
+        kheema: `
+          <svg viewBox="0 0 120 86" class="w-full h-20 object-contain" fill="none">
+            <rect width="120" height="86" rx="12" fill="#eefaf0"/>
+            <circle cx="42" cy="40" r="4" fill="#3d5229"/>
+            <circle cx="52" cy="35" r="4.5" fill="#556b2f"/>
+            <circle cx="63" cy="39" r="4" fill="#3d5229"/>
+            <circle cx="74" cy="36" r="4.5" fill="#556b2f"/>
+            <circle cx="47" cy="50" r="4.5" fill="#556b2f"/>
+            <circle cx="58" cy="49" r="4" fill="#3d5229"/>
+            <circle cx="69" cy="51" r="4.5" fill="#556b2f"/>
+            <text x="60" y="70" text-anchor="middle" fill="#283618" font-size="9" font-weight="700">FRESHLY MINCED</text>
+          </svg>`,
+        boti: `
+          <svg viewBox="0 0 120 86" class="w-full h-20 object-contain" fill="none">
+            <rect width="120" height="86" rx="12" fill="#eefaf0"/>
+            <rect x="30" y="28" width="26" height="26" rx="7" fill="#556b2f" stroke="#283618" stroke-width="2"/>
+            <rect x="62" y="32" width="28" height="22" rx="7" fill="#3d5229" stroke="#283618" stroke-width="2"/>
+            <text x="60" y="70" text-anchor="middle" fill="#283618" font-size="9" font-weight="700">CLEANED BOTI</text>
+          </svg>`,
+        paya: `
+          <svg viewBox="0 0 120 86" class="w-full h-20 object-contain" fill="none">
+            <rect width="120" height="86" rx="12" fill="#eefaf0"/>
+            <path d="M32 26V52M48 26V52M64 26V52M80 26V52" stroke="#3d5229" stroke-width="5" stroke-linecap="round"/>
+            <text x="60" y="70" text-anchor="middle" fill="#283618" font-size="9" font-weight="700">4 PIECES SET</text>
+          </svg>`,
+        head_with_paya: `
+          <svg viewBox="0 0 120 86" class="w-full h-20 object-contain" fill="none">
+            <rect width="120" height="86" rx="12" fill="#eefaf0"/>
+            <ellipse cx="48" cy="42" rx="16" ry="12" fill="#3d5229" stroke="#283618" stroke-width="2"/>
+            <path d="M74 28V54M86 28V54" stroke="#556b2f" stroke-width="4.5" stroke-linecap="round"/>
+            <text x="60" y="70" text-anchor="middle" fill="#283618" font-size="9" font-weight="700">HEAD + PAYA COMBO</text>
+          </svg>`,
+        organ_set: `
+          <svg viewBox="0 0 120 86" class="w-full h-20 object-contain" fill="none">
+            <rect width="120" height="86" rx="12" fill="#eefaf0"/>
+            <circle cx="38" cy="42" r="10" fill="#556b2f" stroke="#283618" stroke-width="2"/>
+            <ellipse cx="62" cy="42" rx="11" ry="8" fill="#3d5229" stroke="#283618" stroke-width="2"/>
+            <path d="M82 31V53M92 31V53" stroke="#283618" stroke-width="3.5" stroke-linecap="round"/>
+            <text x="60" y="70" text-anchor="middle" fill="#283618" font-size="9" font-weight="700">BOTI + PAYA + HEAD</text>
+          </svg>`,
       };
-      banner.className = `mx-4 mt-3 px-3.5 py-2.5 rounded-2xl text-xs font-semibold border shadow-sm ${styles[type] || styles.info}`;
-      banner.textContent = message;
-      banner.classList.remove('hidden');
 
-      clearTimeout(showBanner._timer);
-      showBanner._timer = setTimeout(() => {
-        banner.classList.add('hidden');
-      }, 3600);
+      return svgs[key] || svgs.goat;
     }
 
-    function openEndpointModal() {
-      const input = document.getElementById('endpointInput');
-      if (input) input.value = getEndpointUrl();
-      document.getElementById('endpointModal').classList.remove('hidden');
-    }
-
-    function closeEndpointModal() {
-      document.getElementById('endpointModal').classList.add('hidden');
-    }
-
-    async function saveEndpointModal() {
-      const input = document.getElementById('endpointInput');
-      const nextUrl = String(input ? input.value : '').trim();
-      localStorage.setItem(STORAGE_KEYS.ENDPOINT, nextUrl);
-      closeEndpointModal();
-      await syncAllFromBackend(true);
-    }
-
-    async function postToBackend(payload) {
-      const endpoint = getEndpointUrl();
-      if (!endpoint) {
-        return { ok: false, localOnly: true };
-      }
-      const response = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload),
-      });
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
-      }
-      const data = await response.json();
-      if (data && data.ok === false) {
-        throw new Error(data.error || 'Backend rejected write');
-      }
-      return data;
-    }
-
-    async function syncAllFromBackend(notify = false) {
-      const icon = document.getElementById('refreshIcon');
-      if (icon) icon.classList.add('rotate-180');
-
-      try {
-        adminState.orders = mergeInitialOrders();
-        saveJSON(STORAGE_KEYS.CATALOG, adminState.catalog);
-        saveJSON(STORAGE_KEYS.COLOURS, adminState.colours);
-        saveJSON(STORAGE_KEYS.MEDIA, adminState.media);
-
-        const endpoint = getEndpointUrl();
-        if (!endpoint) {
-          render();
-          if (notify) {
-            showBanner('Synced with local storage cache. Set your Apps Script /exec URL via Endpoint for live sheet sync.', 'info');
-          }
-          return;
-        }
-
-        const sep = endpoint.includes('?') ? '&' : '?';
-        const url = `${endpoint}${sep}action=bootstrap&_t=${Date.now()}`;
-        const res = await fetch(url, { cache: 'no-store' });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-
-        if (Array.isArray(data.orders) && data.orders.length) {
-          adminState.orders = data.orders;
-          saveJSON(STORAGE_KEYS.ORDERS, adminState.orders);
-          saveJSON(STORAGE_KEYS.CUSTOMER_ORDERS, adminState.orders);
-        }
-        if (Array.isArray(data.catalog) && data.catalog.length) {
-          adminState.catalog = data.catalog.map((row) => ({
-            ...row,
-            price: Number(row.price ?? row.base_unit_price ?? 0),
-          }));
-          saveJSON(STORAGE_KEYS.CATALOG, adminState.catalog);
-        }
-        if (Array.isArray(data.colours) && data.colours.length) {
-          adminState.colours = data.colours.map((col) => ({
-            ...col,
-            extra_price_per_kg: Number(col.extra_price_per_kg ?? 0),
-          }));
-          saveJSON(STORAGE_KEYS.COLOURS, adminState.colours);
-        }
-        if (Array.isArray(data.media) && data.media.length) {
-          adminState.media = data.media.map((asset) => ({
-            ...asset,
-            image_url: String(asset.image_url || '').trim(),
-          }));
-          saveJSON(STORAGE_KEYS.MEDIA, adminState.media);
-        }
-
-        render();
-        if (notify) {
-          showBanner('Synced latest orders, catalog, colours & media from ARE_Meat_Backend.', 'success');
-        }
-      } catch (err) {
-        console.error('Sync failed:', err);
-        render();
-        if (notify) {
-          showBanner('Could not reach backend URL; displaying saved local data.', 'error');
-        }
-      } finally {
-        setTimeout(() => {
-          if (icon) icon.classList.remove('rotate-180');
-        }, 450);
-      }
-    }
-
-    // =========================================================================
-    // 4. MUTATION HANDLERS (ORDERS, CATALOG, COLOURS, MEDIA)
-    // =========================================================================
-    function switchTab(tabName) {
-      adminState.activeTab = tabName;
-      adminState.searchQuery = '';
-      document.querySelectorAll('.tab-btn').forEach((btn) => {
-        const isActive = btn.dataset.tab === tabName;
-        btn.className = isActive
-          ? 'tab-btn px-3.5 py-2 rounded-xl bg-pista text-olive-dark transition shrink-0'
-          : 'tab-btn px-3.5 py-2 rounded-xl bg-olive-dark/70 text-pista hover:bg-olive-dark transition shrink-0';
-      });
-      render();
-    }
-
-    function setStatusFilter(status) {
-      adminState.statusFilter = status;
-      render();
-    }
-
-    async function updateOrderStatus(orderId, newStatus) {
-      if (!ORDER_STATUSES.includes(newStatus)) return;
-
-      adminState.orders = adminState.orders.map((order) =>
-        String(order.order_id) === String(orderId) ? { ...order, status: newStatus } : order
-      );
-      saveJSON(STORAGE_KEYS.ORDERS, adminState.orders);
-      saveJSON(STORAGE_KEYS.CUSTOMER_ORDERS, adminState.orders);
-      render();
-
-      try {
-        const res = await postToBackend({
-          action: 'update_order_status',
-          order_id: orderId,
-          status: newStatus,
-        });
-        if (res.localOnly) {
-          showBanner(`Updated ${orderId} to "${newStatus}" locally.`, 'info');
-        } else {
-          showBanner(`Order ${orderId} updated to "${newStatus}".`, 'success');
-        }
-      } catch (err) {
-        console.error('Order status sync error:', err);
-        showBanner(`Updated ${orderId} to "${newStatus}" locally; backend sync failed.`, 'error');
-      }
-    }
-
-    async function saveSkuPrice(skuId) {
-      const input = document.getElementById(`sku-price-${skuId}`);
-      if (!input) return;
-
-      const parsedPrice = Number(input.value);
-      if (!Number.isFinite(parsedPrice) || parsedPrice < 0) {
-        showBanner('Please enter a valid price (₹0 or greater).', 'error');
-        return;
-      }
-
-      adminState.catalog = adminState.catalog.map((row) =>
-        String(row.sku_id) === String(skuId) ? { ...row, price: parsedPrice } : row
-      );
-      saveJSON(STORAGE_KEYS.CATALOG, adminState.catalog);
-      render();
-
-      try {
-        const res = await postToBackend({
-          action: 'update_catalog_price',
-          sku_id: skuId,
-          price: parsedPrice,
-        });
-        if (res.localOnly) {
-          showBanner(`Saved ${skuId} price (₹${parsedPrice.toLocaleString('en-IN')}) locally.`, 'info');
-        } else {
-          showBanner(`Saved ${skuId} price at ₹${parsedPrice.toLocaleString('en-IN')}.`, 'success');
-        }
-      } catch (err) {
-        console.error('SKU price sync error:', err);
-        showBanner(`Saved ${skuId} price locally; backend sync failed.`, 'error');
-      }
-    }
-
-    async function applyBulkItemPrice() {
-      if (adminState.itemFilter === 'All') {
-        showBanner('Select a specific item from the dropdown first to bulk-update its price.', 'info');
-        return;
-      }
-
-      const input = document.getElementById('bulkItemPriceInput');
-      const parsedPrice = Number(input ? input.value : NaN);
-      if (!Number.isFinite(parsedPrice) || parsedPrice < 0) {
-        showBanner('Please enter a valid bulk price (₹0 or greater).', 'error');
-        return;
-      }
-
-      const matchingSkus = adminState.catalog.filter((r) => r.item_name === adminState.itemFilter);
-      if (!matchingSkus.length) return;
-
-      adminState.catalog = adminState.catalog.map((row) =>
-        row.item_name === adminState.itemFilter ? { ...row, price: parsedPrice } : row
-      );
-      saveJSON(STORAGE_KEYS.CATALOG, adminState.catalog);
-      render();
-
-      try {
-        const res = await postToBackend({
-          action: 'bulk_update_catalog',
-          item_name: adminState.itemFilter,
-          price: parsedPrice,
-          updates: matchingSkus.map((r) => ({ sku_id: r.sku_id, price: parsedPrice })),
-        });
-        if (res.localOnly) {
-          showBanner(`Updated ${matchingSkus.length} "${adminState.itemFilter}" SKUs to ₹${parsedPrice} locally.`, 'info');
-        } else {
-          showBanner(`Updated ${matchingSkus.length} "${adminState.itemFilter}" SKUs to ₹${parsedPrice}.`, 'success');
-        }
-      } catch (err) {
-        console.error('Bulk catalog sync error:', err);
-        showBanner(`Bulk price saved locally; backend sync failed.`, 'error');
-      }
-    }
-
-    async function saveColourExtra(colourId) {
-      const input = document.getElementById(`colour-extra-${colourId}`);
-      if (!input) return;
-
-      const parsedExtra = Number(input.value);
-      if (!Number.isFinite(parsedExtra) || parsedExtra < 0) {
-        showBanner('Please enter a valid surcharge per kg (₹0 or greater).', 'error');
-        return;
-      }
-
-      adminState.colours = adminState.colours.map((col) =>
-        String(col.colour_id) === String(colourId) ? { ...col, extra_price_per_kg: parsedExtra } : col
-      );
-      saveJSON(STORAGE_KEYS.COLOURS, adminState.colours);
-      render();
-
-      try {
-        const res = await postToBackend({
-          action: 'update_colour_pricing',
-          colour_id: colourId,
-          extra_price_per_kg: parsedExtra,
-        });
-        if (res.localOnly) {
-          showBanner(`Updated ${colourId} surcharge (+₹${parsedExtra}/kg) locally.`, 'info');
-        } else {
-          showBanner(`Updated ${colourId} surcharge to +₹${parsedExtra}/kg.`, 'success');
-        }
-      } catch (err) {
-        console.error('Colour surcharge sync error:', err);
-        showBanner(`Updated ${colourId} surcharge locally; backend sync failed.`, 'error');
-      }
-    }
-
-    async function saveMediaAsset(assetKey) {
-      const input = document.getElementById(`media-url-${assetKey}`);
-      if (!input) return;
-
-      const cleanUrl = String(input.value || '').trim();
-      if (cleanUrl && !/^https?:\/\//i.test(cleanUrl)) {
-        showBanner('Image URL should start with https:// or http:// (or leave blank to clear).', 'error');
-        return;
-      }
-
-      adminState.media = adminState.media.map((asset) =>
-        String(asset.asset_key) === String(assetKey) ? { ...asset, image_url: cleanUrl } : asset
-      );
-      saveJSON(STORAGE_KEYS.MEDIA, adminState.media);
-      render();
-
-      try {
-        const res = await postToBackend({
-          action: 'update_media_asset',
-          asset_key: assetKey,
-          image_url: cleanUrl,
-        });
-        if (res.localOnly) {
-          showBanner(`Saved image URL for "${assetKey}" locally.`, 'info');
-        } else {
-          showBanner(`Saved image URL for "${assetKey}".`, 'success');
-        }
-      } catch (err) {
-        console.error('Media URL sync error:', err);
-        showBanner(`Saved image URL for "${assetKey}" locally; backend sync failed.`, 'error');
-      }
-    }
-
-    // =========================================================================
-    // 5. TAB RENDERERS (ORDERS, CATALOG, COLOURS, MEDIA)
-    // =========================================================================
-    function escapeAttr(str) {
-      return String(str ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;');
-    }
-
-    function getStatusBadgeClass(status) {
-      switch (status) {
-        case 'Pending':
-          return 'bg-amber-100 text-amber-900 border-amber-300';
-        case 'Confirmed':
-          return 'bg-pista text-olive-dark border-pista-accent';
-        case 'Out for Delivery':
-          return 'bg-sky-100 text-sky-900 border-sky-300';
-        case 'Delivered':
-          return 'bg-emerald-100 text-emerald-900 border-emerald-300';
-        case 'Cancelled':
-          return 'bg-rose-100 text-rose-900 border-rose-300';
-        default:
-          return 'bg-pista-soft text-olive-dark border-pista-deep';
-      }
-    }
-
-    function renderOrdersTab() {
-      const activeRevenue = adminState.orders
-        .filter((o) => (o.status || 'Pending') !== 'Cancelled')
-        .reduce((sum, o) => sum + Number(o.total_price || 0), 0);
-
-      const pendingCount = adminState.orders.filter(
-        (o) => (o.status || 'Pending') === 'Pending'
-      ).length;
-
-      const query = adminState.searchQuery.trim().toLowerCase();
-      const filteredOrders = adminState.orders.filter((o) => {
-        const status = o.status || 'Pending';
-        const statusOk = adminState.statusFilter === 'All' || status === adminState.statusFilter;
-        const searchOk =
-          !query ||
-          String(o.order_id || '').toLowerCase().includes(query) ||
-          String(o.customer_name || '').toLowerCase().includes(query) ||
-          String(o.phone || '').toLowerCase().includes(query) ||
-          String(o.address || '').toLowerCase().includes(query) ||
-          String(o.item_name || '').toLowerCase().includes(query) ||
-          String(o.sku_id || '').toLowerCase().includes(query);
-        return statusOk && searchOk;
-      });
-
-      const filterOptions = ['All', ...ORDER_STATUSES];
-      const filterChipsHtml = filterOptions
-        .map((st) => {
-          const active = adminState.statusFilter === st;
-          const count =
-            st === 'All'
-              ? adminState.orders.length
-              : adminState.orders.filter((o) => (o.status || 'Pending') === st).length;
-          return `
-            <button
-              type="button"
-              onclick="setStatusFilter('${st}')"
-              class="px-3 py-1.5 rounded-full text-xs font-bold transition shrink-0 flex items-center gap-1.5 ${
-                active
-                  ? 'bg-olive text-white shadow-sm'
-                  : 'bg-pista text-olive-dark hover:bg-pista-deep'
-              }"
-            >
-              <span>${st}</span>
-              <span class="text-[10px] px-1.5 py-0.2 rounded-full ${
-                active ? 'bg-white/20 text-white' : 'bg-white/75 text-olive-dark'
-              }">${count}</span>
-            </button>`;
-        })
-        .join('');
-
-      const orderCardsHtml = filteredOrders.length
-        ? filteredOrders
-            .slice()
-            .reverse()
-            .map((o) => {
-              const currentStatus = o.status || 'Pending';
-              const optionsHtml = ORDER_STATUSES.map(
-                (st) => `<option value="${st}" ${st === currentStatus ? 'selected' : ''}>${st}</option>`
-              ).join('');
-
-              const qtyDisplay =
-                Number(o.weight_kg || 0) > 0
-                  ? `${Number(o.weight_kg)} kg`
-                  : `${Number(o.quantity || 1)} unit(s)`;
-
-              return `
-                <article class="card-enter rounded-2xl border border-pista-deep bg-white p-3.5 shadow-sm space-y-2.5">
-                  <div class="flex items-start justify-between gap-2">
-                    <div class="min-w-0">
-                      <div class="flex items-center gap-2 flex-wrap">
-                        <span class="text-xs font-extrabold text-olive-dark">${escapeAttr(o.order_id)}</span>
-                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${getStatusBadgeClass(currentStatus)}">
-                          ${escapeAttr(currentStatus)}
-                        </span>
-                      </div>
-                      <div class="text-xs font-bold text-olive-dark/90 mt-1">
-                        ${escapeAttr(o.customer_name)} <span class="font-medium text-olive-dark/70">• ${escapeAttr(o.phone)}</span>
-                      </div>
-                    </div>
-
-                    <div class="text-right shrink-0">
-                      <div class="text-sm font-extrabold text-olive">₹${Number(o.total_price || 0).toLocaleString('en-IN')}</div>
-                      <div class="text-[11px] font-semibold text-olive-dark/65">${escapeAttr(o.sku_id)}</div>
-                    </div>
-                  </div>
-
-                  <div class="rounded-xl bg-pista-soft border border-pista-deep/70 p-2.5 text-xs text-olive-dark/90 space-y-1">
-                    <div>
-                      <span class="font-bold">Selection:</span> ${escapeAttr(o.item_name)}
-                      <span class="text-olive-dark/75">(${escapeAttr(o.animal)}${o.breed && o.breed !== 'None' ? ' • ' + escapeAttr(o.breed) : ''} • ${escapeAttr(o.gender)})</span>
-                    </div>
-                    <div class="flex flex-wrap gap-x-3 gap-y-0.5">
-                      <span><span class="font-bold">Colour:</span> ${escapeAttr(o.colour || 'Any colour')}${Number(o.colour_extra_per_kg || 0) > 0 ? ` (+₹${Number(o.colour_extra_per_kg)}/kg)` : ''}</span>
-                      <span><span class="font-bold">Measure:</span> ${qtyDisplay}</span>
-                    </div>
-                    ${o.address ? `<div><span class="font-bold">Delivery:</span> ${escapeAttr(o.address)}</div>` : ''}
-                  </div>
-
-                  <div class="flex items-center justify-between gap-2 pt-0.5">
-                    <span class="text-[11px] text-olive-dark/65 font-medium truncate">${escapeAttr(o.created_at || '')}</span>
-                    <label class="flex items-center gap-1.5 text-[11px] font-bold text-olive-dark/80 shrink-0">
-                      <span>Status:</span>
-                      <select
-                        aria-label="Order status for ${escapeAttr(o.order_id)}"
-                        onchange="updateOrderStatus('${escapeAttr(o.order_id)}', this.value)"
-                        class="px-2.5 py-1.5 rounded-xl border border-pista-deep bg-pista-soft text-xs font-bold text-olive-dark focus:outline-none focus:border-olive"
-                      >
-                        ${optionsHtml}
-                      </select>
-                    </label>
-                  </div>
-                </article>`;
-            })
-            .join('')
-        : `
-          <div class="rounded-2xl border border-dashed border-pista-accent bg-pista-soft/50 p-6 text-center text-xs font-semibold text-olive-dark/75">
-            No orders match "${escapeAttr(adminState.searchQuery || adminState.statusFilter)}".
+    /**
+     * Renders media asset image if configured, falling back to crisp custom SVG artwork.
+     */
+    function renderVisualCardMedia(mediaKey, altText, compact = false) {
+      const asset = state.media && mediaKey ? state.media[mediaKey] : null;
+      const heightClass = compact ? 'h-20' : 'h-24';
+      if (asset && asset.image_url && /^https?:\/\//i.test(asset.image_url.trim())) {
+        const safeUrl = escapeHtml(asset.image_url.trim());
+        const safeAlt = escapeHtml(altText || asset.label || '');
+        return `
+          <div class="w-full ${heightClass} rounded-xl overflow-hidden bg-pista-soft flex items-center justify-center border border-pista-deep/60">
+            <img
+              src="${safeUrl}"
+              alt="${safeAlt}"
+              class="w-full h-full object-cover"
+              onerror="this.parentElement.outerHTML = getArtworkSVG('${escapeHtml(mediaKey)}')"
+            />
           </div>`;
+      }
+      return getArtworkSVG(mediaKey);
+    }
+
+    // =========================================================================
+    // 4. GUIDED FLOW NAVIGATION & STEP RESOLUTION
+    // =========================================================================
+    function getCurrentStep() {
+      if (!state.animal) return 'ANIMAL';
+
+      if (state.animal === 'Sheep') {
+        if (!state.tailType) return 'TAIL_TYPE';
+        if (state.tailType === 'Long tail' && !state.breed) return 'BREED';
+      }
+
+      if (!state.gender) return 'GENDER';
+      if (!state.category) return 'CATEGORY';
+
+      if (state.category === 'Meat') {
+        if (!state.subCategory) return 'SUB_CATEGORY';
+        if (!state.selectedSku) return 'ITEM_SELECT';
+        return 'CHECKOUT';
+      }
+
+      // Livestock path: category === 'Livestock'
+      if (!state.selectedSku) {
+        const liveSku = findMatchingSku({ itemName: 'Live Animal' });
+        if (liveSku) {
+          state.selectedSku = liveSku;
+          state.amount = liveSku.default_qty || 15;
+        }
+      }
+      return 'CHECKOUT';
+    }
+
+    function selectAnimal(animal) {
+      state.animal = animal;
+      state.tailType = null;
+      state.breed = null;
+      state.gender = null;
+      state.category = null;
+      state.subCategory = null;
+      state.selectedSku = null;
+      state.lastConfirmedOrder = null;
+      clearToast();
+      render();
+    }
+
+    function selectTailType(tailType) {
+      state.tailType = tailType;
+      state.breed = null;
+      state.gender = null;
+      state.category = null;
+      state.subCategory = null;
+      state.selectedSku = null;
+      clearToast();
+      render();
+    }
+
+    function selectBreed(breed) {
+      state.breed = breed;
+      state.gender = null;
+      state.category = null;
+      state.subCategory = null;
+      state.selectedSku = null;
+      clearToast();
+      render();
+    }
+
+    function selectGender(gender) {
+      state.gender = gender;
+      state.category = null;
+      state.subCategory = null;
+      state.selectedSku = null;
+      clearToast();
+      render();
+    }
+
+    function selectCategory(category) {
+      state.category = category;
+      state.subCategory = null;
+      state.selectedSku = null;
+      clearToast();
+
+      if (category === 'Livestock') {
+        const liveSku = findMatchingSku({ itemName: 'Live Animal' });
+        if (liveSku) {
+          state.selectedSku = liveSku;
+          state.amount = liveSku.default_qty || 15;
+        }
+      }
+      render();
+    }
+
+    function selectSubCategory(subCategory) {
+      state.subCategory = subCategory;
+      state.selectedSku = null;
+      clearToast();
+      render();
+    }
+
+    function selectItemSku(skuId) {
+      const found = state.catalog.find((item) => item.sku_id === skuId);
+      if (!found) return;
+      state.selectedSku = found;
+      state.amount = found.default_qty || 1;
+      state.lastConfirmedOrder = null;
+      clearToast();
+      render();
+    }
+
+    function goBack() {
+      clearToast();
+      if (state.lastConfirmedOrder) {
+        state.lastConfirmedOrder = null;
+        render();
+        return;
+      }
+
+      const step = getCurrentStep();
+      if (step === 'CHECKOUT') {
+        if (state.category === 'Livestock') {
+          state.selectedSku = null;
+          state.category = null;
+        } else {
+          state.selectedSku = null;
+        }
+      } else if (step === 'ITEM_SELECT') {
+        state.subCategory = null;
+      } else if (step === 'SUB_CATEGORY') {
+        state.category = null;
+      } else if (step === 'CATEGORY') {
+        state.gender = null;
+      } else if (step === 'GENDER') {
+        if (state.animal === 'Sheep' && state.tailType === 'Long tail') {
+          state.breed = null;
+        } else if (state.animal === 'Sheep') {
+          state.tailType = null;
+        } else {
+          state.animal = null;
+        }
+      } else if (step === 'BREED') {
+        state.tailType = null;
+      } else if (step === 'TAIL_TYPE') {
+        state.animal = null;
+      }
+      render();
+    }
+
+    function resetFlow() {
+      state.animal = null;
+      state.tailType = null;
+      state.breed = null;
+      state.gender = null;
+      state.category = null;
+      state.subCategory = null;
+      state.selectedSku = null;
+      state.amount = 1;
+      state.colour = 'Any colour';
+      state.lastConfirmedOrder = null;
+      clearToast();
+      render();
+    }
+
+    // =========================================================================
+    // 5. CATALOG QUERIES & INDIVIDUAL PRICING CALCULATOR
+    // =========================================================================
+    function findMatchingSku({ itemName }) {
+      return (
+        state.catalog.find(
+          (row) =>
+            row.animal === state.animal &&
+            (state.animal === 'Goat' || row.tail_type === state.tailType) &&
+            (state.animal === 'Goat' || state.tailType !== 'Long tail' || row.breed === state.breed) &&
+            row.gender === state.gender &&
+            row.item_name === itemName
+        ) || null
+      );
+    }
+
+    function getItemsForCurrentSelection() {
+      return state.catalog.filter(
+        (row) =>
+          row.animal === state.animal &&
+          (state.animal === 'Goat' || row.tail_type === state.tailType) &&
+          (state.animal === 'Goat' || state.tailType !== 'Long tail' || row.breed === state.breed) &&
+          row.gender === state.gender &&
+          row.category === state.category &&
+          (!state.subCategory || row.sub_category === state.subCategory)
+      );
+    }
+
+    function getColourExtraPerKg(colourName) {
+      const match = state.colours.find((c) => c.colour === colourName);
+      return match ? Number(match.extra_price_per_kg || 0) : 0;
+    }
+
+    /**
+     * Individual pricing calculator supporting:
+     * - per_kg (Mutton cuts)
+     * - per_piece / per_set (Organs)
+     * - per_approx_kg (Livestock + colour extra per kg)
+     */
+    function calculatePricing(sku, amount, colourName) {
+      if (!sku) {
+        return {
+          baseUnitPrice: 0,
+          colourExtraPerKg: 0,
+          effectiveUnitPrice: 0,
+          subtotal: 0,
+          colourSurchargeTotal: 0,
+          totalPrice: 0,
+          unitSummary: '',
+        };
+      }
+
+      const qty = Math.max(Number(amount || 0), 0);
+      const baseUnitPrice = Number(sku.base_unit_price || 0);
+      const colourExtraPerKg = getColourExtraPerKg(colourName);
+
+      if (sku.unit === 'per_approx_kg') {
+        const effectivePerKg = baseUnitPrice + colourExtraPerKg;
+        const basePart = Math.round(baseUnitPrice * qty);
+        const colourPart = Math.round(colourExtraPerKg * qty);
+        const totalPrice = basePart + colourPart;
+        return {
+          baseUnitPrice,
+          colourExtraPerKg,
+          effectiveUnitPrice: effectivePerKg,
+          subtotal: basePart,
+          colourSurchargeTotal: colourPart,
+          totalPrice,
+          unitSummary: `${qty} approx kg @ ₹${effectivePerKg}/kg`,
+        };
+      }
+
+      if (sku.unit === 'per_kg') {
+        const totalPrice = Math.round(baseUnitPrice * qty);
+        return {
+          baseUnitPrice,
+          colourExtraPerKg: 0,
+          effectiveUnitPrice: baseUnitPrice,
+          subtotal: totalPrice,
+          colourSurchargeTotal: 0,
+          totalPrice,
+          unitSummary: `${qty} kg @ ₹${baseUnitPrice}/kg`,
+        };
+      }
+
+      // Organs: per_piece or per_set
+      const wholeUnits = Math.max(1, Math.round(qty));
+      const totalPrice = Math.round(baseUnitPrice * wholeUnits);
+      const labelSuffix = sku.unit === 'per_piece' ? (wholeUnits === 1 ? 'pc' : 'pcs') : (wholeUnits === 1 ? 'set' : 'sets');
+      return {
+        baseUnitPrice,
+        colourExtraPerKg: 0,
+        effectiveUnitPrice: baseUnitPrice,
+        subtotal: totalPrice,
+        colourSurchargeTotal: 0,
+        totalPrice,
+        unitSummary: `${wholeUnits} ${labelSuffix} @ ₹${baseUnitPrice}/${sku.unit === 'per_piece' ? 'pc' : 'set'}`,
+      };
+    }
+
+    // =========================================================================
+    // 6. RENDERING VIEWS
+    // =========================================================================
+    function render() {
+      const step = getCurrentStep();
+      const backBtn = document.getElementById('backBtn');
+      backBtn.classList.toggle('hidden', step === 'ANIMAL' && !state.lastConfirmedOrder);
+
+      renderBreadcrumb();
+      updateOrdersBadge();
+
+      const main = document.getElementById('mainContent');
+      main.innerHTML = '';
+
+      const wrapper = document.createElement('div');
+      wrapper.className = 'step-enter space-y-4';
+
+      if (state.lastConfirmedOrder) {
+        wrapper.innerHTML = renderOrderConfirmation(state.lastConfirmedOrder);
+      } else if (step === 'ANIMAL') {
+        wrapper.innerHTML = renderAnimalStep();
+      } else if (step === 'TAIL_TYPE') {
+        wrapper.innerHTML = renderTailTypeStep();
+      } else if (step === 'BREED') {
+        wrapper.innerHTML = renderBreedStep();
+      } else if (step === 'GENDER') {
+        wrapper.innerHTML = renderGenderStep();
+      } else if (step === 'CATEGORY') {
+        wrapper.innerHTML = renderCategoryStep();
+      } else if (step === 'SUB_CATEGORY') {
+        wrapper.innerHTML = renderSubCategoryStep();
+      } else if (step === 'ITEM_SELECT') {
+        wrapper.innerHTML = renderItemSelectStep();
+      } else if (step === 'CHECKOUT') {
+        wrapper.innerHTML = renderCheckoutStep();
+      }
+
+      main.appendChild(wrapper);
+      updateFooterSummary(step);
+    }
+
+    function renderBreadcrumb() {
+      const bar = document.getElementById('breadcrumbBar');
+      const crumbs = [];
+      if (state.animal) crumbs.push(state.animal === 'Goat' ? 'Goat (Bakra)' : 'Sheep (Potla)');
+      if (state.tailType) crumbs.push(state.tailType);
+      if (state.breed) crumbs.push(state.breed);
+      if (state.gender) crumbs.push(state.gender);
+      if (state.category) crumbs.push(state.category);
+      if (state.subCategory) crumbs.push(state.subCategory);
+      if (state.selectedSku && getCurrentStep() === 'CHECKOUT') crumbs.push(state.selectedSku.item_name);
+
+      if (!crumbs.length) {
+        bar.innerHTML = `<span class="text-pista-deep/90 font-medium">Step 1: Choose Animal</span>`;
+        return;
+      }
+
+      bar.innerHTML = crumbs
+        .map(
+          (c, idx) => `
+          <span class="px-2.5 py-0.5 rounded-full bg-olive-dark text-pista font-semibold whitespace-nowrap border border-white/10">
+            ${escapeHtml(c)}
+          </span>
+          ${idx < crumbs.length - 1 ? `<span class="text-pista-deep">›</span>` : ''}
+        `
+        )
+        .join('');
+    }
+
+    function renderStepHeader(badge, title, subtitle) {
+      return `
+        <div class="bg-pista-soft border border-pista-deep rounded-2xl p-3.5">
+          <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-olive text-pista">
+            ${escapeHtml(badge)}
+          </span>
+          <h1 class="text-lg font-extrabold text-olive-dark mt-1.5 leading-snug">${escapeHtml(title)}</h1>
+          <p class="text-xs text-olive-dark/75 mt-0.5">${escapeHtml(subtitle)}</p>
+        </div>`;
+    }
+
+    function renderAnimalStep() {
+      const goatPrice = state.catalog.find((x) => x.sku_id === 'GOAT-M-LIVE_WT')?.base_unit_price || 450;
+      const sheepPrice = state.catalog.find((x) => x.sku_id === 'SHP-ST-M-LIVE_WT')?.base_unit_price || 450;
 
       return `
-        <section class="grid grid-cols-2 gap-2.5">
-          <div class="rounded-2xl bg-pista-soft border border-pista-deep p-3.5">
-            <div class="text-[11px] font-bold uppercase tracking-wide text-olive-dark/70">Active Revenue</div>
-            <div class="text-xl font-extrabold text-olive-dark mt-1">₹${activeRevenue.toLocaleString('en-IN')}</div>
-            <div class="text-[11px] text-olive-dark/65 mt-0.5">Excludes cancelled orders</div>
+        <div class="rounded-3xl bg-gradient-to-br from-olive to-olive-dark text-white p-4 shadow-md border border-olive-light/40">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <p class="text-[11px] uppercase tracking-widest text-pista font-bold">Welcome to ARE meat</p>
+              <h1 class="text-xl font-black tracking-tight mt-0.5">ARE meat</h1>
+              <p class="text-xs text-pista-deep mt-0.5">live weight at your door steps</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-xl bg-pista text-olive-dark text-[11px] font-extrabold">
+              Fresh &amp; Live
+            </span>
           </div>
-          <div class="rounded-2xl bg-pista-soft border border-pista-deep p-3.5">
-            <div class="text-[11px] font-bold uppercase tracking-wide text-olive-dark/70">Pending Orders</div>
-            <div class="text-xl font-extrabold text-olive-dark mt-1">${pendingCount}</div>
-            <div class="text-[11px] text-olive-dark/65 mt-0.5">Awaiting confirmation</div>
-          </div>
-        </section>
-
-        <div>
-          <input
-            type="search"
-            value="${escapeAttr(adminState.searchQuery)}"
-            oninput="adminState.searchQuery = this.value; render();"
-            placeholder="Search order ID, customer, phone, area, or item..."
-            class="w-full px-3.5 py-2.5 rounded-xl border border-pista-deep bg-pista-soft/50 text-xs font-medium text-olive-dark placeholder:text-olive-dark/50 focus:outline-none focus:border-olive focus:bg-white transition"
-          />
+          <p class="text-xs text-white/85 mt-3 leading-relaxed">
+            Select your preferred animal below to explore fresh meat cuts, organs, or live weight delivered to your doorstep.
+          </p>
         </div>
 
-        <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-          ${filterChipsHtml}
-        </div>
+        <div class="grid grid-cols-2 gap-3 pt-1">
+          <button
+            type="button"
+            onclick="selectAnimal('Goat')"
+            class="group text-left bg-white hover:bg-pista-soft border-2 border-pista-deep hover:border-olive rounded-2xl p-3 transition shadow-xs flex flex-col justify-between"
+          >
+            <div>
+              ${renderVisualCardMedia('goat', 'Goat (Bakra)')}
+              <h2 class="text-sm font-extrabold text-olive-dark mt-2.5">Goat (bakra)</h2>
+              <p class="text-[11px] text-olive-dark/70 mt-0.5">Male &amp; Female · Cuts, Organs &amp; Live</p>
+            </div>
+            <div class="mt-3 pt-2 border-t border-pista-deep/60 flex items-center justify-between text-[11px] font-bold text-olive">
+              <span>Live from ₹${goatPrice}/kg</span>
+              <span>Select →</span>
+            </div>
+          </button>
 
-        <section class="space-y-2.5">
-          ${orderCardsHtml}
-        </section>
+          <button
+            type="button"
+            onclick="selectAnimal('Sheep')"
+            class="group text-left bg-white hover:bg-pista-soft border-2 border-pista-deep hover:border-olive rounded-2xl p-3 transition shadow-xs flex flex-col justify-between"
+          >
+            <div>
+              ${renderVisualCardMedia('sheep', 'Sheep (Potla)')}
+              <h2 class="text-sm font-extrabold text-olive-dark mt-2.5">Sheep (potla)</h2>
+              <p class="text-[11px] text-olive-dark/70 mt-0.5">Short tail &amp; Long tail · Cuts, Organs &amp; Live</p>
+            </div>
+            <div class="mt-3 pt-2 border-t border-pista-deep/60 flex items-center justify-between text-[11px] font-bold text-olive">
+              <span>Live from ₹${sheepPrice}/kg</span>
+              <span>Select →</span>
+            </div>
+          </button>
+        </div>
       `;
     }
 
-    function renderCatalogTab() {
-      const uniqueItems = ['All', ...Array.from(new Set(adminState.catalog.map((r) => r.item_name).filter(Boolean)))];
-      const itemSelectOptions = uniqueItems
-        .map((name) => `<option value="${escapeAttr(name)}" ${adminState.itemFilter === name ? 'selected' : ''}>${escapeAttr(name)}</option>`)
-        .join('');
+    function renderTailTypeStep() {
+      return `
+        ${renderStepHeader('Sheep (Potla)', 'Choose tail type', 'Select Short tail or Long tail for Sheep (Potla)')}
+        <div class="grid grid-cols-2 gap-3">
+          <button
+            type="button"
+            onclick="selectTailType('Short tail')"
+            class="text-left bg-white hover:bg-pista-soft border-2 border-pista-deep hover:border-olive rounded-2xl p-3 transition flex flex-col justify-between"
+          >
+            <div>
+              ${renderVisualCardMedia('short_tail', 'Short tail')}
+              <h2 class="text-sm font-extrabold text-olive-dark mt-2.5">Short tail</h2>
+              <p class="text-[11px] text-olive-dark/70 mt-0.5">Proceeds to Male / Female</p>
+            </div>
+            <div class="mt-3 pt-2 border-t border-pista-deep/60 text-[11px] font-bold text-olive">Choose →</div>
+          </button>
 
-      const q = adminState.searchQuery.trim().toLowerCase();
-      const filteredRows = adminState.catalog.filter((row) => {
-        const itemMatch = adminState.itemFilter === 'All' || row.item_name === adminState.itemFilter;
-        const searchMatch =
-          !q ||
-          String(row.sku_id || '').toLowerCase().includes(q) ||
-          String(row.item_name || '').toLowerCase().includes(q) ||
-          String(row.animal || '').toLowerCase().includes(q) ||
-          String(row.tail_type || '').toLowerCase().includes(q) ||
-          String(row.breed || '').toLowerCase().includes(q) ||
-          String(row.gender || '').toLowerCase().includes(q) ||
-          String(row.unit || '').toLowerCase().includes(q);
-        return itemMatch && searchMatch;
-      });
+          <button
+            type="button"
+            onclick="selectTailType('Long tail')"
+            class="text-left bg-white hover:bg-pista-soft border-2 border-pista-deep hover:border-olive rounded-2xl p-3 transition flex flex-col justify-between"
+          >
+            <div>
+              ${renderVisualCardMedia('long_tail', 'Long tail')}
+              <h2 class="text-sm font-extrabold text-olive-dark mt-2.5">Long tail</h2>
+              <p class="text-[11px] text-olive-dark/70 mt-0.5">Choose Malwa or Dumba breed</p>
+            </div>
+            <div class="mt-3 pt-2 border-t border-pista-deep/60 text-[11px] font-bold text-olive">Choose →</div>
+          </button>
+        </div>
+      `;
+    }
 
-      const bulkBarHtml =
-        adminState.itemFilter !== 'All'
-          ? `
-            <div class="rounded-2xl bg-pista-soft border border-pista-deep p-3 flex items-center justify-between gap-2">
-              <div class="text-xs font-bold text-olive-dark">
-                Bulk set "${escapeAttr(adminState.itemFilter)}" (${filteredRows.length} SKUs):
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <span class="text-xs font-bold text-olive-dark">₹</span>
-                <input
-                  id="bulkItemPriceInput"
-                  type="number"
-                  min="0"
-                  placeholder="Price"
-                  class="w-20 px-2 py-1.5 rounded-xl border border-pista-deep bg-white text-xs font-bold text-right"
-                />
+    function renderBreedStep() {
+      return `
+        ${renderStepHeader('Sheep · Long tail', 'Select breed', 'Choose Malwa or Dumba for Long tail sheep')}
+        <div class="grid grid-cols-2 gap-3">
+          <button
+            type="button"
+            onclick="selectBreed('Malwa')"
+            class="text-left bg-white hover:bg-pista-soft border-2 border-pista-deep hover:border-olive rounded-2xl p-3 transition flex flex-col justify-between"
+          >
+            <div>
+              ${renderVisualCardMedia('malwa', 'Malwa')}
+              <h2 class="text-sm font-extrabold text-olive-dark mt-2.5">Malwa</h2>
+              <p class="text-[11px] text-olive-dark/70 mt-0.5">Long tail · Male &amp; Female</p>
+            </div>
+            <div class="mt-3 pt-2 border-t border-pista-deep/60 text-[11px] font-bold text-olive">Select →</div>
+          </button>
+
+          <button
+            type="button"
+            onclick="selectBreed('Dumba')"
+            class="text-left bg-white hover:bg-pista-soft border-2 border-pista-deep hover:border-olive rounded-2xl p-3 transition flex flex-col justify-between"
+          >
+            <div>
+              ${renderVisualCardMedia('dumba', 'Dumba')}
+              <h2 class="text-sm font-extrabold text-olive-dark mt-2.5">Dumba</h2>
+              <p class="text-[11px] text-olive-dark/70 mt-0.5">Long tail · Male &amp; Female</p>
+            </div>
+            <div class="mt-3 pt-2 border-t border-pista-deep/60 text-[11px] font-bold text-olive">Select →</div>
+          </button>
+        </div>
+      `;
+    }
+
+    function renderGenderStep() {
+      const scopeLabel =
+        state.animal === 'Goat'
+          ? 'Goat (Bakra)'
+          : state.tailType === 'Long tail'
+          ? `Sheep · Long tail · ${state.breed}`
+          : 'Sheep · Short tail';
+
+      return `
+        ${renderStepHeader(scopeLabel, 'Select gender', 'Choose Male or Female')}
+        <div class="grid grid-cols-2 gap-3">
+          <button
+            type="button"
+            onclick="selectGender('Male')"
+            class="text-left bg-white hover:bg-pista-soft border-2 border-pista-deep hover:border-olive rounded-2xl p-3 transition flex flex-col justify-between"
+          >
+            <div>
+              ${renderVisualCardMedia('male', 'Male')}
+              <h2 class="text-sm font-extrabold text-olive-dark mt-2.5">Male</h2>
+              <p class="text-[11px] text-olive-dark/70 mt-0.5">Meat or Livestock</p>
+            </div>
+            <div class="mt-3 pt-2 border-t border-pista-deep/60 text-[11px] font-bold text-olive">Select →</div>
+          </button>
+
+          <button
+            type="button"
+            onclick="selectGender('Female')"
+            class="text-left bg-white hover:bg-pista-soft border-2 border-pista-deep hover:border-olive rounded-2xl p-3 transition flex flex-col justify-between"
+          >
+            <div>
+              ${renderVisualCardMedia('female', 'Female')}
+              <h2 class="text-sm font-extrabold text-olive-dark mt-2.5">Female</h2>
+              <p class="text-[11px] text-olive-dark/70 mt-0.5">Meat or Livestock</p>
+            </div>
+            <div class="mt-3 pt-2 border-t border-pista-deep/60 text-[11px] font-bold text-olive">Select →</div>
+          </button>
+        </div>
+      `;
+    }
+
+    function renderCategoryStep() {
+      const liveSku = findMatchingSku({ itemName: 'Live Animal' });
+      const currySku = findMatchingSku({ itemName: 'Curry cut' });
+      const profileTitle = `${state.animal} (${state.gender})${state.breed ? ' · ' + state.breed : ''}`;
+
+      return `
+        ${renderStepHeader(profileTitle, 'Meat or Livestock?', 'Choose dressed Meat (Mutton & Organs) or Live Animal weight')}
+        <div class="grid grid-cols-2 gap-3">
+          <button
+            type="button"
+            onclick="selectCategory('Meat')"
+            class="text-left bg-white hover:bg-pista-soft border-2 border-pista-deep hover:border-olive rounded-2xl p-3 transition flex flex-col justify-between"
+          >
+            <div>
+              ${getArtworkSVG('meat')}
+              <h2 class="text-sm font-extrabold text-olive-dark mt-2.5">Meat</h2>
+              <p class="text-[11px] text-olive-dark/70 mt-0.5">Mutton cuts &amp; Organs</p>
+            </div>
+            <div class="mt-3 pt-2 border-t border-pista-deep/60 text-[11px] font-bold text-olive">
+              Cuts from ₹${currySku ? currySku.base_unit_price : 780}/kg
+            </div>
+          </button>
+
+          <button
+            type="button"
+            onclick="selectCategory('Livestock')"
+            class="text-left bg-white hover:bg-pista-soft border-2 border-pista-deep hover:border-olive rounded-2xl p-3 transition flex flex-col justify-between"
+          >
+            <div>
+              ${getArtworkSVG('livestock')}
+              <h2 class="text-sm font-extrabold text-olive-dark mt-2.5">Livestock</h2>
+              <p class="text-[11px] text-olive-dark/70 mt-0.5">Live weight &amp; colour preference</p>
+            </div>
+            <div class="mt-3 pt-2 border-t border-pista-deep/60 text-[11px] font-bold text-olive">
+              ₹${liveSku ? liveSku.base_unit_price : 450}/approx kg
+            </div>
+          </button>
+        </div>
+      `;
+    }
+
+    function renderSubCategoryStep() {
+      const profileTitle = `${state.animal} (${state.gender}) · Meat`;
+
+      return `
+        ${renderStepHeader(profileTitle, 'Choose Mutton or Organs', 'Select Mutton cutting sizes or Organ items')}
+        <div class="grid grid-cols-2 gap-3">
+          <button
+            type="button"
+            onclick="selectSubCategory('Mutton')"
+            class="text-left bg-white hover:bg-pista-soft border-2 border-pista-deep hover:border-olive rounded-2xl p-3 transition flex flex-col justify-between"
+          >
+            <div>
+              ${getArtworkSVG('mutton')}
+              <h2 class="text-sm font-extrabold text-olive-dark mt-2.5">Mutton</h2>
+              <p class="text-[11px] text-olive-dark/70 mt-0.5">Biryani cut, Curry cut, Boneless, Kheema</p>
+            </div>
+            <div class="mt-3 pt-2 border-t border-pista-deep/60 text-[11px] font-bold text-olive">4 cutting sizes →</div>
+          </button>
+
+          <button
+            type="button"
+            onclick="selectSubCategory('Organs')"
+            class="text-left bg-white hover:bg-pista-soft border-2 border-pista-deep hover:border-olive rounded-2xl p-3 transition flex flex-col justify-between"
+          >
+            <div>
+              ${getArtworkSVG('organs')}
+              <h2 class="text-sm font-extrabold text-olive-dark mt-2.5">Organs</h2>
+              <p class="text-[11px] text-olive-dark/70 mt-0.5">Boti, Paya (4 pcs), Head with paya, Set</p>
+            </div>
+            <div class="mt-3 pt-2 border-t border-pista-deep/60 text-[11px] font-bold text-olive">4 organ options →</div>
+          </button>
+        </div>
+      `;
+    }
+
+    function renderItemSelectStep() {
+      const items = getItemsForCurrentSelection();
+      const isOrgans = state.subCategory === 'Organs';
+      const headerTitle = isOrgans ? 'Select Organ item' : 'Select cutting size';
+      const headerSub = isOrgans
+        ? 'Choose Boti, Paya (4 pieces), Head with paya, or Set (boti, paya, head)'
+        : 'Choose Biryani cut, Curry cut, Boneless, or Kheema';
+
+      return `
+        ${renderStepHeader(`${state.animal} · ${state.gender} · ${state.subCategory}`, headerTitle, headerSub)}
+        <div class="grid grid-cols-2 gap-3">
+          ${items
+            .map((sku) => {
+              const unitSuffix =
+                sku.unit === 'per_kg'
+                  ? '/kg'
+                  : sku.unit === 'per_piece'
+                  ? '/pc'
+                  : '/set';
+              return `
                 <button
                   type="button"
-                  onclick="applyBulkItemPrice()"
-                  class="px-3 py-1.5 rounded-xl bg-olive hover:bg-olive-dark active:scale-95 text-white text-xs font-bold transition"
+                  onclick="selectItemSku('${escapeHtml(sku.sku_id)}')"
+                  class="text-left bg-white hover:bg-pista-soft border-2 border-pista-deep hover:border-olive rounded-2xl p-3 transition flex flex-col justify-between"
                 >
-                  Apply
-                </button>
-              </div>
-            </div>`
-          : '';
-
-      const rowsHtml = filteredRows.length
-        ? filteredRows
-            .map((row) => {
-              const profileTag = [
-                row.animal,
-                row.tail_type && row.tail_type !== 'None' ? row.tail_type : null,
-                row.breed && row.breed !== 'None' ? row.breed : null,
-                row.gender,
-              ]
-                .filter(Boolean)
-                .join(' • ');
-
-              return `
-                <div class="card-enter rounded-2xl border border-pista-deep bg-white p-3 flex items-center justify-between gap-2.5 shadow-sm">
-                  <div class="min-w-0">
-                    <div class="text-xs font-extrabold text-olive-dark truncate">
-                      ${escapeAttr(row.item_name)}
-                      <span class="text-[11px] font-semibold text-olive-muted">(${escapeAttr(row.unit)})</span>
-                    </div>
-                    <div class="text-[11px] font-medium text-olive-dark/70 truncate mt-0.5">
-                      <span class="font-bold text-olive">${escapeAttr(row.sku_id)}</span> • ${escapeAttr(profileTag)}
-                    </div>
+                  <div>
+                    ${renderVisualCardMedia(sku.media_key, sku.item_name, true)}
+                    <h2 class="text-sm font-extrabold text-olive-dark mt-2 leading-tight">${escapeHtml(sku.item_name)}</h2>
+                    <p class="text-[11px] text-olive-dark/70 mt-0.5">${escapeHtml(sku.sub_category)} · ${escapeHtml(sku.unit_label)}</p>
                   </div>
+                  <div class="mt-3 pt-2 border-t border-pista-deep/60 flex items-center justify-between">
+                    <span class="text-xs font-extrabold text-olive">₹${Number(sku.base_unit_price).toLocaleString('en-IN')}${unitSuffix}</span>
+                    <span class="text-[11px] font-bold text-olive-dark">Order →</span>
+                  </div>
+                </button>
+              `;
+            })
+            .join('')}
+        </div>
+      `;
+    }
 
-                  <div class="flex items-center gap-1.5 shrink-0">
-                    <span class="text-xs font-bold text-olive-dark">₹</span>
-                    <input
-                      id="sku-price-${escapeAttr(row.sku_id)}"
-                      type="number"
-                      min="0"
-                      step="5"
-                      value="${Number(row.price || 0)}"
-                      aria-label="Price for ${escapeAttr(row.sku_id)}"
-                      class="w-20 px-2 py-1.5 rounded-xl border border-pista-deep bg-pista-soft/50 text-xs font-bold text-olive-dark text-right focus:outline-none focus:border-olive focus:bg-white"
-                    />
+    function renderCheckoutStep() {
+      const sku = state.selectedSku;
+      if (!sku) return '';
+
+      const isLivestock = sku.unit === 'per_approx_kg';
+      const isWeightBased = sku.unit === 'per_kg' || sku.unit === 'per_approx_kg';
+      const pricing = calculatePricing(sku, state.amount, state.colour);
+
+      const quickPresets = isLivestock
+        ? [10, 15, 20, 25]
+        : sku.unit === 'per_kg'
+        ? [0.5, 1, 2, 3]
+        : [1, 2, 3, 4];
+
+      const unitLabelText = isLivestock
+        ? 'Approx Live Weight (kg)'
+        : sku.unit === 'per_kg'
+        ? 'Weight (kg)'
+        : sku.unit === 'per_piece'
+        ? 'Quantity (pieces)'
+        : 'Quantity (sets)';
+
+      return `
+        ${renderStepHeader(
+          `${sku.animal} · ${sku.gender} · ${sku.category}`,
+          `${sku.item_name} — Pricing & Checkout`,
+          `${sku.breed}${sku.tail_type !== 'N/A' ? ' (' + sku.tail_type + ')' : ''} · SKU ${sku.sku_id}`
+        )}
+
+        <!-- Individual Pricing & Quantity / Weight Box -->
+        <div class="bg-white border-2 border-pista-deep rounded-2xl p-4 space-y-3.5">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-pista text-olive-dark">
+                ${escapeHtml(sku.sub_category)}
+              </span>
+              <h2 class="text-base font-extrabold text-olive-dark mt-1">${escapeHtml(sku.item_name)}</h2>
+            </div>
+            <div class="text-right">
+              <div class="text-xs text-olive-dark/70">Base Rate</div>
+              <div class="text-sm font-extrabold text-olive">
+                ₹${Number(sku.base_unit_price).toLocaleString('en-IN')}/${sku.unit === 'per_approx_kg' ? 'approx kg' : sku.unit === 'per_kg' ? 'kg' : sku.unit === 'per_piece' ? 'pc' : 'set'}
+              </div>
+            </div>
+          </div>
+
+          <!-- Weight / Quantity Stepper -->
+          <div>
+            <label class="block text-xs font-bold text-olive-dark mb-1.5">${unitLabelText}</label>
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                onclick="adjustAmount(-${sku.step})"
+                class="w-11 h-11 rounded-xl bg-pista hover:bg-pista-deep text-olive-dark font-black text-lg flex items-center justify-center transition"
+              >−</button>
+              <input
+                type="number"
+                id="amountInput"
+                step="${sku.step}"
+                min="${sku.min_qty}"
+                value="${state.amount}"
+                oninput="onAmountInput(this.value)"
+                class="flex-1 h-11 px-3 rounded-xl border border-pista-deep bg-pista-soft text-center font-extrabold text-olive-dark text-sm focus:outline-none focus:border-olive"
+              />
+              <button
+                type="button"
+                onclick="adjustAmount(${sku.step})"
+                class="w-11 h-11 rounded-xl bg-pista hover:bg-pista-deep text-olive-dark font-black text-lg flex items-center justify-center transition"
+              >+</button>
+            </div>
+
+            <!-- Quick Weight / Quantity Pills -->
+            <div class="flex flex-wrap gap-1.5 mt-2">
+              ${quickPresets
+                .map(
+                  (preset) => `
+                  <button
+                    type="button"
+                    onclick="setAmountPreset(${preset})"
+                    class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${
+                      Number(state.amount) === preset
+                        ? 'bg-olive text-white'
+                        : 'bg-pista-soft text-olive-dark border border-pista-deep hover:bg-pista'
+                    }"
+                  >
+                    ${preset} ${isWeightBased ? 'kg' : sku.unit === 'per_piece' ? 'pc' : 'set'}
+                  </button>`
+                )
+                .join('')}
+            </div>
+          </div>
+
+          <!-- Colour Preference Selector (Prominent for Livestock, Optional at Checkout for All) -->
+          <div class="pt-1 border-t border-pista-deep/70">
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="text-xs font-bold text-olive-dark">
+                ${isLivestock ? 'Colour Preference (Per kg rate)' : 'Colour Preference (Optional)'}
+              </label>
+              <span class="text-[11px] font-semibold text-olive">
+                ${isLivestock ? `+₹${pricing.colourExtraPerKg}/kg selected` : 'No extra charge on dressed cuts'}
+              </span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              ${state.colours
+                .map((c) => {
+                  const active = state.colour === c.colour;
+                  const extra = Number(c.extra_price_per_kg || 0);
+                  const swatchClass =
+                    c.colour === 'White'
+                      ? 'bg-white border-gray-300'
+                      : c.colour === 'Black'
+                      ? 'bg-gray-900 border-gray-900'
+                      : c.colour === 'Brown'
+                      ? 'bg-amber-800 border-amber-900'
+                      : 'bg-gradient-to-tr from-pista to-olive-light border-olive';
+                  return `
                     <button
                       type="button"
-                      onclick="saveSkuPrice('${escapeAttr(row.sku_id)}')"
-                      class="px-3 py-1.5 rounded-xl bg-olive hover:bg-olive-dark active:scale-95 text-white text-xs font-bold transition"
+                      onclick="selectColour('${escapeHtml(c.colour)}')"
+                      class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border-2 text-left transition ${
+                        active
+                          ? 'border-olive bg-pista-soft font-bold text-olive-dark'
+                          : 'border-pista-deep bg-white text-olive-dark/80 hover:bg-pista-soft/60'
+                      }"
                     >
-                      Save
-                    </button>
-                  </div>
-                </div>`;
-            })
-            .join('')
-        : `
-          <div class="rounded-2xl border border-dashed border-pista-accent bg-pista-soft/50 p-6 text-center text-xs font-semibold text-olive-dark/75">
-            No catalog SKUs match your filter.
-          </div>`;
+                      <span class="flex items-center gap-2 min-w-0">
+                        <span class="w-3.5 h-3.5 rounded-full border shrink-0 ${swatchClass}"></span>
+                        <span class="text-xs truncate">${escapeHtml(c.colour)}</span>
+                      </span>
+                      <span class="text-[11px] font-extrabold text-olive shrink-0">
+                        ${extra > 0 ? `+₹${extra}/kg` : '+₹0/kg'}
+                      </span>
+                    </button>`;
+                })
+                .join('')}
+            </div>
+          </div>
 
-      return `
-        <div class="flex gap-2">
-          <input
-            type="search"
-            value="${escapeAttr(adminState.searchQuery)}"
-            oninput="adminState.searchQuery = this.value; render();"
-            placeholder="Search SKU ID, cut name, breed, gender, or unit..."
-            class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl border border-pista-deep bg-pista-soft/50 text-xs font-medium text-olive-dark placeholder:text-olive-dark/50 focus:outline-none focus:border-olive focus:bg-white transition"
-          />
-          <select
-            aria-label="Filter by item"
-            onchange="adminState.itemFilter = this.value; render();"
-            class="px-2.5 py-2.5 rounded-xl border border-pista-deep bg-pista-soft text-xs font-bold text-olive-dark focus:outline-none focus:border-olive"
-          >
-            ${itemSelectOptions}
-          </select>
+          <!-- Live Price Breakdown -->
+          <div class="bg-pista-soft border border-pista-deep rounded-xl p-3 space-y-1.5 text-xs">
+            <div class="flex justify-between text-olive-dark/80">
+              <span>${escapeHtml(pricing.unitSummary)}</span>
+              <span class="font-semibold">₹${pricing.subtotal.toLocaleString('en-IN')}</span>
+            </div>
+            ${
+              isLivestock
+                ? `<div class="flex justify-between text-olive-dark/80">
+                    <span>Colour surcharge (${escapeHtml(state.colour)}: +₹${pricing.colourExtraPerKg}/kg × ${state.amount} kg)</span>
+                    <span class="font-semibold">₹${pricing.colourSurchargeTotal.toLocaleString('en-IN')}</span>
+                  </div>`
+                : `<div class="flex justify-between text-olive-dark/70">
+                    <span>Colour preference</span>
+                    <span>${escapeHtml(state.colour)}</span>
+                  </div>`
+            }
+            <div class="pt-1.5 border-t border-pista-deep flex items-center justify-between text-sm font-black text-olive-dark">
+              <span>Estimated Total</span>
+              <span class="text-olive text-base">₹${pricing.totalPrice.toLocaleString('en-IN')}</span>
+            </div>
+          </div>
         </div>
 
-        ${bulkBarHtml}
+        <!-- Customer Delivery Details Form -->
+        <form id="checkoutForm" onsubmit="submitOrder(event)" class="bg-white border-2 border-pista-deep rounded-2xl p-4 space-y-3">
+          <h3 class="text-sm font-extrabold text-olive-dark">Delivery Details</h3>
 
-        <section class="space-y-2">
-          ${rowsHtml}
-        </section>
+          <div>
+            <label for="customerName" class="block text-xs font-bold text-olive-dark mb-1">Full Name *</label>
+            <input
+              type="text"
+              id="customerName"
+              required
+              value="${escapeHtml(state.customerName)}"
+              oninput="state.customerName = this.value"
+              placeholder="Enter your name"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-pista-deep bg-pista-soft/50 text-xs font-medium text-olive-dark focus:outline-none focus:border-olive focus:bg-white"
+            />
+          </div>
+
+          <div>
+            <label for="customerPhone" class="block text-xs font-bold text-olive-dark mb-1">Phone Number *</label>
+            <input
+              type="tel"
+              id="customerPhone"
+              required
+              value="${escapeHtml(state.customerPhone)}"
+              oninput="state.customerPhone = this.value"
+              placeholder="10-digit mobile number"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-pista-deep bg-pista-soft/50 text-xs font-medium text-olive-dark focus:outline-none focus:border-olive focus:bg-white"
+            />
+          </div>
+
+          <div>
+            <label for="customerAddress" class="block text-xs font-bold text-olive-dark mb-1">Delivery Address *</label>
+            <textarea
+              id="customerAddress"
+              rows="2"
+              required
+              oninput="state.customerAddress = this.value"
+              placeholder="House / street / landmark / area"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-pista-deep bg-pista-soft/50 text-xs font-medium text-olive-dark focus:outline-none focus:border-olive focus:bg-white"
+            >${escapeHtml(state.customerAddress)}</textarea>
+          </div>
+
+          <button
+            type="submit"
+            ${state.submitting ? 'disabled' : ''}
+            class="w-full py-3.5 rounded-2xl bg-olive hover:bg-olive-dark disabled:opacity-60 text-white font-extrabold text-sm shadow-md transition flex items-center justify-center gap-2"
+          >
+            <span>${state.submitting ? 'Placing Order...' : `Place Order · ₹${pricing.totalPrice.toLocaleString('en-IN')}`}</span>
+          </button>
+        </form>
       `;
     }
 
-    function renderColoursTab() {
-      const colourCards = adminState.colours
-        .map((col) => {
-          const swatchMap = {
-            'COL-ANY': 'bg-gradient-to-tr from-pista-deep via-amber-100 to-stone-300',
-            'COL-WHT': 'bg-stone-50 border-stone-300',
-            'COL-BLK': 'bg-stone-900 border-stone-950',
-            'COL-BRN': 'bg-amber-800 border-amber-950',
-          };
-          const swatchClass = swatchMap[col.colour_id] || 'bg-pista';
-
-          return `
-            <div class="card-enter rounded-2xl border border-pista-deep bg-white p-3.5 flex items-center justify-between gap-3 shadow-sm">
-              <div class="flex items-center gap-3 min-w-0">
-                <span class="w-8 h-8 rounded-xl border border-olive/25 shadow-inner shrink-0 ${swatchClass}"></span>
-                <div class="min-w-0">
-                  <div class="text-xs font-extrabold text-olive-dark truncate">${escapeAttr(col.colour_name)}</div>
-                  <div class="text-[11px] font-semibold text-olive-dark/65">${escapeAttr(col.colour_id)} • extra_price_per_kg</div>
-                </div>
-              </div>
-
-              <div class="flex items-center gap-1.5 shrink-0">
-                <span class="text-xs font-bold text-olive-dark">+₹</span>
-                <input
-                  id="colour-extra-${escapeAttr(col.colour_id)}"
-                  type="number"
-                  min="0"
-                  step="1"
-                  value="${Number(col.extra_price_per_kg || 0)}"
-                  aria-label="Extra price per kg for ${escapeAttr(col.colour_name)}"
-                  class="w-20 px-2 py-1.5 rounded-xl border border-pista-deep bg-pista-soft/50 text-xs font-bold text-olive-dark text-right focus:outline-none focus:border-olive focus:bg-white"
-                />
-                <span class="text-[11px] font-semibold text-olive-dark/70">/kg</span>
-                <button
-                  type="button"
-                  onclick="saveColourExtra('${escapeAttr(col.colour_id)}')"
-                  class="px-3 py-1.5 rounded-xl bg-olive hover:bg-olive-dark active:scale-95 text-white text-xs font-bold transition ml-1"
-                >
-                  Save
-                </button>
-              </div>
-            </div>`;
-        })
-        .join('');
-
+    function renderOrderConfirmation(order) {
       return `
-        <section class="space-y-2.5">
-          ${colourCards}
-        </section>
+        <div class="bg-white border-2 border-olive rounded-3xl p-4 space-y-3.5 shadow-sm">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-1 rounded-full bg-pista text-olive-dark text-[11px] font-extrabold">
+              Order Placed
+            </span>
+            <span class="text-xs font-extrabold text-olive">${escapeHtml(order.order_id)}</span>
+          </div>
+
+          <div>
+            <h1 class="text-lg font-black text-olive-dark">Thank you, ${escapeHtml(order.customer_name)}!</h1>
+            <p class="text-xs text-olive-dark/75 mt-0.5">Your receipt is saved under My Orders.</p>
+          </div>
+
+          <div class="bg-pista-soft border border-pista-deep rounded-2xl p-3 space-y-1.5 text-xs">
+            <div class="flex justify-between">
+              <span class="text-olive-dark/70">Selection</span>
+              <span class="font-bold text-olive-dark">${escapeHtml(order.animal)} (${escapeHtml(order.gender)}) · ${escapeHtml(order.item_name)}</span>
+            </div>
+            ${
+              order.tail_type && order.tail_type !== 'N/A'
+                ? `<div class="flex justify-between">
+                    <span class="text-olive-dark/70">Tail &amp; Breed</span>
+                    <span class="font-bold text-olive-dark">${escapeHtml(order.tail_type)}${order.breed ? ' · ' + escapeHtml(order.breed) : ''}</span>
+                  </div>`
+                : ''
+            }
+            <div class="flex justify-between">
+              <span class="text-olive-dark/70">Colour Preference</span>
+              <span class="font-bold text-olive-dark">${escapeHtml(order.colour)}</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-olive-dark/70">Weight / Qty</span>
+              <span class="font-bold text-olive-dark">${order.weight_kg ? order.weight_kg + ' kg' : order.quantity + ' unit(s)'}</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-olive-dark/70">Deliver To</span>
+              <span class="font-semibold text-olive-dark text-right max-w-[220px]">${escapeHtml(order.address)}</span>
+            </div>
+            <div class="pt-2 border-t border-pista-deep flex justify-between text-sm font-black text-olive">
+              <span>Total Amount</span>
+              <span>₹${Number(order.total_price).toLocaleString('en-IN')}</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 pt-1">
+            <button
+              type="button"
+              onclick="openOrdersModal()"
+              class="py-3 rounded-xl bg-pista hover:bg-pista-deep text-olive-dark font-bold text-xs transition"
+            >
+              View Receipt in My Orders
+            </button>
+            <button
+              type="button"
+              onclick="resetFlow()"
+              class="py-3 rounded-xl bg-olive hover:bg-olive-dark text-white font-bold text-xs transition"
+            >
+              New Order
+            </button>
+          </div>
+        </div>
       `;
     }
 
-    function createBrokenImageFallback() {
-      const div = document.createElement('div');
-      div.className = 'w-14 h-14 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-center text-[10px] font-bold text-rose-800 text-center px-1 shrink-0';
-      div.textContent = 'Invalid';
-      return div;
+    // =========================================================================
+    // 7. CONTROLS, ORDER SUBMISSION & SILENT BACKGROUND SYNC
+    // =========================================================================
+    function adjustAmount(delta) {
+      const sku = state.selectedSku;
+      if (!sku) return;
+      const minVal = Number(sku.min_qty || 0.5);
+      const next = Math.max(minVal, Math.round((Number(state.amount || minVal) + delta) * 100) / 100);
+      state.amount = next;
+      const input = document.getElementById('amountInput');
+      if (input) input.value = String(next);
+      refreshCheckoutTotalsOnly();
     }
 
-    function renderMediaTab() {
-      const mediaCards = adminState.media
-        .map((asset) => {
-          const cleanUrl = String(asset.image_url || '').trim();
-          const previewHtml = cleanUrl
-            ? `<img src="${escapeAttr(cleanUrl)}" alt="${escapeAttr(asset.label)}" class="w-14 h-14 rounded-xl object-cover border border-pista-deep bg-pista-soft shrink-0" onerror="this.replaceWith(createBrokenImageFallback())" />`
-            : `<div class="w-14 h-14 rounded-xl bg-pista-soft border border-pista-deep flex items-center justify-center text-[10px] font-bold text-olive-dark/60 text-center px-1 shrink-0">No Image</div>`;
-
-          return `
-            <article class="card-enter rounded-2xl border border-pista-deep bg-white p-3.5 shadow-sm space-y-2.5">
-              <div class="flex items-center gap-3">
-                ${previewHtml}
-                <div class="min-w-0 flex-1">
-                  <div class="text-xs font-extrabold text-olive-dark truncate">${escapeAttr(asset.label)}</div>
-                  <div class="text-[11px] font-mono text-olive-dark/65 truncate">${escapeAttr(asset.asset_key)}</div>
-                  <div class="text-[10px] font-bold mt-1 ${cleanUrl ? 'text-olive' : 'text-olive-dark/50'}">
-                    ${cleanUrl ? 'image_url set' : 'image_url empty'}
-                  </div>
-                </div>
-              </div>
-
-              <div class="flex items-center gap-2">
-                <input
-                  id="media-url-${escapeAttr(asset.asset_key)}"
-                  type="url"
-                  value="${escapeAttr(cleanUrl)}"
-                  placeholder="https://example.com/${escapeAttr(asset.asset_key)}.jpg"
-                  aria-label="Image URL for ${escapeAttr(asset.label)}"
-                  class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-pista-deep bg-pista-soft/50 text-xs font-medium text-olive-dark placeholder:text-olive-dark/45 focus:outline-none focus:border-olive focus:bg-white"
-                />
-                <button
-                  type="button"
-                  onclick="saveMediaAsset('${escapeAttr(asset.asset_key)}')"
-                  class="px-3.5 py-2 rounded-xl bg-olive hover:bg-olive-dark active:scale-95 text-white text-xs font-bold transition shrink-0"
-                >
-                  Save
-                </button>
-              </div>
-            </article>`;
-        })
-        .join('');
-
-      return `
-        <section class="space-y-2.5">
-          ${mediaCards}
-        </section>
-      `;
+    function setAmountPreset(val) {
+      state.amount = Number(val);
+      render();
     }
 
-    function render() {
-      const main = document.getElementById('adminMain');
-      if (!main) return;
+    function onAmountInput(val) {
+      const parsed = parseFloat(val);
+      if (!Number.isNaN(parsed) && parsed > 0) {
+        state.amount = parsed;
+      }
+      refreshCheckoutTotalsOnly();
+    }
 
-      if (adminState.activeTab === 'orders') {
-        main.innerHTML = renderOrdersTab();
-      } else if (adminState.activeTab === 'catalog') {
-        main.innerHTML = renderCatalogTab();
-      } else if (adminState.activeTab === 'colours') {
-        main.innerHTML = renderColoursTab();
-      } else if (adminState.activeTab === 'media') {
-        main.innerHTML = renderMediaTab();
+    function selectColour(colourName) {
+      state.colour = colourName;
+      render();
+    }
+
+    function refreshCheckoutTotalsOnly() {
+      const sku = state.selectedSku;
+      if (!sku) return;
+      const pricing = calculatePricing(sku, state.amount, state.colour);
+      const submitBtn = document.querySelector('#checkoutForm button[type="submit"] span');
+      if (submitBtn && !state.submitting) {
+        submitBtn.textContent = `Place Order · ₹${pricing.totalPrice.toLocaleString('en-IN')}`;
+      }
+      updateFooterSummary('CHECKOUT');
+    }
+
+    async function submitOrder(event) {
+      event.preventDefault();
+      clearToast();
+
+      const sku = state.selectedSku;
+      if (!sku) {
+        showToast('Please select an item first.', 'error');
+        return;
+      }
+
+      const name = String(state.customerName || '').trim();
+      const phone = String(state.customerPhone || '').trim();
+      const address = String(state.customerAddress || '').trim();
+      const qty = Number(state.amount || 0);
+
+      if (!name || !phone || !address || qty <= 0) {
+        showToast('Please enter your name, phone number, delivery address, and valid weight/quantity.', 'error');
+        return;
+      }
+
+      const pricing = calculatePricing(sku, qty, state.colour);
+      const isWeight = sku.unit === 'per_kg' || sku.unit === 'per_approx_kg';
+      const orderId = 'ARE-' + Date.now().toString().slice(-6);
+
+      const orderRecord = {
+        order_id: orderId,
+        created_at: new Date().toISOString(),
+        customer_name: name,
+        phone,
+        address,
+        sku_id: sku.sku_id,
+        animal: sku.animal,
+        tail_type: sku.tail_type,
+        breed: sku.breed,
+        gender: sku.gender,
+        category: sku.category,
+        sub_category: sku.sub_category,
+        item_name: sku.item_name,
+        unit: sku.unit,
+        colour: state.colour,
+        weight_kg: isWeight ? qty : '',
+        quantity: isWeight ? '' : Math.round(qty),
+        base_unit_price: pricing.baseUnitPrice,
+        colour_extra_per_kg: pricing.colourExtraPerKg,
+        total_price: pricing.totalPrice,
+        status: 'Pending',
+      };
+
+      state.submitting = true;
+      render();
+
+      // Silent background POST if endpointUrl is configured
+      if (state.endpointUrl) {
+        try {
+          await fetch(state.endpointUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'create_order', order: orderRecord }),
+          });
+        } catch (err) {
+          // Order remains safely saved in localStorage
+        }
+      }
+
+      state.orders.unshift(orderRecord);
+      saveJSON(STORAGE_KEYS.ORDERS, state.orders);
+      state.lastConfirmedOrder = orderRecord;
+      state.submitting = false;
+      render();
+    }
+
+    /**
+     * Quietly fetches updated catalog, colour pricing, and media assets
+     * from BACKEND_ENDPOINT_URL without showing any sync UI to customers.
+     */
+    async function syncCatalogSilently() {
+      if (!state.endpointUrl) return;
+      try {
+        const sep = state.endpointUrl.includes('?') ? '&' : '?';
+        const res = await fetch(`${state.endpointUrl}${sep}action=bootstrap`);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data || !data.ok) return;
+
+        if (Array.isArray(data.catalog) && data.catalog.length) {
+          state.catalog = data.catalog;
+          saveJSON(STORAGE_KEYS.CATALOG, state.catalog);
+        }
+        if (Array.isArray(data.colours) && data.colours.length) {
+          state.colours = data.colours.map((c) => ({
+            colour: String(c.colour),
+            extra_price_per_kg: Number(c.extra_price_per_kg || 0),
+          }));
+          saveJSON(STORAGE_KEYS.COLOURS, state.colours);
+        }
+        if (Array.isArray(data.media) && data.media.length) {
+          const merged = { ...DEFAULT_MEDIA_ASSETS };
+          data.media.forEach((m) => {
+            if (m && m.asset_key) {
+              const k = String(m.asset_key).trim();
+              merged[k] = {
+                asset_key: k,
+                label: String(m.label || k),
+                image_url: String(m.image_url || ''),
+              };
+            }
+          });
+          state.media = merged;
+          saveJSON(STORAGE_KEYS.MEDIA, state.media);
+        }
+        render();
+      } catch (err) {
+        // Silent fallback to local defaults
       }
     }
 
-    // Initialize Admin Console on DOM load
+    // =========================================================================
+    // 8. MY ORDERS MODAL, FOOTER & HELPERS
+    // =========================================================================
+    function openOrdersModal() {
+      const container = document.getElementById('ordersListContainer');
+      if (!state.orders.length) {
+        container.innerHTML = `
+          <div class="text-center py-10 space-y-1">
+            <p class="font-bold text-olive-dark">No orders yet</p>
+            <p class="text-olive-dark/65">Your placed orders and receipts will appear here.</p>
+          </div>`;
+      } else {
+        container.innerHTML = state.orders
+          .map((o) => {
+            const qtyText = o.weight_kg ? `${o.weight_kg} kg` : `${o.quantity} unit(s)`;
+            const dateStr = o.created_at ? new Date(o.created_at).toLocaleString('en-IN') : '';
+            return `
+              <div class="p-3.5 rounded-2xl bg-pista-soft border border-pista-deep space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-extrabold text-olive-dark">${escapeHtml(o.order_id)}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-pista text-olive-dark">
+                    ${escapeHtml(o.status || 'Pending')}
+                  </span>
+                </div>
+                <div class="font-bold text-olive-dark">
+                  ${escapeHtml(o.item_name)} · ${escapeHtml(o.animal)} (${escapeHtml(o.gender)})
+                </div>
+                <div class="text-[11px] text-olive-dark/80">
+                  ${o.breed && o.breed !== 'Standard Goat' ? `Breed: ${escapeHtml(o.breed)} · ` : ''}Colour: ${escapeHtml(o.colour)} · ${escapeHtml(qtyText)}
+                </div>
+                <div class="flex items-center justify-between pt-1 border-t border-pista-deep/60">
+                  <span class="text-[11px] text-olive-dark/70">${escapeHtml(o.customer_name)} (${escapeHtml(o.phone)})</span>
+                  <span class="text-xs font-black text-olive">₹${Number(o.total_price || 0).toLocaleString('en-IN')}</span>
+                </div>
+                ${dateStr ? `<div class="text-[10px] text-olive-dark/55">${escapeHtml(dateStr)}</div>` : ''}
+              </div>
+            `;
+          })
+          .join('');
+      }
+      document.getElementById('ordersModal').classList.remove('hidden');
+    }
+
+    function closeOrdersModal() {
+      document.getElementById('ordersModal').classList.add('hidden');
+    }
+
+    function updateOrdersBadge() {
+      const badge = document.getElementById('ordersCountBadge');
+      if (state.orders.length > 0) {
+        badge.textContent = String(state.orders.length);
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function updateFooterSummary(step) {
+      const el = document.getElementById('footerSummary');
+      if (!el) return;
+      if (step === 'CHECKOUT' && state.selectedSku) {
+        const p = calculatePricing(state.selectedSku, state.amount, state.colour);
+        el.textContent = `${state.selectedSku.item_name} · ₹${p.totalPrice.toLocaleString('en-IN')}`;
+      } else if (state.animal) {
+        const parts = [state.animal, state.tailType, state.breed, state.gender, state.category, state.subCategory].filter(Boolean);
+        el.textContent = parts.join(' › ');
+      } else {
+        el.textContent = 'Choose Goat (Bakra) or Sheep (Potla)';
+      }
+    }
+
+    function showToast(message, type = 'info') {
+      const banner = document.getElementById('toastBanner');
+      if (!banner) return;
+      banner.textContent = message;
+      banner.className =
+        type === 'error'
+          ? 'mx-4 mt-3 px-3.5 py-2.5 rounded-2xl text-xs font-semibold border bg-red-50 text-red-800 border-red-200 block'
+          : 'mx-4 mt-3 px-3.5 py-2.5 rounded-2xl text-xs font-semibold border bg-pista text-olive-dark border-pista-deep block';
+    }
+
+    function clearToast() {
+      const banner = document.getElementById('toastBanner');
+      if (!banner) return;
+      banner.textContent = '';
+      banner.className = 'hidden';
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
       render();
-      syncAllFromBackend(false);
+      if (state.endpointUrl) {
+        syncCatalogSilently();
+      }
     });
   </script>
 </body>
