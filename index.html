@@ -8,893 +8,858 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-          },
-          colors: {
-            pista: {
-              50: '#f5f9f2',
-              100: '#e7f1df',
-              200: '#cfe3c0',
-              300: '#aed096',
-            },
-            olive: {
-              600: '#556b2f',
-              700: '#435624',
-              800: '#35441c',
-              900: '#263113',
-            },
-          },
-        },
-      },
-    };
-  </script>
   <style>
+    :root {
+      --olive-deep: #263817;
+      --olive-primary: #456729;
+      --olive-mid: #5d8639;
+      --pista-bg: #eef5e5;
+      --pista-surface: #f7fbf2;
+      --pista-pill: #dcebc8;
+      --pista-border: #b6d194;
+      --ink: #18230f;
+      --muted: #4f643e;
+    }
+
     body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background-color: #f5f9f2;
-      color: #263113;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(180deg, var(--pista-bg) 0%, #f9fcf5 100%);
+      color: var(--ink);
+      min-height: 100vh;
     }
-    .option-card {
-      transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+
+    .header-olive {
+      background: linear-gradient(135deg, var(--olive-deep) 0%, var(--olive-primary) 100%);
     }
-    .option-card:hover {
+
+    .card-option {
+      background-color: #ffffff;
+      border: 2px solid var(--pista-border);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .card-option:hover {
       transform: translateY(-2px);
-      border-color: #556b2f;
-      box-shadow: 0 8px 20px -10px rgba(38, 49, 19, 0.25);
-    }
-    .option-card:active {
-      transform: scale(0.99);
+      border-color: var(--olive-primary);
+      box-shadow: 0 10px 24px rgba(38, 56, 23, 0.12);
     }
   </style>
 </head>
-<body class="min-h-screen bg-pista-50 text-olive-900 antialiased">
-  <!-- Subtle Toast Notice (no alert/confirm) -->
-  <div id="toast-box" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md pointer-events-none"></div>
-
-  <div class="max-w-xl mx-auto px-4 py-6 sm:py-8 space-y-5">
-    <!-- Brand Header: 'ARE meat' + 'live weight at your door steps' -->
-    <header class="bg-white rounded-3xl border border-pista-200 p-5 sm:p-6 shadow-xs text-center space-y-2">
-      <button
-        type="button"
-        onclick="resetFlow()"
-        class="inline-flex flex-col items-center focus:outline-none group"
-        title="Return to start"
-      >
-        <div class="w-12 h-12 rounded-2xl bg-olive-700 text-pista-50 flex items-center justify-center mb-2 group-hover:bg-olive-800 transition">
-          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 5-3.2 8.2-7 9-3.8-.8-7-4-7-9V7l7-4z" />
-            <path stroke-linecap="round" stroke-linejoin="round" d="M8.5 14c1.2 1.2 2.4 1.6 3.5 1.6s2.3-.4 3.5-1.6" />
-          </svg>
-        </div>
-        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-olive-900">ARE meat</h1>
-      </button>
-      <p class="text-sm sm:text-base font-medium text-olive-700">live weight at your door steps</p>
-    </header>
-
-    <!-- Navigation Bar: Back + Start Over + Path Summary -->
-    <div id="nav-bar" class="hidden bg-white rounded-2xl border border-pista-200 px-4 py-3 flex items-center justify-between gap-2">
-      <button
-        type="button"
-        id="back-btn"
-        onclick="goBack()"
-        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold bg-pista-100 hover:bg-pista-200 text-olive-900 transition"
-      >
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-        </svg>
-        Back
-      </button>
-
-      <div id="selection-trail" class="text-xs sm:text-sm font-medium text-olive-700 text-center truncate px-1"></div>
-
-      <button
-        type="button"
-        onclick="resetFlow()"
-        class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-olive-700 hover:bg-pista-100 transition shrink-0"
-      >
-        Start over
-      </button>
+<body class="antialiased selection:bg-[#dcebc8] selection:text-[#263817]">
+  <!-- Brand Header -->
+  <header class="header-olive text-white sticky top-0 z-30 shadow-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">ARE meat</h1>
+        <p class="text-sm sm:text-base text-[#dcebc8] font-medium">live weight at your door steps</p>
+      </div>
+      <div class="flex items-center gap-2 self-start sm:self-auto">
+        <button
+          id="btnBack"
+          type="button"
+          onclick="goBack()"
+          class="hidden px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#dcebc8] text-[#263817] hover:bg-white transition cursor-pointer"
+        >
+          ← Back
+        </button>
+        <button
+          type="button"
+          onclick="resetSelection()"
+          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white/15 text-white border border-white/25 hover:bg-white/25 transition cursor-pointer"
+        >
+          Start Over
+        </button>
+      </div>
     </div>
+  </header>
 
-    <!-- Main Step Container -->
-    <main id="step-container" class="bg-white rounded-3xl border border-pista-200 p-5 sm:p-6 shadow-xs">
-      <!-- Populated dynamically by renderStep() -->
-    </main>
+  <!-- Main Content -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-5">
+    <!-- Selection Path Breadcrumbs -->
+    <nav
+      aria-label="Selection path"
+      class="bg-[#f7fbf2] border border-[#b6d194] rounded-2xl px-4 py-3 flex flex-wrap items-center gap-2 text-xs sm:text-sm font-semibold text-[#263817]"
+      id="pathBreadcrumbs"
+    ></nav>
 
-    <!-- Request Confirmation View (shown after submitting request) -->
-    <section id="confirmation-card" class="hidden bg-white rounded-3xl border border-olive-600/30 p-6 shadow-xs text-center space-y-4">
-      <div class="w-12 h-12 rounded-full bg-pista-100 text-olive-700 flex items-center justify-center mx-auto">
-        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-        </svg>
-      </div>
-      <div class="space-y-1">
-        <h2 class="text-xl font-bold text-olive-900">Request Received</h2>
-        <p class="text-sm text-olive-700">Your selection has been recorded for ARE meat.</p>
-        <p id="confirm-ref-id" class="text-xs font-mono text-olive-600 pt-1"></p>
-      </div>
-      <div id="confirm-summary-box" class="bg-pista-50 border border-pista-200 rounded-2xl p-4 text-left text-sm space-y-1.5"></div>
-      <button
-        type="button"
-        onclick="resetFlow()"
-        class="w-full py-3 px-4 rounded-2xl bg-olive-700 hover:bg-olive-800 text-white font-bold text-sm transition"
-      >
-        Place Another Request
-      </button>
-    </section>
-  </div>
+    <!-- Active Flow Stage -->
+    <section
+      id="flowStage"
+      class="bg-white border-2 border-[#b6d194] rounded-2xl p-5 sm:p-7 shadow-sm"
+    ></section>
+  </main>
 
   <script>
-    /**
-     * =========================================================================
-     * ARE meat Customer App — Clean Flow State & Quiet Backend Queue Hook
-     * =========================================================================
-     */
+    // Backend Google Apps Script URL and Spreadsheet ID configuration
+    const BACKEND_URL = 'https://script.google.com/macros/s/AKfycbxNhUDXDWizvyMVzIwFxik0vW0vth-n7J3mxMW_7oa-6V_aKM74iYrOMmmf8mUwH8hU/exec';
+    const SPREADSHEET_ID = '1Xceajxiop3ylH65QfXDY1YyOS0k2Jrv_OZGFhnKaN0A';
+    const CACHE_STORAGE_KEY = 'are_meat_customer_state_v1';
 
-    // Optional Google Apps Script Web App URL for quiet background submission
-    // (Handled silently in code; no sync room or rate displays shown to customers)
-    const APPS_SCRIPT_WEBHOOK_URL = "";
-    const STORAGE_QUEUE_KEY = "are_meat_customer_requests_v1";
-
-    const DEFAULT_COLOURS = ["Any colour", "White", "Black", "Brown"];
-    const MUTTON_CUTS = ["Biryani cut", "Curry cut", "Boneless", "Kheema"];
-    const ORGANS_OPTIONS = [
-      { id: "Boti", label: "Boti", svg: "boti", note: "Cleaned boti portion" },
-      { id: "Paya (4 pieces)", label: "Paya (4 pieces)", svg: "paya", note: "4 pieces paya" },
-      { id: "Head with paya", label: "Head with paya", svg: "head_paya", note: "Head paired with paya" },
-      { id: "Set (boti, paya, head)", label: "Set (boti, paya, head)", svg: "organ_set", note: "Complete boti, paya & head set" },
+    // Default colour options with extra price per kg added at the end for Livestock
+    const DEFAULT_COLOURS = [
+      { colour_id: 'COL-ANY', colour_name: 'Any colour', extra_price_per_kg: 0 },
+      { colour_id: 'COL-WHT', colour_name: 'White', extra_price_per_kg: 25 },
+      { colour_id: 'COL-BLK', colour_name: 'Black', extra_price_per_kg: 25 },
+      { colour_id: 'COL-BRN', colour_name: 'Brown', extra_price_per_kg: 15 }
     ];
 
-    let state = {
-      animal: null,       // 'goat' | 'sheep'
-      tail: null,         // 'short' | 'long'
-      breed: null,        // 'malwa' | 'dumba'
-      gender: null,       // 'male' | 'female'
-      choiceType: null,   // 'meat' | 'livestock'
-      meatKind: null,     // 'mutton' | 'organs'
-      cuttingSize: "Biryani cut",
-      organ: "Boti",
-      colour: "Any colour",
-      weightKg: 10,
-      quantity: 1,
+    // Default media keys for visual cards across the entire flow
+    const DEFAULT_MEDIA = {
+      goat: { asset_key: 'goat', label: 'Goat (bakra)', image_url: '' },
+      sheep: { asset_key: 'sheep', label: 'sheep( potla)', image_url: '' },
+      short_tail: { asset_key: 'short_tail', label: 'Short tail', image_url: '' },
+      long_tail: { asset_key: 'long_tail', label: 'long tail', image_url: '' },
+      malwa: { asset_key: 'malwa', label: 'Malwa', image_url: '' },
+      dumba: { asset_key: 'dumba', label: 'Dumba', image_url: '' },
+      male: { asset_key: 'male', label: 'Male', image_url: '' },
+      female: { asset_key: 'female', label: 'Female', image_url: '' },
+      meat: { asset_key: 'meat', label: 'Meat', image_url: '' },
+      livestock: { asset_key: 'livestock', label: 'Livestock', image_url: '' },
+      mutton: { asset_key: 'mutton', label: 'Mutton', image_url: '' },
+      organs: { asset_key: 'organs', label: 'Organs', image_url: '' },
+      biryani_cut: { asset_key: 'biryani_cut', label: 'Biryani cut', image_url: '' },
+      curry_cut: { asset_key: 'curry_cut', label: 'Curry cut', image_url: '' },
+      boneless: { asset_key: 'boneless', label: 'Boneless', image_url: '' },
+      kheema: { asset_key: 'kheema', label: 'Kheema', image_url: '' },
+      boti: { asset_key: 'boti', label: 'Boti', image_url: '' },
+      paya: { asset_key: 'paya', label: 'Paya (4 pieces)', image_url: '' },
+      head_with_paya: { asset_key: 'head_with_paya', label: 'Head with paya', image_url: '' },
+      organ_set: { asset_key: 'organ_set', label: 'Set (boti, paya, head)', image_url: '' },
+      colour_col_any: { asset_key: 'colour_col_any', label: 'Any colour', image_url: '' },
+      colour_col_wht: { asset_key: 'colour_col_wht', label: 'White', image_url: '' },
+      colour_col_blk: { asset_key: 'colour_col_blk', label: 'Black', image_url: '' },
+      colour_col_brn: { asset_key: 'colour_col_brn', label: 'Brown', image_url: '' }
     };
 
-    function showToast(msg) {
-      const box = document.getElementById("toast-box");
-      box.innerHTML = `
-        <div class="bg-olive-900 text-pista-50 text-sm font-medium px-4 py-3 rounded-2xl shadow-md text-center">
-          ${escapeHTML(msg)}
+    // Builds individual prices for Live Weight, Organs, and Mutton per animal branch
+    function buildFallbackCatalog() {
+      const branches = [
+        { animal: 'Goat', tail_type: 'None', breed: 'None', gender: 'Male', live: 460, mutton: 820, organ: 260 },
+        { animal: 'Goat', tail_type: 'None', breed: 'None', gender: 'Female', live: 430, mutton: 770, organ: 240 },
+        { animal: 'Sheep', tail_type: 'Short tail', breed: 'None', gender: 'Male', live: 440, mutton: 760, organ: 250 },
+        { animal: 'Sheep', tail_type: 'Short tail', breed: 'None', gender: 'Female', live: 410, mutton: 720, organ: 230 },
+        { animal: 'Sheep', tail_type: 'Long tail', breed: 'Malwa', gender: 'Male', live: 450, mutton: 780, organ: 255 },
+        { animal: 'Sheep', tail_type: 'Long tail', breed: 'Malwa', gender: 'Female', live: 420, mutton: 740, organ: 235 },
+        { animal: 'Sheep', tail_type: 'Long tail', breed: 'Dumba', gender: 'Male', live: 510, mutton: 860, organ: 290 },
+        { animal: 'Sheep', tail_type: 'Long tail', breed: 'Dumba', gender: 'Female', live: 480, mutton: 810, organ: 270 }
+      ];
+
+      const catalog = [];
+      branches.forEach((b, idx) => {
+        const tag = `BR${idx + 1}`;
+        catalog.push({
+          sku_id: `${tag}-LIV`,
+          animal: b.animal,
+          tail_type: b.tail_type,
+          breed: b.breed,
+          gender: b.gender,
+          category: 'Livestock',
+          sub_category: 'Live Weight',
+          item_name: 'Live Animal',
+          unit: 'per_kg',
+          price: b.live
+        });
+
+        const cuts = [
+          { name: 'Biryani cut', add: 20, unit: 'per_kg' },
+          { name: 'Curry cut', add: 0, unit: 'per_kg' },
+          { name: 'Boneless', add: 150, unit: 'per_kg' },
+          { name: 'Kheema', add: 60, unit: 'per_kg' }
+        ];
+        cuts.forEach((c, i) => {
+          catalog.push({
+            sku_id: `${tag}-MUT-${i + 1}`,
+            animal: b.animal,
+            tail_type: b.tail_type,
+            breed: b.breed,
+            gender: b.gender,
+            category: 'Meat',
+            sub_category: 'Mutton',
+            item_name: c.name,
+            unit: c.unit,
+            price: b.mutton + c.add
+          });
+        });
+
+        const organs = [
+          { name: 'Boti', price: b.organ, unit: 'per_kg' },
+          { name: 'Paya (4 pieces)', price: b.organ + 60, unit: 'per_set' },
+          { name: 'Head with paya', price: b.organ + 290, unit: 'per_set' },
+          { name: 'Set (boti, paya, head)', price: b.organ + 480, unit: 'per_set' }
+        ];
+        organs.forEach((o, i) => {
+          catalog.push({
+            sku_id: `${tag}-ORG-${i + 1}`,
+            animal: b.animal,
+            tail_type: b.tail_type,
+            breed: b.breed,
+            gender: b.gender,
+            category: 'Meat',
+            sub_category: 'Organs',
+            item_name: o.name,
+            unit: o.unit,
+            price: o.price
+          });
+        });
+      });
+
+      return catalog;
+    }
+
+    const state = {
+      catalog: buildFallbackCatalog(),
+      colours: JSON.parse(JSON.stringify(DEFAULT_COLOURS)),
+      media: JSON.parse(JSON.stringify(DEFAULT_MEDIA)),
+      steps: [],
+      selection: {
+        animal: null,
+        tail_type: 'None',
+        breed: 'None',
+        gender: null,
+        category: null,
+        sub_category: null,
+        item: null,
+        colour: null,
+        amount: 1
+      },
+      submitting: false,
+      orderConfirmation: null,
+      errorMessage: ''
+    };
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, ch => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[ch]));
+    }
+
+    function saveCache() {
+      try {
+        localStorage.setItem(CACHE_STORAGE_KEY, JSON.stringify({
+          catalog: state.catalog,
+          colours: state.colours,
+          media: state.media
+        }));
+      } catch (_) {}
+    }
+
+    function loadCache() {
+      try {
+        const raw = localStorage.getItem(CACHE_STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed.catalog) && parsed.catalog.length) state.catalog = parsed.catalog;
+        if (Array.isArray(parsed.colours) && parsed.colours.length) state.colours = parsed.colours;
+        if (parsed.media && typeof parsed.media === 'object') {
+          state.media = Object.assign({}, DEFAULT_MEDIA, parsed.media);
+        }
+      } catch (_) {}
+    }
+
+    // Automatic silent backend sync (no sync room UI)
+    async function syncCatalogQuietly() {
+      try {
+        const endpoint = `${BACKEND_URL}?action=bootstrap&spreadsheetId=${encodeURIComponent(SPREADSHEET_ID)}&t=${Date.now()}`;
+        const res = await fetch(endpoint, { cache: 'no-store' });
+        const data = await res.json();
+        if (data && data.ok) {
+          if (Array.isArray(data.catalog) && data.catalog.length) {
+            state.catalog = data.catalog.map(r => ({
+              sku_id: String(r.sku_id || '').trim(),
+              animal: String(r.animal || '').trim(),
+              tail_type: String(r.tail_type || 'None').trim() || 'None',
+              breed: String(r.breed || 'None').trim() || 'None',
+              gender: String(r.gender || '').trim(),
+              category: String(r.category || '').trim(),
+              sub_category: String(r.sub_category || '').trim(),
+              item_name: String(r.item_name || '').trim(),
+              unit: String(r.unit || 'per_kg').trim(),
+              price: Number(r.price) || 0
+            }));
+          }
+          if (Array.isArray(data.colours) && data.colours.length) {
+            state.colours = data.colours.map(c => ({
+              colour_id: String(c.colour_id || '').trim(),
+              colour_name: String(c.colour_name || '').trim(),
+              extra_price_per_kg: Number(c.extra_price_per_kg) || 0
+            }));
+          }
+          if (data.media && typeof data.media === 'object') {
+            Object.keys(data.media).forEach(k => {
+              const entry = data.media[k];
+              if (entry && typeof entry.image_url === 'string') {
+                state.media[k] = Object.assign(
+                  { asset_key: k, label: entry.label || k, image_url: '' },
+                  entry
+                );
+              }
+            });
+          }
+          saveCache();
+          render();
+        }
+      } catch (_) {}
+    }
+
+    function renderMediaCard(mediaKey, fallbackLabel) {
+      const item = state.media[mediaKey];
+      const url = item && item.image_url ? item.image_url.trim() : '';
+      const initials = escapeHtml(String(fallbackLabel || 'ARE').slice(0, 2).toUpperCase());
+      if (url) {
+        return `
+          <div class="w-full h-36 bg-[#eef5e5] overflow-hidden flex items-center justify-center">
+            <img
+              src="${escapeHtml(url)}"
+              alt="${escapeHtml(fallbackLabel)}"
+              class="w-full h-full object-cover"
+              onerror="this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden');"
+            />
+            <div class="hidden w-full h-full flex items-center justify-center text-2xl font-extrabold text-[#456729] bg-[#dcebc8]">${initials}</div>
+          </div>
+        `;
+      }
+      return `
+        <div class="w-full h-36 bg-gradient-to-br from-[#dcebc8] to-[#eef5e5] flex flex-col items-center justify-center text-[#456729] px-3 text-center">
+          <span class="text-2xl font-extrabold">${initials}</span>
+          <span class="text-[11px] font-medium text-[#4f643e] mt-1">${escapeHtml(fallbackLabel)}</span>
         </div>
       `;
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => {
-        box.innerHTML = "";
-      }, 2600);
     }
 
-    function escapeHTML(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+    function findSku(category, subCategory, itemName) {
+      const s = state.selection;
+      const norm = v => String(v || '').trim().toLowerCase();
+      return state.catalog.find(r =>
+        norm(r.animal) === norm(s.animal) &&
+        norm(r.tail_type || 'None') === norm(s.tail_type || 'None') &&
+        norm(r.breed || 'None') === norm(s.breed || 'None') &&
+        norm(r.gender) === norm(s.gender) &&
+        norm(r.category) === norm(category) &&
+        (!subCategory || norm(r.sub_category) === norm(subCategory)) &&
+        (!itemName || norm(r.item_name) === norm(itemName))
+      );
     }
 
-    function resetFlow() {
-      state = {
+    function getCurrentStep() {
+      const s = state.selection;
+      if (!s.animal) return 'ANIMAL';
+      if (s.animal === 'Sheep') {
+        if (!s.tail_type || s.tail_type === 'None') return 'TAIL_TYPE';
+        if (s.tail_type === 'Long tail' && (!s.breed || s.breed === 'None')) return 'BREED';
+      }
+      if (!s.gender) return 'GENDER';
+      if (!s.category) return 'CATEGORY';
+      if (s.category === 'Livestock') {
+        if (!s.colour) return 'COLOUR';
+        return 'CHECKOUT';
+      }
+      if (!s.sub_category) return 'SUB_CATEGORY';
+      if (!s.item) return 'ITEM';
+      return 'CHECKOUT';
+    }
+
+    function resetSelection() {
+      state.steps = [];
+      state.selection = {
         animal: null,
-        tail: null,
-        breed: null,
+        tail_type: 'None',
+        breed: 'None',
         gender: null,
-        choiceType: null,
-        meatKind: null,
-        cuttingSize: "Biryani cut",
-        organ: "Boti",
-        colour: "Any colour",
-        weightKg: 10,
-        quantity: 1,
+        category: null,
+        sub_category: null,
+        item: null,
+        colour: null,
+        amount: 1
       };
-      document.getElementById("confirmation-card").classList.add("hidden");
-      document.getElementById("step-container").classList.remove("hidden");
-      renderStep();
+      state.orderConfirmation = null;
+      state.errorMessage = '';
+      render();
     }
 
     function goBack() {
-      document.getElementById("confirmation-card").classList.add("hidden");
-      document.getElementById("step-container").classList.remove("hidden");
-
-      if (state.meatKind) {
-        state.meatKind = null;
-      } else if (state.choiceType) {
-        state.choiceType = null;
-      } else if (state.gender) {
-        state.gender = null;
-      } else if (state.breed) {
-        state.breed = null;
-      } else if (state.tail) {
-        state.tail = null;
-      } else if (state.animal) {
-        state.animal = null;
+      if (!state.steps.length) return;
+      const prev = state.steps.pop();
+      const s = state.selection;
+      if (prev === 'animal') s.animal = null;
+      if (prev === 'tail_type') s.tail_type = 'None';
+      if (prev === 'breed') s.breed = 'None';
+      if (prev === 'gender') s.gender = null;
+      if (prev === 'category') {
+        s.category = null;
+        s.sub_category = null;
+        s.item = null;
+        s.colour = null;
       }
-      renderStep();
+      if (prev === 'sub_category') {
+        s.sub_category = null;
+        s.item = null;
+      }
+      if (prev === 'item') s.item = null;
+      if (prev === 'colour') s.colour = null;
+      state.orderConfirmation = null;
+      state.errorMessage = '';
+      render();
     }
 
-    // Step setters
+    function renderBreadcrumbs() {
+      const s = state.selection;
+      const parts = [
+        s.animal === 'Goat' ? 'Goat (bakra)' : (s.animal === 'Sheep' ? 'sheep( potla)' : null),
+        s.tail_type && s.tail_type !== 'None' ? s.tail_type : null,
+        s.breed && s.breed !== 'None' ? s.breed : null,
+        s.gender,
+        s.category,
+        s.sub_category,
+        s.item ? s.item.item_name : null,
+        s.colour ? `${s.colour.colour_name} (+₹${s.colour.extra_price_per_kg}/kg)` : null
+      ].filter(Boolean);
+
+      document.getElementById('pathBreadcrumbs').innerHTML = parts.length
+        ? parts.map(p => `<span class="px-2.5 py-1 rounded-full bg-[#dcebc8] text-[#263817]">${escapeHtml(p)}</span>`).join('<span class="text-[#5d8639]">›</span>')
+        : `<span class="px-2.5 py-1 rounded-full bg-[#dcebc8] text-[#263817]">Choose Goat (bakra) or sheep( potla)</span>`;
+
+      document.getElementById('btnBack').classList.toggle('hidden', state.steps.length === 0);
+    }
+
+    function render() {
+      renderBreadcrumbs();
+      const stage = document.getElementById('flowStage');
+      const step = getCurrentStep();
+      const s = state.selection;
+
+      if (step === 'ANIMAL') {
+        stage.innerHTML = `
+          <h2 class="text-xl sm:text-2xl font-extrabold text-[#263817] mb-4">Choose Animal</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <button type="button" onclick="pickAnimal('Goat')" class="card-option rounded-2xl overflow-hidden text-left cursor-pointer">
+              ${renderMediaCard('goat', 'Goat (bakra)')}
+              <div class="p-4">
+                <div class="text-lg font-bold text-[#263817]">Goat (bakra)</div>
+                <div class="text-xs text-[#4f643e] mt-1">Male & Female • Meat & Livestock</div>
+              </div>
+            </button>
+            <button type="button" onclick="pickAnimal('Sheep')" class="card-option rounded-2xl overflow-hidden text-left cursor-pointer">
+              ${renderMediaCard('sheep', 'sheep( potla)')}
+              <div class="p-4">
+                <div class="text-lg font-bold text-[#263817]">sheep( potla)</div>
+                <div class="text-xs text-[#4f643e] mt-1">Short tail & Long tail (Malwa, Dumba)</div>
+              </div>
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      if (step === 'TAIL_TYPE') {
+        stage.innerHTML = `
+          <h2 class="text-xl sm:text-2xl font-extrabold text-[#263817] mb-4">Select Sheep Tail Type</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <button type="button" onclick="pickTail('Short tail')" class="card-option rounded-2xl overflow-hidden text-left cursor-pointer">
+              ${renderMediaCard('short_tail', 'Short tail')}
+              <div class="p-4">
+                <div class="text-lg font-bold text-[#263817]">Short tail</div>
+                <div class="text-xs text-[#4f643e] mt-1">Continue to Male or Female</div>
+              </div>
+            </button>
+            <button type="button" onclick="pickTail('Long tail')" class="card-option rounded-2xl overflow-hidden text-left cursor-pointer">
+              ${renderMediaCard('long_tail', 'Long tail')}
+              <div class="p-4">
+                <div class="text-lg font-bold text-[#263817]">Long tail</div>
+                <div class="text-xs text-[#4f643e] mt-1">Choose Malwa or Dumba next</div>
+              </div>
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      if (step === 'BREED') {
+        stage.innerHTML = `
+          <h2 class="text-xl sm:text-2xl font-extrabold text-[#263817] mb-4">Select Long Tail Breed</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <button type="button" onclick="pickBreed('Malwa')" class="card-option rounded-2xl overflow-hidden text-left cursor-pointer">
+              ${renderMediaCard('malwa', 'Malwa')}
+              <div class="p-4">
+                <div class="text-lg font-bold text-[#263817]">Malwa</div>
+                <div class="text-xs text-[#4f643e] mt-1">Long tail sheep</div>
+              </div>
+            </button>
+            <button type="button" onclick="pickBreed('Dumba')" class="card-option rounded-2xl overflow-hidden text-left cursor-pointer">
+              ${renderMediaCard('dumba', 'Dumba')}
+              <div class="p-4">
+                <div class="text-lg font-bold text-[#263817]">Dumba</div>
+                <div class="text-xs text-[#4f643e] mt-1">Long tail sheep</div>
+              </div>
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      if (step === 'GENDER') {
+        stage.innerHTML = `
+          <h2 class="text-xl sm:text-2xl font-extrabold text-[#263817] mb-4">Select Gender</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <button type="button" onclick="pickGender('Male')" class="card-option rounded-2xl overflow-hidden text-left cursor-pointer">
+              ${renderMediaCard('male', 'Male')}
+              <div class="p-4">
+                <div class="text-lg font-bold text-[#263817]">Male</div>
+              </div>
+            </button>
+            <button type="button" onclick="pickGender('Female')" class="card-option rounded-2xl overflow-hidden text-left cursor-pointer">
+              ${renderMediaCard('female', 'Female')}
+              <div class="p-4">
+                <div class="text-lg font-bold text-[#263817]">Female</div>
+              </div>
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      if (step === 'CATEGORY') {
+        const liveSku = findSku('Livestock', 'Live Weight', 'Live Animal');
+        const liveRate = liveSku ? Number(liveSku.price) : 450;
+        stage.innerHTML = `
+          <h2 class="text-xl sm:text-2xl font-extrabold text-[#263817] mb-4">Meat or Livestock</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <button type="button" onclick="pickCategory('Meat')" class="card-option rounded-2xl overflow-hidden text-left cursor-pointer">
+              ${renderMediaCard('meat', 'Meat')}
+              <div class="p-4">
+                <div class="text-lg font-bold text-[#263817]">Meat</div>
+                <div class="text-xs text-[#4f643e] mt-1">Mutton cuts & Organs</div>
+              </div>
+            </button>
+            <button type="button" onclick="pickCategory('Livestock')" class="card-option rounded-2xl overflow-hidden text-left cursor-pointer">
+              ${renderMediaCard('livestock', 'Livestock')}
+              <div class="p-4">
+                <div class="text-lg font-bold text-[#263817]">Livestock</div>
+                <div class="text-sm font-extrabold text-[#456729] mt-1">₹${liveRate} / kg (Live weight)</div>
+                <div class="text-xs text-[#4f643e] mt-0.5">Colour rate added at end</div>
+              </div>
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      if (step === 'SUB_CATEGORY') {
+        stage.innerHTML = `
+          <h2 class="text-xl sm:text-2xl font-extrabold text-[#263817] mb-4">Select Mutton or Organs</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <button type="button" onclick="pickSubCategory('Mutton')" class="card-option rounded-2xl overflow-hidden text-left cursor-pointer">
+              ${renderMediaCard('mutton', 'Mutton')}
+              <div class="p-4">
+                <div class="text-lg font-bold text-[#263817]">Mutton</div>
+                <div class="text-xs text-[#4f643e] mt-1">Biryani cut, Curry cut, Boneless, Kheema</div>
+              </div>
+            </button>
+            <button type="button" onclick="pickSubCategory('Organs')" class="card-option rounded-2xl overflow-hidden text-left cursor-pointer">
+              ${renderMediaCard('organs', 'Organs')}
+              <div class="p-4">
+                <div class="text-lg font-bold text-[#263817]">Organs</div>
+                <div class="text-xs text-[#4f643e] mt-1">Boti, Paya (4 pieces), Head with paya, Set (boti, paya, head)</div>
+              </div>
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      if (step === 'ITEM') {
+        const items = state.catalog.filter(r =>
+          r.animal === s.animal &&
+          (r.tail_type || 'None') === (s.tail_type || 'None') &&
+          (r.breed || 'None') === (s.breed || 'None') &&
+          r.gender === s.gender &&
+          r.category === 'Meat' &&
+          r.sub_category === s.sub_category
+        );
+
+        const mediaMap = {
+          'Biryani cut': 'biryani_cut',
+          'Curry cut': 'curry_cut',
+          'Boneless': 'boneless',
+          'Kheema': 'kheema',
+          'Boti': 'boti',
+          'Paya (4 pieces)': 'paya',
+          'Head with paya': 'head_with_paya',
+          'Set (boti, paya, head)': 'organ_set'
+        };
+
+        const title = s.sub_category === 'Mutton' ? 'Choose Cutting Size' : 'Choose Organs';
+
+        stage.innerHTML = `
+          <h2 class="text-xl sm:text-2xl font-extrabold text-[#263817] mb-4">${title}</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            ${items.map(it => {
+              const mKey = mediaMap[it.item_name] || 'meat';
+              const unitSuffix = it.unit === 'per_kg' ? '/ kg' : '/ set';
+              return `
+                <button type="button" onclick='pickItem(${JSON.stringify(it)})' class="card-option rounded-2xl overflow-hidden text-left cursor-pointer">
+                  ${renderMediaCard(mKey, it.item_name)}
+                  <div class="p-4">
+                    <div class="text-base font-bold text-[#263817]">${escapeHtml(it.item_name)}</div>
+                    <div class="text-sm font-extrabold text-[#456729] mt-1">₹${Number(it.price)} ${unitSuffix}</div>
+                  </div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+        return;
+      }
+
+      if (step === 'COLOUR') {
+        const liveSku = findSku('Livestock', 'Live Weight', 'Live Animal');
+        const basePerKg = liveSku ? Number(liveSku.price) : 450;
+        const colourMediaKey = {
+          'COL-ANY': 'colour_col_any',
+          'COL-WHT': 'colour_col_wht',
+          'COL-BLK': 'colour_col_blk',
+          'COL-BRN': 'colour_col_brn'
+        };
+
+        stage.innerHTML = `
+          <h2 class="text-xl sm:text-2xl font-extrabold text-[#263817] mb-1">Colour Preference</h2>
+          <p class="text-sm text-[#4f643e] mb-4">Per-kg colour price is added at the end.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            ${state.colours.map(col => {
+              const extra = Number(col.extra_price_per_kg) || 0;
+              const mKey = colourMediaKey[col.colour_id] || 'livestock';
+              return `
+                <button type="button" onclick='pickColour(${JSON.stringify(col)})' class="card-option rounded-2xl overflow-hidden text-left cursor-pointer">
+                  ${renderMediaCard(mKey, col.colour_name)}
+                  <div class="p-4">
+                    <div class="text-base font-bold text-[#263817]">${escapeHtml(col.colour_name)}</div>
+                    <div class="text-xs font-extrabold text-[#456729] mt-1">+₹${extra} / kg (₹${basePerKg + extra} / kg)</div>
+                  </div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+        return;
+      }
+
+      // CHECKOUT SUMMARY
+      const isLivestock = s.category === 'Livestock';
+      const skuObj = isLivestock ? findSku('Livestock', 'Live Weight', 'Live Animal') : s.item;
+      const baseUnitPrice = skuObj ? Number(skuObj.price) : 0;
+      const colourExtra = isLivestock && s.colour ? Number(s.colour.extra_price_per_kg) : 0;
+      const isPerKg = isLivestock || (skuObj && skuObj.unit === 'per_kg');
+      const amount = Math.max(0.5, Number(s.amount) || 1);
+      const unitRate = isPerKg ? (baseUnitPrice + colourExtra) : baseUnitPrice;
+      const totalPrice = unitRate * amount;
+
+      stage.innerHTML = `
+        <h2 class="text-xl sm:text-2xl font-extrabold text-[#263817] mb-4">Order Summary</h2>
+
+        <div class="bg-[#f7fbf2] border border-[#b6d194] rounded-2xl p-4 sm:p-5 space-y-2.5 text-sm mb-6">
+          <div class="flex justify-between gap-3">
+            <span class="text-[#4f643e]">Animal & Branch</span>
+            <span class="font-bold text-[#263817] text-right">${escapeHtml(s.animal)}${s.tail_type !== 'None' ? ' • ' + escapeHtml(s.tail_type) : ''}${s.breed !== 'None' ? ' • ' + escapeHtml(s.breed) : ''} • ${escapeHtml(s.gender)}</span>
+          </div>
+          <div class="flex justify-between gap-3">
+            <span class="text-[#4f643e]">Selected Item</span>
+            <span class="font-bold text-[#263817] text-right">${escapeHtml(skuObj ? skuObj.item_name : '')} (${escapeHtml(s.sub_category)})</span>
+          </div>
+          <div class="flex justify-between gap-3">
+            <span class="text-[#4f643e]">Base Price</span>
+            <span class="font-bold text-[#263817]">₹${baseUnitPrice} ${isPerKg ? '/ kg' : '/ set'}</span>
+          </div>
+          ${isLivestock ? `
+            <div class="flex justify-between gap-3">
+              <span class="text-[#4f643e]">Colour (${escapeHtml(s.colour ? s.colour.colour_name : 'Any colour')})</span>
+              <span class="font-bold text-[#456729]">+₹${colourExtra} / kg added at end</span>
+            </div>
+          ` : ''}
+          <div class="pt-3 border-t border-[#b6d196] flex justify-between items-center text-base sm:text-lg">
+            <span class="font-extrabold text-[#263817]">Total Price</span>
+            <span class="font-extrabold text-[#456729]">₹${totalPrice.toLocaleString('en-IN')}</span>
+          </div>
+        </div>
+
+        <form onsubmit="submitCustomerOrder(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div>
+            <label for="custName" class="block text-xs font-bold text-[#263817] mb-1">Customer Name</label>
+            <input id="custName" type="text" required placeholder="Full name" class="w-full rounded-xl border border-[#b6d196] px-3 py-2 text-sm focus:outline-none focus:border-[#456729]" />
+          </div>
+          <div>
+            <label for="custPhone" class="block text-xs font-bold text-[#263817] mb-1">Phone Number</label>
+            <input id="custPhone" type="tel" required placeholder="10-digit mobile number" class="w-full rounded-xl border border-[#b6d196] px-3 py-2 text-sm focus:outline-none focus:border-[#456729]" />
+          </div>
+          <div>
+            <label for="custAmount" class="block text-xs font-bold text-[#263817] mb-1">${isPerKg ? 'Weight (kg)' : 'Quantity (sets)'}</label>
+            <input id="custAmount" type="number" step="${isPerKg ? '0.5' : '1'}" min="${isPerKg ? '0.5' : '1'}" value="${amount}" onchange="changeAmount(this.value)" class="w-full rounded-xl border border-[#b6d196] px-3 py-2 text-sm font-semibold focus:outline-none focus:border-[#456729]" />
+          </div>
+          <div>
+            <label for="custAddress" class="block text-xs font-bold text-[#263817] mb-1">Delivery Address</label>
+            <input id="custAddress" type="text" required placeholder="House / Street / Area" class="w-full rounded-xl border border-[#b6d196] px-3 py-2 text-sm focus:outline-none focus:border-[#456729]" />
+          </div>
+          <div class="sm:col-span-2 lg:col-span-4 pt-1">
+            <button
+              type="submit"
+              ${state.submitting ? 'disabled' : ''}
+              class="w-full py-3 rounded-xl bg-[#456729] hover:bg-[#263817] disabled:opacity-60 text-white font-extrabold text-sm sm:text-base transition cursor-pointer"
+            >
+              ${state.submitting ? 'Submitting Order...' : 'Place Order'}
+            </button>
+          </div>
+        </form>
+
+        ${state.errorMessage ? `
+          <div class="mt-4 rounded-xl bg-red-50 border border-red-300 text-red-800 px-4 py-3 text-sm font-semibold">
+            ${escapeHtml(state.errorMessage)}
+          </div>
+        ` : ''}
+
+        ${state.orderConfirmation ? `
+          <div class="mt-4 rounded-xl bg-[#dcebc8] border border-[#456729] text-[#263817] px-4 py-3 text-sm font-semibold">
+            Order confirmed! Order ID: <span class="font-extrabold">${escapeHtml(state.orderConfirmation.order_id)}</span>
+          </div>
+        ` : ''}
+      `;
+    }
+
     function pickAnimal(animal) {
-      state.animal = animal;
-      state.tail = null;
-      state.breed = null;
-      state.gender = null;
-      state.choiceType = null;
-      state.meatKind = null;
-      renderStep();
+      state.steps.push('animal');
+      state.selection.animal = animal;
+      state.selection.tail_type = 'None';
+      state.selection.breed = 'None';
+      state.selection.gender = null;
+      state.selection.category = null;
+      state.selection.sub_category = null;
+      state.selection.item = null;
+      state.selection.colour = null;
+      render();
     }
 
-    function pickTail(tail) {
-      state.tail = tail;
-      state.breed = null;
-      state.gender = null;
-      state.choiceType = null;
-      state.meatKind = null;
-      renderStep();
+    function pickTail(tailType) {
+      state.steps.push('tail_type');
+      state.selection.tail_type = tailType;
+      state.selection.breed = 'None';
+      render();
     }
 
     function pickBreed(breed) {
-      state.breed = breed;
-      state.gender = null;
-      state.choiceType = null;
-      state.meatKind = null;
-      renderStep();
+      state.steps.push('breed');
+      state.selection.breed = breed;
+      render();
     }
 
     function pickGender(gender) {
-      state.gender = gender;
-      state.choiceType = null;
-      state.meatKind = null;
-      renderStep();
+      state.steps.push('gender');
+      state.selection.gender = gender;
+      render();
     }
 
-    function pickChoiceType(choiceType) {
-      state.choiceType = choiceType;
-      state.meatKind = null;
-      state.weightKg = choiceType === "livestock" ? 15 : 2;
-      state.quantity = 1;
-      renderStep();
-    }
-
-    function pickMeatKind(meatKind) {
-      state.meatKind = meatKind;
-      renderStep();
-    }
-
-    function pickCuttingSize(size) {
-      state.cuttingSize = size;
-      renderStep();
-    }
-
-    function pickOrgan(organ) {
-      state.organ = organ;
-      renderStep();
-    }
-
-    function pickColour(colour) {
-      state.colour = colour;
-      renderStep();
-    }
-
-    function adjustWeight(delta) {
-      const next = Math.max(0.5, Math.round((Number(state.weightKg || 1) + delta) * 10) / 10);
-      state.weightKg = next;
-      renderStep();
-    }
-
-    function setWeightDirect(val) {
-      const parsed = parseFloat(val);
-      if (!Number.isNaN(parsed) && parsed > 0) {
-        state.weightKg = Math.round(parsed * 10) / 10;
+    function pickCategory(category) {
+      state.steps.push('category');
+      state.selection.category = category;
+      if (category === 'Livestock') {
+        state.selection.sub_category = 'Live Weight';
+        state.selection.item = findSku('Livestock', 'Live Weight', 'Live Animal');
       }
+      render();
     }
 
-    function adjustQty(delta) {
-      state.quantity = Math.max(1, (parseInt(state.quantity, 10) || 1) + delta);
-      renderStep();
+    function pickSubCategory(subCat) {
+      state.steps.push('sub_category');
+      state.selection.sub_category = subCat;
+      render();
     }
 
-    function getPathParts() {
-      const list = [];
-      if (state.animal) list.push(state.animal === "goat" ? "Goat (bakra)" : "Sheep (potla)");
-      if (state.tail) list.push(state.tail === "short" ? "Short tail" : "Long tail");
-      if (state.breed) list.push(state.breed === "malwa" ? "Malwa" : "Dumba");
-      if (state.gender) list.push(state.gender === "male" ? "Male" : "Female");
-      if (state.choiceType) list.push(state.choiceType === "livestock" ? "Livestock" : "Meat");
-      if (state.meatKind) list.push(state.meatKind === "mutton" ? "Mutton" : "Organs");
-      return list;
+    function pickItem(itemObj) {
+      state.steps.push('item');
+      state.selection.item = itemObj;
+      render();
     }
 
-    function getArtwork(name) {
-      const art = {
-        goat: `
-          <svg viewBox="0 0 120 76" class="w-24 h-16 mx-auto" fill="none">
-            <ellipse cx="60" cy="44" rx="25" ry="15" fill="#e7f1df" stroke="#435624" stroke-width="2.4"/>
-            <path d="M80 35l10-5 5 7-7 6" fill="#e7f1df" stroke="#435624" stroke-width="2.4" stroke-linejoin="round"/>
-            <path d="M82 30c-2-9 4-14 8-14M86 31c1-8 6-12 10-11" stroke="#263113" stroke-width="2.2" stroke-linecap="round"/>
-            <path d="M44 58v12M52 59v11M72 59v11M79 58v12" stroke="#435624" stroke-width="2.4" stroke-linecap="round"/>
-            <circle cx="88" cy="36" r="1.7" fill="#263113"/>
-          </svg>`,
-        sheep: `
-          <svg viewBox="0 0 120 76" class="w-24 h-16 mx-auto" fill="none">
-            <circle cx="51" cy="43" r="12" fill="#f5f9f2" stroke="#435624" stroke-width="2.2"/>
-            <circle cx="62" cy="40" r="13" fill="#ffffff" stroke="#435624" stroke-width="2.2"/>
-            <circle cx="73" cy="44" r="11" fill="#f5f9f2" stroke="#435624" stroke-width="2.2"/>
-            <ellipse cx="89" cy="41" rx="8.5" ry="6" fill="#cfe3c0" stroke="#435624" stroke-width="2.2"/>
-            <path d="M46 56v14M56 57v13M70 57v13M78 56v14" stroke="#435624" stroke-width="2.4" stroke-linecap="round"/>
-            <circle cx="92" cy="40" r="1.6" fill="#263113"/>
-          </svg>`,
-        short_tail: `
-          <svg viewBox="0 0 120 76" class="w-24 h-16 mx-auto" fill="none">
-            <ellipse cx="63" cy="43" rx="22" ry="14" fill="#e7f1df" stroke="#435624" stroke-width="2.2"/>
-            <path d="M41 41c-4 0-5 2-4 5" stroke="#263113" stroke-width="3.2" stroke-linecap="round"/>
-            <ellipse cx="86" cy="39" rx="8" ry="5.5" fill="#e7f1df" stroke="#435624" stroke-width="2.2"/>
-            <path d="M48 57v13M57 58v12M70 58v12M78 57v13" stroke="#435624" stroke-width="2.4" stroke-linecap="round"/>
-          </svg>`,
-        long_tail: `
-          <svg viewBox="0 0 120 76" class="w-24 h-16 mx-auto" fill="none">
-            <ellipse cx="63" cy="42" rx="21" ry="14" fill="#e7f1df" stroke="#435624" stroke-width="2.2"/>
-            <path d="M42 42c-7 2-8 12-4 17" stroke="#263113" stroke-width="4" stroke-linecap="round"/>
-            <ellipse cx="85" cy="38" rx="8" ry="5.5" fill="#e7f1df" stroke="#435624" stroke-width="2.2"/>
-            <path d="M49 56v14M58 57v13M70 57v13M78 56v14" stroke="#435624" stroke-width="2.4" stroke-linecap="round"/>
-          </svg>`,
-        malwa: `
-          <svg viewBox="0 0 120 76" class="w-24 h-16 mx-auto" fill="none">
-            <ellipse cx="61" cy="43" rx="23" ry="14" fill="#f5f9f2" stroke="#435624" stroke-width="2.2"/>
-            <path d="M38 43c-6 2-6 11-3 15" stroke="#435624" stroke-width="3.6" stroke-linecap="round"/>
-            <ellipse cx="86" cy="38" rx="8" ry="5.5" fill="#cfe3c0" stroke="#435624" stroke-width="2.2"/>
-            <path d="M47 57v13M56 58v12M70 58v12M78 57v13" stroke="#435624" stroke-width="2.4" stroke-linecap="round"/>
-          </svg>`,
-        dumba: `
-          <svg viewBox="0 0 120 76" class="w-24 h-16 mx-auto" fill="none">
-            <ellipse cx="62" cy="42" rx="21" ry="14" fill="#ffffff" stroke="#435624" stroke-width="2.2"/>
-            <ellipse cx="37" cy="48" rx="6.5" ry="9" fill="#cfe3c0" stroke="#435624" stroke-width="2.2"/>
-            <ellipse cx="85" cy="38" rx="8" ry="5.5" fill="#ffffff" stroke="#435624" stroke-width="2.2"/>
-            <path d="M49 56v14M58 57v13M70 57v13M78 56v14" stroke="#435624" stroke-width="2.4" stroke-linecap="round"/>
-          </svg>`,
-        male: `
-          <svg viewBox="0 0 120 76" class="w-24 h-16 mx-auto" fill="none">
-            <circle cx="54" cy="42" r="16" fill="#e7f1df" stroke="#435624" stroke-width="3"/>
-            <path d="M66 30l15-15M71 15h10v10" stroke="#435624" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-            <text x="54" y="47" text-anchor="middle" fill="#263113" font-size="13" font-weight="800">M</text>
-          </svg>`,
-        female: `
-          <svg viewBox="0 0 120 76" class="w-24 h-16 mx-auto" fill="none">
-            <circle cx="60" cy="33" r="15" fill="#e7f1df" stroke="#435624" stroke-width="3"/>
-            <path d="M60 48v18M52 59h16" stroke="#435624" stroke-width="3" stroke-linecap="round"/>
-            <text x="60" y="38" text-anchor="middle" fill="#263113" font-size="13" font-weight="800">F</text>
-          </svg>`,
-        meat: `
-          <svg viewBox="0 0 120 76" class="w-24 h-16 mx-auto" fill="none">
-            <path d="M31 44c0-13 13-21 29-21 15 0 25 7 25 18 0 12-11 19-25 19H44c-8 0-13-6-13-16z" fill="#e7f1df" stroke="#435624" stroke-width="2.4"/>
-            <ellipse cx="69" cy="41" rx="7" ry="6" fill="#ffffff" stroke="#435624" stroke-width="2"/>
-            <circle cx="69" cy="41" r="2.5" fill="#556b2f"/>
-          </svg>`,
-        livestock: `
-          <svg viewBox="0 0 120 76" class="w-24 h-16 mx-auto" fill="none">
-            <rect x="24" y="18" width="72" height="42" rx="11" fill="#e7f1df" stroke="#435624" stroke-width="2.2"/>
-            <path d="M38 48c3-12 12-17 22-17s19 5 22 17" stroke="#263113" stroke-width="2.4" stroke-linecap="round"/>
-            <circle cx="60" cy="32" r="4.5" fill="#556b2f"/>
-          </svg>`,
-        mutton: `
-          <svg viewBox="0 0 120 76" class="w-24 h-16 mx-auto" fill="none">
-            <rect x="27" y="22" width="28" height="19" rx="6" fill="#e7f1df" stroke="#435624" stroke-width="2.2"/>
-            <rect x="61" y="22" width="30" height="19" rx="6" fill="#e7f1df" stroke="#435624" stroke-width="2.2"/>
-            <rect x="43" y="46" width="34" height="16" rx="6" fill="#cfe3c0" stroke="#435624" stroke-width="2.2"/>
-          </svg>`,
-        organs: `
-          <svg viewBox="0 0 120 76" class="w-24 h-16 mx-auto" fill="none">
-            <circle cx="44" cy="40" r="13" fill="#e7f1df" stroke="#435624" stroke-width="2.2"/>
-            <path d="M64 31c7-3 16 2 16 10s-9 14-16 10c-3-2-3-18 0-20z" fill="#cfe3c0" stroke="#435624" stroke-width="2.2"/>
-          </svg>`,
-        boti: `
-          <svg viewBox="0 0 120 76" class="w-24 h-16 mx-auto" fill="none">
-            <circle cx="42" cy="35" r="9" fill="#e7f1df" stroke="#435624" stroke-width="2"/>
-            <circle cx="63" cy="33" r="10" fill="#ffffff" stroke="#435624" stroke-width="2"/>
-            <circle cx="80" cy="41" r="8" fill="#e7f1df" stroke="#435624" stroke-width="2"/>
-            <circle cx="54" cy="49" r="8" fill="#cfe3c0" stroke="#435624" stroke-width="2"/>
-          </svg>`,
-        paya: `
-          <svg viewBox="0 0 120 76" class="w-24 h-16 mx-auto" fill="none">
-            <path d="M32 20v25c0 5 4 9 8 9M51 20v25c0 5 4 9 8 9M70 20v25c0 5 4 9 8 9M89 20v25c0 5 4 9 8 9" stroke="#435624" stroke-width="4" stroke-linecap="round"/>
-          </svg>`,
-        head_paya: `
-          <svg viewBox="0 0 120 76" class="w-24 h-16 mx-auto" fill="none">
-            <ellipse cx="48" cy="39" rx="16" ry="12" fill="#e7f1df" stroke="#435624" stroke-width="2.2"/>
-            <path d="M41 27c-3-6 2-10 5-9M55 27c3-6 8-8 10-6" stroke="#263113" stroke-width="2.2" stroke-linecap="round"/>
-            <path d="M77 25v23c0 4 3 7 7 7M90 25v23c0 4 3 7 7 7" stroke="#435624" stroke-width="3.2" stroke-linecap="round"/>
-          </svg>`,
-        organ_set: `
-          <svg viewBox="0 0 120 76" class="w-24 h-16 mx-auto" fill="none">
-            <rect x="22" y="18" width="76" height="42" rx="10" fill="#f5f9f2" stroke="#435624" stroke-width="2"/>
-            <circle cx="40" cy="39" r="7.5" fill="#cfe3c0" stroke="#435624" stroke-width="1.8"/>
-            <ellipse cx="60" cy="39" rx="9" ry="7" fill="#e7f1df" stroke="#435624" stroke-width="1.8"/>
-            <path d="M78 28v22M87 28v22" stroke="#435624" stroke-width="2.8" stroke-linecap="round"/>
-          </svg>`,
-      };
-      return art[name] || art.meat;
+    function pickColour(colourObj) {
+      state.steps.push('colour');
+      state.selection.colour = colourObj;
+      render();
     }
 
-    function pictureCard({ onClick, svg, title, subtitle = "", selected = false }) {
-      const activeCls = selected
-        ? "border-olive-700 bg-pista-100 ring-2 ring-olive-600/30"
-        : "border-pista-200 bg-pista-50/60 hover:bg-pista-100/70";
-      return `
-        <button
-          type="button"
-          onclick="${onClick}"
-          class="option-card w-full rounded-2xl border p-4 text-center flex flex-col items-center gap-2.5 focus:outline-none focus:ring-2 focus:ring-olive-600 ${activeCls}"
-        >
-          <div class="w-full py-1.5 rounded-xl bg-white border border-pista-200/80">
-            ${getArtwork(svg)}
-          </div>
-          <div>
-            <p class="font-bold text-base text-olive-900">${escapeHTML(title)}</p>
-            ${subtitle ? `<p class="text-xs text-olive-700 mt-0.5">${escapeHTML(subtitle)}</p>` : ""}
-          </div>
-        </button>
-      `;
+    function changeAmount(val) {
+      const n = Number(val);
+      state.selection.amount = n > 0 ? n : 1;
+      render();
     }
 
-    function renderStep() {
-      const navBar = document.getElementById("nav-bar");
-      const trailEl = document.getElementById("selection-trail");
-      const container = document.getElementById("step-container");
+    async function submitCustomerOrder(ev) {
+      ev.preventDefault();
+      if (state.submitting) return;
+      state.submitting = true;
+      state.errorMessage = '';
+      state.orderConfirmation = null;
+      render();
 
-      const path = getPathParts();
-      if (path.length > 0) {
-        navBar.classList.remove("hidden");
-        trailEl.textContent = path.join(" › ");
-      } else {
-        navBar.classList.add("hidden");
-        trailEl.textContent = "";
-      }
+      const s = state.selection;
+      const isLivestock = s.category === 'Livestock';
+      const skuObj = isLivestock ? findSku('Livestock', 'Live Weight', 'Live Animal') : s.item;
+      const baseUnitPrice = skuObj ? Number(skuObj.price) : 0;
+      const colourExtra = isLivestock && s.colour ? Number(s.colour.extra_price_per_kg) : 0;
+      const isPerKg = isLivestock || (skuObj && skuObj.unit === 'per_kg');
+      const amount = Math.max(0.5, Number(s.amount) || 1);
+      const totalPrice = (isPerKg ? (baseUnitPrice + colourExtra) : baseUnitPrice) * amount;
 
-      // 1. Animal selection: Goat (bakra) or Sheep (potla)
-      if (!state.animal) {
-        container.innerHTML = `
-          <div class="space-y-4">
-            <h2 class="text-lg sm:text-xl font-bold text-olive-900">Choose an animal</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              ${pictureCard({
-                onClick: "pickAnimal('goat')",
-                svg: "goat",
-                title: "Goat (bakra)",
-                subtitle: "Male or Female",
-              })}
-              ${pictureCard({
-                onClick: "pickAnimal('sheep')",
-                svg: "sheep",
-                title: "Sheep (potla)",
-                subtitle: "Short tail or Long tail",
-              })}
-            </div>
-          </div>
-        `;
-        return;
-      }
-
-      // 2. Goat branch -> Male or Female
-      if (state.animal === "goat" && !state.gender) {
-        container.innerHTML = `
-          <div class="space-y-4">
-            <h2 class="text-lg sm:text-xl font-bold text-olive-900">Goat (bakra) — Select gender</h2>
-            <div class="grid grid-cols-2 gap-3.5">
-              ${pictureCard({ onClick: "pickGender('male')", svg: "male", title: "Male" })}
-              ${pictureCard({ onClick: "pickGender('female')", svg: "female", title: "Female" })}
-            </div>
-          </div>
-        `;
-        return;
-      }
-
-      // 3. Sheep branch -> Short tail or Long tail
-      if (state.animal === "sheep" && !state.tail) {
-        container.innerHTML = `
-          <div class="space-y-4">
-            <h2 class="text-lg sm:text-xl font-bold text-olive-900">Sheep (potla) — Tail type</h2>
-            <div class="grid grid-cols-2 gap-3.5">
-              ${pictureCard({ onClick: "pickTail('short')", svg: "short_tail", title: "Short tail" })}
-              ${pictureCard({ onClick: "pickTail('long')", svg: "long_tail", title: "Long tail" })}
-            </div>
-          </div>
-        `;
-        return;
-      }
-
-      // 4a. Sheep -> Short tail -> Male or Female
-      if (state.animal === "sheep" && state.tail === "short" && !state.gender) {
-        container.innerHTML = `
-          <div class="space-y-4">
-            <h2 class="text-lg sm:text-xl font-bold text-olive-900">Short tail — Select gender</h2>
-            <div class="grid grid-cols-2 gap-3.5">
-              ${pictureCard({ onClick: "pickGender('male')", svg: "male", title: "Male" })}
-              ${pictureCard({ onClick: "pickGender('female')", svg: "female", title: "Female" })}
-            </div>
-          </div>
-        `;
-        return;
-      }
-
-      // 4b. Sheep -> Long tail -> Malwa or Dumba
-      if (state.animal === "sheep" && state.tail === "long" && !state.breed) {
-        container.innerHTML = `
-          <div class="space-y-4">
-            <h2 class="text-lg sm:text-xl font-bold text-olive-900">Long tail — Select breed</h2>
-            <div class="grid grid-cols-2 gap-3.5">
-              ${pictureCard({ onClick: "pickBreed('malwa')", svg: "malwa", title: "Malwa" })}
-              ${pictureCard({ onClick: "pickBreed('dumba')", svg: "dumba", title: "Dumba" })}
-            </div>
-          </div>
-        `;
-        return;
-      }
-
-      // 4c. Sheep -> Long tail -> (Malwa | Dumba) -> Male or Female
-      if (state.animal === "sheep" && state.tail === "long" && state.breed && !state.gender) {
-        const breedTitle = state.breed === "malwa" ? "Malwa" : "Dumba";
-        container.innerHTML = `
-          <div class="space-y-4">
-            <h2 class="text-lg sm:text-xl font-bold text-olive-900">${breedTitle} — Select gender</h2>
-            <div class="grid grid-cols-2 gap-3.5">
-              ${pictureCard({ onClick: "pickGender('male')", svg: "male", title: "Male" })}
-              ${pictureCard({ onClick: "pickGender('female')", svg: "female", title: "Female" })}
-            </div>
-          </div>
-        `;
-        return;
-      }
-
-      // 5. After any Male or Female -> Meat or Livestock
-      if (!state.choiceType) {
-        container.innerHTML = `
-          <div class="space-y-4">
-            <h2 class="text-lg sm:text-xl font-bold text-olive-900">Meat or Livestock?</h2>
-            <div class="grid grid-cols-2 gap-3.5">
-              ${pictureCard({
-                onClick: "pickChoiceType('meat')",
-                svg: "meat",
-                title: "Meat",
-                subtitle: "Mutton or Organs",
-              })}
-              ${pictureCard({
-                onClick: "pickChoiceType('livestock')",
-                svg: "livestock",
-                title: "Livestock",
-                subtitle: "Colour preference & weight",
-              })}
-            </div>
-          </div>
-        `;
-        return;
-      }
-
-      // 6. Livestock -> Colour preference (Any colour, White, Black, Brown) + weight & request form
-      if (state.choiceType === "livestock") {
-        renderLivestockStep(container);
-        return;
-      }
-
-      // 7. Meat -> Mutton or Organs
-      if (state.choiceType === "meat" && !state.meatKind) {
-        container.innerHTML = `
-          <div class="space-y-4">
-            <h2 class="text-lg sm:text-xl font-bold text-olive-900">Meat — Choose option</h2>
-            <div class="grid grid-cols-2 gap-3.5">
-              ${pictureCard({
-                onClick: "pickMeatKind('mutton')",
-                svg: "mutton",
-                title: "Mutton",
-                subtitle: "Cutting sizes",
-              })}
-              ${pictureCard({
-                onClick: "pickMeatKind('organs')",
-                svg: "organs",
-                title: "Organs",
-                subtitle: "Boti, Paya & Set",
-              })}
-            </div>
-          </div>
-        `;
-        return;
-      }
-
-      // 7a. Mutton -> Cutting size (Biryani cut, Curry cut, Boneless, Kheema) + weight & request form
-      if (state.choiceType === "meat" && state.meatKind === "mutton") {
-        renderMuttonStep(container);
-        return;
-      }
-
-      // 7b. Organs -> Boti, Paya (4 pieces), Head with paya, Set (boti, paya, head) + qty & request form
-      if (state.choiceType === "meat" && state.meatKind === "organs") {
-        renderOrgansStep(container);
-      }
-    }
-
-    function getSwatchStyle(colourName) {
-      if (colourName === "Any colour") {
-        return "background: linear-gradient(135deg, #556b2f, #cfe3c0, #8c6d46, #263113);";
-      }
-      if (colourName === "White") return "background: #ffffff;";
-      if (colourName === "Black") return "background: #263113;";
-      if (colourName === "Brown") return "background: #7c5832;";
-      return "background: #e7f1df;";
-    }
-
-    function renderLivestockStep(container) {
-      const colourButtons = DEFAULT_COLOURS.map((c) => {
-        const active = state.colour === c;
-        return `
-          <button
-            type="button"
-            onclick="pickColour('${escapeHTML(c)}')"
-            class="option-card rounded-2xl border p-3.5 flex items-center gap-3 text-left ${
-              active ? "border-olive-700 bg-pista-100 ring-2 ring-olive-600/30" : "border-pista-200 bg-pista-50/50"
-            }"
-          >
-            <span class="w-6 h-6 rounded-full border border-olive-800/30 shrink-0" style="${getSwatchStyle(c)}"></span>
-            <span class="font-semibold text-sm text-olive-900">${escapeHTML(c)}</span>
-          </button>
-        `;
-      }).join("");
-
-      container.innerHTML = `
-        <div class="space-y-5">
-          <div>
-            <h2 class="text-lg sm:text-xl font-bold text-olive-900">Livestock — Colour preference</h2>
-            <p class="text-xs sm:text-sm text-olive-700">Select your preferred colour and live weight (kg)</p>
-          </div>
-
-          <div class="grid grid-cols-2 gap-2.5">
-            ${colourButtons}
-          </div>
-
-          <div class="bg-pista-50 border border-pista-200 rounded-2xl p-4 space-y-2">
-            <label for="livestock-kg" class="block text-sm font-semibold text-olive-900">Approximate weight (kg)</label>
-            <div class="flex items-center gap-3">
-              <button type="button" onclick="adjustWeight(-1)" class="w-11 h-11 rounded-xl bg-white border border-pista-300 font-bold text-lg text-olive-900">−</button>
-              <input
-                id="livestock-kg"
-                type="number"
-                min="0.5"
-                step="0.5"
-                value="${state.weightKg}"
-                oninput="setWeightDirect(this.value)"
-                class="w-full text-center font-bold text-lg py-2 rounded-xl border border-pista-300 bg-white focus:outline-none focus:ring-2 focus:ring-olive-600"
-              />
-              <button type="button" onclick="adjustWeight(1)" class="w-11 h-11 rounded-xl bg-white border border-pista-300 font-bold text-lg text-olive-900">+</button>
-            </div>
-          </div>
-
-          ${contactFormHTML()}
-        </div>
-      `;
-    }
-
-    function renderMuttonStep(container) {
-      const cutButtons = MUTTON_CUTS.map((cut) => {
-        const active = state.cuttingSize === cut;
-        return `
-          <button
-            type="button"
-            onclick="pickCuttingSize('${escapeHTML(cut)}')"
-            class="option-card rounded-2xl border p-3.5 text-left font-semibold text-sm ${
-              active
-                ? "border-olive-700 bg-olive-700 text-white"
-                : "border-pista-200 bg-pista-50/60 text-olive-900 hover:bg-pista-100"
-            }"
-          >
-            ${escapeHTML(cut)}
-          </button>
-        `;
-      }).join("");
-
-      container.innerHTML = `
-        <div class="space-y-5">
-          <div>
-            <h2 class="text-lg sm:text-xl font-bold text-olive-900">Mutton — Cutting size</h2>
-            <p class="text-xs sm:text-sm text-olive-700">Choose how you would like the mutton cut</p>
-          </div>
-
-          <div class="grid grid-cols-2 gap-2.5">
-            ${cutButtons}
-          </div>
-
-          <div class="bg-pista-50 border border-pista-200 rounded-2xl p-4 space-y-2">
-            <label for="mutton-kg" class="block text-sm font-semibold text-olive-900">Weight (kg)</label>
-            <div class="flex items-center gap-3">
-              <button type="button" onclick="adjustWeight(-0.5)" class="w-11 h-11 rounded-xl bg-white border border-pista-300 font-bold text-lg text-olive-900">−</button>
-              <input
-                id="mutton-kg"
-                type="number"
-                min="0.5"
-                step="0.5"
-                value="${state.weightKg}"
-                oninput="setWeightDirect(this.value)"
-                class="w-full text-center font-bold text-lg py-2 rounded-xl border border-pista-300 bg-white focus:outline-none focus:ring-2 focus:ring-olive-600"
-              />
-              <button type="button" onclick="adjustWeight(0.5)" class="w-11 h-11 rounded-xl bg-white border border-pista-300 font-bold text-lg text-olive-900">+</button>
-            </div>
-          </div>
-
-          ${contactFormHTML()}
-        </div>
-      `;
-    }
-
-    function renderOrgansStep(container) {
-      const cards = ORGANS_OPTIONS.map((org) =>
-        pictureCard({
-          onClick: `pickOrgan('${escapeHTML(org.id)}')`,
-          svg: org.svg,
-          title: org.label,
-          subtitle: org.note,
-          selected: state.organ === org.id,
-        })
-      ).join("");
-
-      container.innerHTML = `
-        <div class="space-y-5">
-          <div>
-            <h2 class="text-lg sm:text-xl font-bold text-olive-900">Organs — Select item</h2>
-            <p class="text-xs sm:text-sm text-olive-700">Tap an organ option below</p>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            ${cards}
-          </div>
-
-          <div class="bg-pista-50 border border-pista-200 rounded-2xl p-4 flex items-center justify-between">
-            <span class="text-sm font-semibold text-olive-900">Quantity</span>
-            <div class="flex items-center gap-3">
-              <button type="button" onclick="adjustQty(-1)" class="w-10 h-10 rounded-xl bg-white border border-pista-300 font-bold text-lg text-olive-900">−</button>
-              <span class="font-bold text-base w-7 text-center">${state.quantity}</span>
-              <button type="button" onclick="adjustQty(1)" class="w-10 h-10 rounded-xl bg-white border border-pista-300 font-bold text-lg text-olive-900">+</button>
-            </div>
-          </div>
-
-          ${contactFormHTML()}
-        </div>
-      `;
-    }
-
-    function contactFormHTML() {
-      return `
-        <form onsubmit="submitRequest(event)" class="pt-3 border-t border-pista-200 space-y-3">
-          <p class="text-sm font-bold text-olive-900">Doorstep details</p>
-          <div>
-            <label for="cust-name" class="block text-xs font-medium text-olive-700 mb-1">Your name</label>
-            <input
-              id="cust-name"
-              type="text"
-              required
-              placeholder="Enter your name"
-              class="w-full px-3.5 py-2.5 rounded-xl border border-pista-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-olive-600"
-            />
-          </div>
-          <div>
-            <label for="cust-phone" class="block text-xs font-medium text-olive-700 mb-1">Phone number</label>
-            <input
-              id="cust-phone"
-              type="tel"
-              required
-              placeholder="Enter mobile number"
-              class="w-full px-3.5 py-2.5 rounded-xl border border-pista-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-olive-600"
-            />
-          </div>
-          <div>
-            <label for="cust-address" class="block text-xs font-medium text-olive-700 mb-1">Delivery address</label>
-            <input
-              id="cust-address"
-              type="text"
-              required
-              placeholder="House / street / area"
-              class="w-full px-3.5 py-2.5 rounded-xl border border-pista-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-olive-600"
-            />
-          </div>
-          <button
-            type="submit"
-            class="w-full py-3.5 px-4 rounded-2xl bg-olive-700 hover:bg-olive-800 text-white font-bold text-sm sm:text-base transition"
-          >
-            Submit Request
-          </button>
-        </form>
-      `;
-    }
-
-    async function submitRequest(event) {
-      event.preventDefault();
-
-      const name = document.getElementById("cust-name").value.trim();
-      const phone = document.getElementById("cust-phone").value.trim();
-      const address = document.getElementById("cust-address").value.trim();
-
-      if (!name || !phone || !address) {
-        showToast("Please complete your name, phone number, and address.");
-        return;
-      }
-
-      const refId = "REQ-" + Date.now().toString().slice(-6);
-      const record = {
-        refId,
-        createdAt: new Date().toISOString(),
-        customerName: name,
-        phone,
-        address,
-        animal: state.animal,
-        tail: state.tail,
-        breed: state.breed,
-        gender: state.gender,
-        choiceType: state.choiceType,
-        meatKind: state.meatKind,
-        cuttingSize: state.choiceType === "meat" && state.meatKind === "mutton" ? state.cuttingSize : null,
-        organ: state.choiceType === "meat" && state.meatKind === "organs" ? state.organ : null,
-        colour: state.choiceType === "livestock" ? state.colour : null,
-        weightKg: state.choiceType === "livestock" || state.meatKind === "mutton" ? state.weightKg : null,
-        quantity: state.choiceType === "meat" && state.meatKind === "organs" ? state.quantity : 1,
-      };
-
-      // Quietly save to localStorage queue
-      try {
-        const existing = JSON.parse(localStorage.getItem(STORAGE_QUEUE_KEY) || "[]");
-        existing.unshift(record);
-        localStorage.setItem(STORAGE_QUEUE_KEY, JSON.stringify(existing));
-      } catch (err) {
-        console.warn("Queue save error:", err);
-      }
-
-      // Quietly post to Google Apps Script webhook if configured
-      if (APPS_SCRIPT_WEBHOOK_URL) {
-        try {
-          await fetch(APPS_SCRIPT_WEBHOOK_URL, {
-            method: "POST",
-            mode: "no-cors",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(record),
-          });
-        } catch (err) {
-          console.warn("Background hook skipped:", err);
+      const payload = {
+        action: 'createOrder',
+        spreadsheetId: SPREADSHEET_ID,
+        order: {
+          customer_name: document.getElementById('custName').value.trim(),
+          phone: document.getElementById('custPhone').value.trim(),
+          address: document.getElementById('custAddress').value.trim(),
+          sku_id: skuObj ? skuObj.sku_id : '',
+          animal: s.animal,
+          tail_type: s.tail_type || 'None',
+          breed: s.breed || 'None',
+          gender: s.gender,
+          category: s.category,
+          sub_category: s.sub_category || (isLivestock ? 'Live Weight' : 'Meat'),
+          item_name: skuObj ? skuObj.item_name : '',
+          colour: s.colour ? s.colour.colour_id : 'COL-ANY',
+          weight_kg: isPerKg ? amount : 0,
+          quantity: isPerKg ? 1 : amount,
+          base_unit_price: baseUnitPrice,
+          colour_extra_per_kg: colourExtra,
+          total_price: totalPrice
         }
+      };
+
+      try {
+        const res = await fetch(BACKEND_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data && data.ok) {
+          state.orderConfirmation = data;
+        } else {
+          state.errorMessage = (data && data.error) ? data.error : 'Could not submit order.';
+        }
+      } catch (_) {
+        state.errorMessage = 'Network issue while placing order. Please try again.';
       }
 
-      // Show clean confirmation card
-      const summaryLines = [
-        `<div><span class="font-semibold text-olive-800">Path:</span> ${escapeHTML(getPathParts().join(" › "))}</div>`,
-      ];
-
-      if (state.choiceType === "livestock") {
-        summaryLines.push(`<div><span class="font-semibold text-olive-800">Colour:</span> ${escapeHTML(state.colour)}</div>`);
-        summaryLines.push(`<div><span class="font-semibold text-olive-800">Weight:</span> ${escapeHTML(state.weightKg)} kg</div>`);
-      } else if (state.meatKind === "mutton") {
-        summaryLines.push(`<div><span class="font-semibold text-olive-800">Cutting size:</span> ${escapeHTML(state.cuttingSize)}</div>`);
-        summaryLines.push(`<div><span class="font-semibold text-olive-800">Weight:</span> ${escapeHTML(state.weightKg)} kg</div>`);
-      } else if (state.meatKind === "organs") {
-        summaryLines.push(`<div><span class="font-semibold text-olive-800">Organ:</span> ${escapeHTML(state.organ)}</div>`);
-        summaryLines.push(`<div><span class="font-semibold text-olive-800">Quantity:</span> ${escapeHTML(state.quantity)}</div>`);
-      }
-
-      summaryLines.push(`<div><span class="font-semibold text-olive-800">Customer:</span> ${escapeHTML(name)} (${escapeHTML(phone)})</div>`);
-      summaryLines.push(`<div><span class="font-semibold text-olive-800">Address:</span> ${escapeHTML(address)}</div>`);
-
-      document.getElementById("confirm-ref-id").textContent = `Reference: ${refId}`;
-      document.getElementById("confirm-summary-box").innerHTML = summaryLines.join("");
-      document.getElementById("step-container").classList.add("hidden");
-      document.getElementById("confirmation-card").classList.remove("hidden");
-      showToast("Request submitted.");
+      state.submitting = false;
+      render();
     }
 
-    window.addEventListener("DOMContentLoaded", renderStep);
+    loadCache();
+    render();
+    syncCatalogQuietly();
+    setInterval(syncCatalogQuietly, 20000);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) syncCatalogQuietly();
+    });
   </script>
 </body>
 </html>
